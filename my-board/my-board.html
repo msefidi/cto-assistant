@@ -4,13 +4,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: tabs All · Unscheduled · Overdue · This week · Today over one list of open CTO issues grouped by priority, each row with Linear-style priority and status icons; a row opens its details in a side panel. Reads Linear live; the CTO statuses Unscheduled, This week and Today are the plan and drive the tabs; the status icon is a menu and the hover actions set the status, both written back to Linear. Overdue uses the due date (check-in date), which the page never changes. The Today tab has two columns: the Today issues (not timeboxed on top, timeboxed below) and today's agenda (Outlook events, read live, plus the timeboxes). Dragging an issue onto the agenda sets its slot; slots live in the page's own database (collection slots), never in Linear. */
+/* Layout: tabs Projects · All · Unscheduled · Overdue · This week · Today. Projects lists the open CTO projects (one per long-running topic) by area, each with the health of its latest project update, its next open issue and counts; a row opens the project in the side panel (latest update, open issues, description). The issue tabs show one list of open CTO issues grouped by priority, each row with Linear-style priority and status icons; a row opens its details in a side panel. Reads Linear live; the CTO statuses Unscheduled, This week and Today are the plan and drive the tabs; the status icon is a menu and the hover actions set the status, both written back to Linear. Overdue uses the due date (check-in date), which the page never changes. The Today tab has two columns: the Today issues (not timeboxed on top, timeboxed below) and today's agenda (Outlook events, read live, plus the timeboxes). Dragging an issue onto the agenda sets its slot; slots live in the page's own database (collection slots), never in Linear. */
 :root {
   --bg: #f3f5f7; --surface: #ffffff; --sunk: #e9edf1; --ink: #18202b; --muted: #5b6574; --faint: #8a93a1; --line: #dde2e8; --line-soft: #edf0f3;
   --accent: #12676b; --accent-soft: #e2f0ef; --accent-ink: #ffffff;
   --urgent: #b4401f; --wait: #7a5a12; --wait-soft: #f6efdc; --warn: #8a5700; --bad: #a33a22;
   --st-triage: #d9622b; --st-progress: #c99a06; --st-review: #2f9e5b; --st-wait: #9a7420; --st-done: #5e6ad2;
   --a-eviplex: #12676b; --a-platform: #3b6fb6; --a-medical: #8a4fb5; --a-cross: #8a94a3;
+  --h-on: #2f9e5b; --h-risk: #b88a00; --h-off: #b4401f;
   --scrim: rgba(16, 20, 26, 0.28);
   --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -22,6 +23,7 @@
     --urgent: #f0896b; --wait: #e2b65a; --wait-soft: #30281a; --warn: #e5ae4b; --bad: #f0896b;
     --st-triage: #f2945e; --st-progress: #f2c94c; --st-review: #4cb782; --st-wait: #d9a94a; --st-done: #8b93f0;
     --a-eviplex: #5db3ae; --a-platform: #7aa7e6; --a-medical: #c194e6; --a-cross: #8a94a3;
+    --h-on: #4cb782; --h-risk: #f2c94c; --h-off: #f0896b;
     --scrim: rgba(0, 0, 0, 0.5); color-scheme: dark;
   }
 }
@@ -31,6 +33,7 @@
   --urgent: #f0896b; --wait: #e2b65a; --wait-soft: #30281a; --warn: #e5ae4b; --bad: #f0896b;
   --st-triage: #f2945e; --st-progress: #f2c94c; --st-review: #4cb782; --st-wait: #d9a94a; --st-done: #8b93f0;
   --a-eviplex: #5db3ae; --a-platform: #7aa7e6; --a-medical: #c194e6; --a-cross: #8a94a3;
+  --h-on: #4cb782; --h-risk: #f2c94c; --h-off: #f0896b;
   --scrim: rgba(0, 0, 0, 0.5); color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -173,6 +176,40 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
 .p-link { font-weight: 500; text-decoration: none; }
 .p-link:hover { text-decoration: underline; }
 
+/* Projects: one row per project, health first, next open issue below the title, counts right */
+.prow { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 11px 14px; border-top: 1px solid var(--line-soft); cursor: pointer; }
+.prow:first-child { border-top: 0; }
+.prow:hover { background: var(--sunk); }
+.prow.sel { background: var(--accent-soft); }
+.prow .main { min-width: 0; display: grid; gap: 5px; }
+.prow .title { font-weight: 500; overflow-wrap: anywhere; }
+.prow .meta { display: flex; flex-wrap: wrap; gap: 5px; font-size: 0.74rem; color: var(--muted); align-items: center; }
+.prow .next { font-size: 0.8rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prow .next .nid { font-family: var(--font-mono); font-size: 0.72rem; margin-right: 6px; }
+.prow .next.none { font-style: italic; color: var(--faint); }
+.counts { display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: flex-end; font-size: 0.76rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.counts .od { color: var(--bad); }
+.counts .td { color: var(--accent); }
+.hl { width: 14px; height: 14px; display: block; flex: none; }
+.hl.onTrack { color: var(--h-on); } .hl.atRisk { color: var(--h-risk); } .hl.offTrack { color: var(--h-off); } .hl.none { color: var(--faint); }
+.tag.h-onTrack { color: var(--h-on); border-color: color-mix(in srgb, var(--h-on) 40%, var(--line)); }
+.tag.h-atRisk { color: var(--h-risk); border-color: color-mix(in srgb, var(--h-risk) 45%, var(--line)); }
+.tag.h-offTrack { color: var(--h-off); border-color: color-mix(in srgb, var(--h-off) 45%, var(--line)); }
+.tag.stale { color: var(--warn); border-style: dashed; }
+.update { display: grid; gap: 8px; background: var(--sunk); border-radius: 10px; padding: 12px 14px; }
+.update .desc { font-size: 0.88rem; }
+.plist { display: grid; gap: 2px; }
+.plist button { display: flex; gap: 8px; align-items: center; width: 100%; text-align: left; border: 0; background: none; padding: 5px 6px; border-radius: 6px; font-size: 0.86rem; color: var(--ink); }
+.plist button:hover { background: var(--sunk); }
+.plist .nid { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); flex: none; }
+.plist .pt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.plist .pd { margin-left: auto; flex: none; }
+.ghead .dot { margin-right: 2px; }
+@media (max-width: 620px) {
+  .prow { grid-template-columns: 18px minmax(0, 1fr); }
+  .prow .counts { grid-column: 2; justify-content: flex-start; }
+}
+
 /* Today: issues left, agenda right */
 .today { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
 .tcol { display: grid; gap: 18px; min-width: 0; border-radius: 12px; }
@@ -258,7 +295,12 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
 (() => {
   const LINEAR = "Linear";
   const TEAM = "CTO";
-  const FIELDS = ["id", "title", "url", "dueDate", "status", "statusType", "labels", "parentId", "priority", "updatedAt", "description"];
+  const FIELDS = ["id", "title", "url", "dueDate", "status", "statusType", "labels", "parentId", "priority", "updatedAt", "description", "project", "projectId"];
+  // Projects: one per long-running topic, on team CTO. Health comes from the latest project update.
+  const PFIELDS = ["id", "uuid", "name", "summary", "description", "url", "status", "labels", "targetDate", "priority", "updatedAt"];
+  const HEALTH = { onTrack: "On track", atRisk: "At risk", offTrack: "Off track" };
+  const HEALTH_RANK = { offTrack: 0, atRisk: 1, none: 2, onTrack: 3 };
+  const STALE_DAYS = 8; // an In Development project whose latest update is older than this shows "Update due"
   const OPEN = new Set(["triage", "backlog", "unstarted", "started"]);
   const AREAS = ["Eviplex", "Platform", "Medical", "Cross"];
   const AUTHZ = new Set(["needs_reauth", "server_not_connected", "blocked_by_policy", "approval_required", "not_in_manifest", "selection_required", "not_granted", "capability_disabled", "capability_removed", "consent_required"]);
@@ -267,6 +309,7 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
 
   let mcp = null;
   const state = { status: "loading", issues: [], error: null, at: null, more: false };
+  const proj = { status: "loading", list: [], error: null, updates: new Map(), updErr: null }; // updates: project uuid -> latest update
   const full = {};             // id -> full description from get_issue
   const fullWatch = new Map(); // id -> unsubscribe
   let openId = null;
@@ -300,17 +343,32 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
   }
   const openIssues = () => state.issues.filter(i => OPEN.has(i.statusType));
   const byId = id => state.issues.find(i => i.id === id);
+  // ---------- projects ----------
+  const openProjects = () => proj.list.filter(p => p && p.name && !(p.status && ["completed", "canceled"].includes(p.status.type)));
+  const projectOf = i => typeof i.project === "string" ? i.project : (i.project && i.project.name) || "";
+  const pkey = p => String(p.uuid || p.id);
+  const projByName = n => proj.list.find(p => p.name === n);
+  const projByKey = k => proj.list.find(p => pkey(p) === k);
+  const pAreaOf = p => (p.labels || []).find(l => AREAS.includes(l)) || "";
+  const updateOf = p => proj.updates.get(String(p.uuid)) || null;
+  const healthOf = p => { const u = updateOf(p); return u && HEALTH[u.health] ? u.health : "none"; };
+  const isStale = p => { const u = updateOf(p); return !!(p.status && p.status.type === "started") && (!u || (Date.now() - new Date(u.createdAt).getTime()) / 86400000 > STALE_DAYS); };
+  const issuesOfProject = p => openIssues().filter(i => projectOf(i) === p.name);
+  const fmtLong = s => { const d = parseYmd(s); return `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`; };
+  const fmtIso = iso => { const d = new Date(iso); return isNaN(d) ? "" : fmtDate(ymd(d)); };
+  const folderIn = text => { const m = String(text || "").match(/\*\*(?:Folder|Brief[^*]*):\*\*[^`\n]*`([^`]+)`/); return m ? m[1].replace(/\/$/, "") : ""; };
 
   // ---------- views: All · Unscheduled · Overdue · This week · Today ----------
   // The CTO statuses are the plan: Unscheduled (type backlog), This week (unstarted), Today (started).
   // Unscheduled, This week and Today each show the issues in that status, so every open issue sits in exactly one of them.
   // Overdue is the one date view: the due date (check-in date) has passed and the issue is still open, whatever its status.
-  const VIEWS = [["all", "All"], ["unscheduled", "Unscheduled"], ["overdue", "Overdue"], ["week", "This week"], ["today", "Today"]];
+  // Projects (first tab) lists the open projects; it is the overview of the long-running topics.
+  const VIEWS = [["projects", "Projects"], ["all", "All"], ["unscheduled", "Unscheduled"], ["overdue", "Overdue"], ["week", "This week"], ["today", "Today"]];
   const PLAN = { unscheduled: { name: "Unscheduled", type: "backlog" }, week: { name: "This week", type: "unstarted" }, today: { name: "Today", type: "started" } };
   const planOf = i => i.statusType === "started" ? "today" : i.statusType === "unstarted" ? "week" : "unscheduled";
   const todayYmd = () => ymd(new Date());
   const isOverdue = i => !!i.dueDate && i.dueDate < todayYmd();
-  const FILTERS = { all: () => true, overdue: isOverdue, unscheduled: i => planOf(i) === "unscheduled", week: i => planOf(i) === "week", today: i => planOf(i) === "today" };
+  const FILTERS = { all: () => true, projects: () => true, overdue: isOverdue, unscheduled: i => planOf(i) === "unscheduled", week: i => planOf(i) === "week", today: i => planOf(i) === "today" };
   const viewIssues = v => openIssues().filter(FILTERS[v] || FILTERS.all).filter(matchFilters);
   let view = (() => { const h = location.hash.slice(1); if (VIEWS.some(([k]) => k === h)) return h; try { const s = localStorage.getItem("board.view"); if (VIEWS.some(([k]) => k === s)) return s; } catch (e) {} return "all"; })();
   function setView(v) {
@@ -329,9 +387,11 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
   const statusName = i => isWaiting(i) ? "Waiting" : (i.status || "Other");
   const statusRank = i => (STATUS_ORDER[i.statusType] ?? 9) * 10 + (isWaiting(i) ? 5 : 0);
   const byPrioThenDue = (a, b) => ((prioOf(a) || 9) - (prioOf(b) || 9)) || (a.dueDate || "9999").localeCompare(b.dueDate || "9999") || String(a.id).localeCompare(String(b.id), undefined, { numeric: true });
+  const PLAN_RANK = { today: 0, week: 1, unscheduled: 2 };
+  const byPlan = (a, b) => (PLAN_RANK[planOf(a)] - PLAN_RANK[planOf(b)]) || byPrioThenDue(a, b);
 
-  // ---------- display: group by (None · Priority · Status) ----------
-  const GROUP_OPTS = [["none", "None"], ["priority", "Priority"], ["status", "Status"]];
+  // ---------- display: group by (None · Priority · Status · Project) ----------
+  const GROUP_OPTS = [["none", "None"], ["priority", "Priority"], ["status", "Status"], ["project", "Project"]];
   let groupBy = "priority";
   try { const g = localStorage.getItem("board.groupBy"); if (GROUP_OPTS.some(([k]) => k === g)) groupBy = g; } catch (e) {}
   function setGroupBy(g) { groupBy = g; try { localStorage.setItem("board.groupBy", g); } catch (e) {} render(); }
@@ -352,6 +412,7 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
     status: { name: "Status", of: statusName, options: () => [...new Map(openIssues().slice().sort((a, b) => statusRank(a) - statusRank(b)).map(i => [statusName(i), statusName(i)])).entries()] },
     priority: { name: "Priority", of: i => String(prioOf(i)), options: () => GROUPS.map(([v, n]) => [String(v), n]) },
     area: { name: "Area", of: i => areaOf(i) || "none", options: () => [...AREAS.map(a => [a, a]), ["none", "No area"]] },
+    project: { name: "Project", of: i => projectOf(i) || "none", options: () => [...openProjects().map(p => [p.name, p.name]).sort((a, b) => a[1].localeCompare(b[1])), ["none", "No project"]] },
     folder: { name: "Folder", of: i => hasFolder(i) ? "yes" : "no", options: () => [["yes", "Has a folder"], ["no", "No folder"]] },
   };
   let filters = {};
@@ -453,7 +514,8 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
       const a = el("a"); a.href = "#" + k;
       a.setAttribute("aria-current", view === k ? "page" : "false");
       a.append(document.createTextNode(name));
-      if (loaded) a.append(el("span", "c", String(viewIssues(k).length)));
+      if (k === "projects") { if (proj.status === "ok") a.append(el("span", "c", String(openProjects().length))); }
+      else if (loaded) a.append(el("span", "c", String(viewIssues(k).length)));
       a.addEventListener("click", e => { e.preventDefault(); setView(k); });
       nav.append(a);
     });
@@ -488,6 +550,22 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
     else if (kind === "canceled") { add("circle", { cx: 7, cy: 7, r: 6.5, fill: "currentColor" }); add("path", { d: "M5 5l4 4M9 5l-4 4", fill: "none", style: "stroke: var(--surface)", "stroke-width": 1.5, "stroke-linecap": "round" }); }
     else ring();
     return s;
+  }
+  // Project health: a ring with a filled centre (green on track, amber at risk, red off track); dashed ring without an update.
+  function healthIcon(h) {
+    const s = document.createElementNS(SVG_NS, "svg");
+    s.setAttribute("viewBox", "0 0 14 14"); s.setAttribute("class", "hl " + (HEALTH[h] ? h : "none")); s.setAttribute("aria-hidden", "true");
+    const add = (tag, attrs) => { const n = document.createElementNS(SVG_NS, tag); Object.entries(attrs).forEach(([k, val]) => n.setAttribute(k, val)); s.append(n); };
+    add("circle", Object.assign({ cx: 7, cy: 7, r: 6, fill: "none", stroke: "currentColor", "stroke-width": 1.5 }, HEALTH[h] ? {} : { "stroke-dasharray": "1.4 1.75" }));
+    if (HEALTH[h]) add("circle", { cx: 7, cy: 7, r: 3.2, fill: "currentColor" });
+    return s;
+  }
+  function healthTag(p) {
+    const u = updateOf(p), h = healthOf(p), stale = isStale(p);
+    const c = el("span", "tag" + (stale ? " stale" : HEALTH[h] ? " h-" + h : ""));
+    c.title = u ? `Latest project update: ${HEALTH[h] || "no health"}, ${fmtIso(u.createdAt)}` : "No project update yet";
+    c.append(document.createTextNode(!u ? (stale ? "Update due · none yet" : "No update yet") : stale ? `Update due · last ${fmtIso(u.createdAt)}` : `${HEALTH[h] || "Updated"} · ${fmtIso(u.createdAt)}`));
+    return c;
   }
   function statusPill(i) {
     const cls = isWaiting(i) ? "pill waiting" : i.statusType === "started" ? "pill started" : "pill";
@@ -658,6 +736,8 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
   const ICON_CAL = "M2 3.5h8v6.5H2zM2 5.5h8M4 2v2.5M8 2v2.5";
   const ICON_FOLDER = "M1.5 3h3l1 1.2h5v5.3h-9z";
   const ICON_PARENT = "M3 2v5.5h6M7 5.5l2 2-2 2";
+  const ICON_PROJECT = "M2 2.5h8v7H2zM2 5h8M5 5v4.5";
+  const ICON_FLAG = "M3 10.5V2M3 2.5h6l-1.5 2 1.5 2H3";
   const ICON_CLOCK = "M6 1.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM6 3.5V6l1.6 1";
   function rowTags(i, opts) {
     const out = [];
@@ -671,6 +751,8 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
     }
     const a = areaOf(i);
     if (a) { const c = el("span", "tag"); c.append(el("span", "dot " + a.toLowerCase()), document.createTextNode(a)); out.push(c); }
+    const pn = projectOf(i);
+    if (pn && groupBy !== "project") { const c = el("span", "tag"); c.title = "Project"; c.append(tagIcon(ICON_PROJECT), document.createTextNode(pn)); out.push(c); }
     const f = folderOf(i);
     if (f) { const c = el("span", "tag"); c.title = "Topic folder"; c.append(tagIcon(ICON_FOLDER), document.createTextNode(f)); out.push(c); }
     if (i.parentId && !(opts && opts.depth)) { const c = el("span", "tag"); c.title = "Sub-issue of " + i.parentId; c.append(tagIcon(ICON_PARENT), document.createTextNode(i.parentId)); out.push(c); }
@@ -744,21 +826,25 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
     renderBanner();
     renderTabs();
     const open = viewIssues(view);
-    const isToday = view === "today";
-    document.getElementById("display-btn").hidden = isToday;
+    const isToday = view === "today", isProjects = view === "projects";
+    document.getElementById("display-btn").hidden = isToday || isProjects;
+    document.getElementById("filter-btn").hidden = isProjects;
     const sub = document.getElementById("sub");
     const now = new Date();
     if (state.status === "loading") sub.textContent = "Loading your issues from Linear…";
     else if (state.status === "error" && !openIssues().length) sub.textContent = "Nothing loaded yet.";
-    else sub.textContent = view === "week" ? `This week, ${weekRange()} · status This week`
+    else sub.textContent = isProjects ? "Long-running topics, one project each · health from the latest project update"
+      : view === "week" ? `This week, ${weekRange()} · status This week`
       : view === "today" ? `Today, ${WD[now.getDay()]} ${now.getDate()} ${MON[now.getMonth()]} · status Today · drag an issue onto the agenda to timebox it`
       : view === "overdue" ? "Check-in date has passed and the issue is still open"
       : view === "unscheduled" ? "Status Unscheduled"
       : `Everything open on ${TEAM}${state.more ? " (first 250 shown)" : ""}`;
     const nf = Object.keys(filters).length;
     const boxedN = isToday ? open.filter(i => slots.has(i.id)).length : 0;
-    document.getElementById("count").textContent = state.status === "ok" || open.length ? `${open.length} issue${open.length === 1 ? "" : "s"}${isToday && open.length ? ` · ${boxedN} timeboxed` : ""}${nf ? " · filtered" : ""}` : "";
+    const np = openProjects().length;
+    document.getElementById("count").textContent = isProjects ? (proj.status === "ok" ? `${np} project${np === 1 ? "" : "s"}` : "") : state.status === "ok" || open.length ? `${open.length} issue${open.length === 1 ? "" : "s"}${isToday && open.length ? ` · ${boxedN} timeboxed` : ""}${nf ? " · filtered" : ""}` : "";
     renderChips();
+    if (isProjects) document.getElementById("chips").hidden = true;
     if (state.at) { const t = new Date(state.at); document.getElementById("fresh").textContent = `Updated ${pad(t.getHours())}:${pad(t.getMinutes())}`; }
 
     const root = document.getElementById("groups");
@@ -772,6 +858,14 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
         ag.scrollTop = agendaScroll;
       }
       if (focusSlot) { const n = root.querySelector(`.blk.slot[data-id="${CSS.escape(focusSlot)}"]`); if (n) n.focus(); focusSlot = null; }
+      renderMenu();
+      renderPanel();
+      renderStatusMenu();
+      return;
+    }
+    if (isProjects) {
+      root.textContent = "";
+      root.append(renderProjects());
       renderMenu();
       renderPanel();
       renderStatusMenu();
@@ -800,6 +894,9 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
     if (state.status === "ok" && !open.length) wrap.append(el("p", "empty", Object.keys(filters).length ? "No issues match these filters." : ({ today: "Nothing is planned for today.", week: "Nothing else is planned for this week.", overdue: "Nothing is overdue.", unscheduled: "Every open issue is planned." }[view] || "No open issues on the board.")));
     if (groupBy === "none") {
       if (top.length) { const ul = el("ul", "list"); top.slice().sort(byPrioThenDue).forEach(i => addRows(ul, i, 0)); wrap.append(ul); }
+    } else if (groupBy === "project") {
+      const names = [...new Set(top.map(projectOf))].sort((a, b) => (a ? 0 : 1) - (b ? 0 : 1) || a.localeCompare(b));
+      names.forEach(n => { const pp = n && projByName(n); group(pp ? healthIcon(healthOf(pp)) : null, n || "No project", top.filter(i => projectOf(i) === n).sort(byPrioThenDue)); });
     } else if (groupBy === "status") {
       const names = [...new Map(top.slice().sort((a, b) => statusRank(a) - statusRank(b)).map(i => [statusName(i), 1])).keys()];
       names.forEach(n => group(null, n, top.filter(i => statusName(i) === n).sort(byPrioThenDue)));
@@ -811,6 +908,74 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
     renderPanel();
     renderStatusMenu();
   }
+  // ---------- Projects tab ----------
+  function renderProjects() {
+    const wrap = el("div"); wrap.style.cssText = "display:grid;gap:18px";
+    if (proj.status === "loading") { wrap.append(el("p", "loading", "Loading your projects from Linear…")); return wrap; }
+    if (proj.error && !proj.list.length) { wrap.append(projBanner(proj.error, "projects")); return wrap; }
+    if (proj.updErr) wrap.append(projBanner(proj.updErr, "updates"));
+    const list = openProjects();
+    if (!list.length) { wrap.append(el("p", "empty", "No open projects on the board.")); return wrap; }
+    [...AREAS, ""].forEach(a => {
+      const items = list.filter(p => pAreaOf(p) === a).sort((x, y) => (HEALTH_RANK[healthOf(x)] - HEALTH_RANK[healthOf(y)]) || x.name.localeCompare(y.name));
+      if (!items.length) return;
+      const g = el("section", "group"); g.setAttribute("aria-label", a || "No area");
+      const head = el("div", "ghead");
+      if (a) head.append(el("span", "dot " + a.toLowerCase()));
+      head.append(el("span", "t", a || "No area"), el("span", "n", String(items.length)));
+      const ul = el("ul", "list"); items.forEach(p => ul.append(projectRow(p)));
+      g.append(head, ul); wrap.append(g);
+    });
+    return wrap;
+  }
+  // A watch never asks for the viewer's OK; on older runtimes that refusal arrives as upstream_error.
+  // So a failed projects read offers one direct call (which can ask), instead of a dead end.
+  function projBanner(err, what) {
+    const code = (err && err.code) || "unknown";
+    const asks = ["approval_required", "consent_required", "upstream_error"].includes(code);
+    const authz = ["needs_reauth", "server_not_connected", "blocked_by_policy", "selection_required", "not_granted", "capability_disabled", "capability_removed"].includes(code);
+    const b = el("div", "banner " + (authz ? errorCopy(err).tone : "warn"));
+    const lead = what === "updates" ? "Project updates didn't load, so health is missing." : "Your projects didn't load.";
+    const text = code === "not_in_manifest" ? `${lead} Linear projects are turned off for this page; allow Linear under the page's Permissions.`
+      : authz ? `${lead} ${errorCopy(err).text}`
+      : asks ? `${lead} The page may need your OK to read Linear projects (${code}).`
+      : `${lead} Linear didn't answer (${code}).`;
+    b.append(el("p", null, text));
+    if (!authz && code !== "not_in_manifest" && mcp) {
+      const btn = el("button", null, asks ? "Allow and load" : "Try again"); btn.type = "button";
+      btn.addEventListener("click", () => { btn.disabled = true; btn.textContent = "Loading…"; loadProjectsOnce(); });
+      b.append(btn);
+    }
+    if (code === "not_in_manifest") { const btn = el("button", null, "Open permissions"); btn.type = "button"; btn.addEventListener("click", async () => { try { const pm = await window.claude.use("permissions"); if (pm) await pm.manage(); } catch (e) {} }); b.append(btn); }
+    return b;
+  }
+  function projectRow(p) {
+    const k = pkey(p), h = healthOf(p);
+    const li = el("li", "prow" + (openId === "p:" + k ? " sel" : ""));
+    li.dataset.key = k; li.tabIndex = 0; li.setAttribute("role", "button");
+    li.setAttribute("aria-label", `${p.name}. ${HEALTH[h] || "No update"}. Open details.`);
+    li.addEventListener("click", () => openProject(k));
+    li.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProject(k); } });
+    const main = el("div", "main");
+    main.append(el("span", "title", p.name));
+    const meta = el("div", "meta");
+    meta.append(healthTag(p));
+    if (p.status && p.status.type !== "started" && p.status.name) meta.append(el("span", "tag", p.status.name));
+    if (p.targetDate) { const c = el("span", "tag"); c.title = "Target date"; c.append(tagIcon(ICON_FLAG), document.createTextNode("Target " + fmtLong(p.targetDate))); meta.append(c); }
+    main.append(meta);
+    const iss = issuesOfProject(p).sort(byPlan);
+    if (iss.length) { const n = el("div", "next"); n.title = "Next open issue"; n.append(el("span", "nid", iss[0].id), document.createTextNode(iss[0].title || "")); main.append(n); }
+    else main.append(el("div", "next none", "No open issue: add the next step in Linear"));
+    const counts = el("div", "counts");
+    const nToday = iss.filter(i => planOf(i) === "today").length, nWeek = iss.filter(i => planOf(i) === "week").length, nOver = iss.filter(isOverdue).length;
+    if (nOver) counts.append(el("span", "od", `${nOver} overdue`));
+    if (nToday) counts.append(el("span", "td", `${nToday} today`));
+    if (nWeek) counts.append(el("span", null, `${nWeek} this week`));
+    counts.append(el("span", null, `${iss.length} open`));
+    li.append(healthIcon(h), main, counts);
+    return li;
+  }
+
   function row(i, opts) {
     const li = el("li", "row" + (openId === i.id ? " sel" : ""));
     li.tabIndex = 0; li.setAttribute("role", "button"); li.setAttribute("aria-label", `${i.id} ${i.title}. Open details.`);
@@ -862,10 +1027,17 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
     render();
     const p = document.querySelector(".panel"); if (p) p.focus();
   }
+  function openProject(k) {
+    openId = "p:" + k;
+    render();
+    const p = document.querySelector(".panel"); if (p) p.focus();
+  }
   function closePanel() {
     const was = openId; openId = null;
     render();
-    const r = was && [...document.querySelectorAll(".row")].find(x => x.getAttribute("aria-label").startsWith(was + " ")); if (r) r.focus();
+    const r = !was ? null : was.startsWith("p:") ? document.querySelector(`.prow[data-key="${CSS.escape(was.slice(2))}"]`)
+      : [...document.querySelectorAll(".row")].find(x => x.getAttribute("aria-label").startsWith(was + " "));
+    if (r) r.focus();
   }
   document.addEventListener("keydown", e => { if (e.key === "Escape" && openId) closePanel(); });
 
@@ -883,6 +1055,7 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
     const panel = el("aside", "panel"); panel.setAttribute("role", "dialog"); panel.setAttribute("aria-modal", "true"); panel.tabIndex = -1;
     const top = el("div", "p-top");
     const close = el("button", "quiet", "Close ×"); close.type = "button"; close.addEventListener("click", closePanel);
+    if (openId.startsWith("p:")) { renderProjectPanel(panel, top, close); const sc = el("div", "scrim"); sc.addEventListener("click", closePanel); host.append(sc, panel); return; }
     top.append(el("span", "id", openId), close);
     panel.append(top);
     if (!i) {
@@ -898,6 +1071,12 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
       if (areaOf(i)) fact("Area", areaTag(i));
       if (i.dueDate) fact("Check-in", dateTag(i));
       if (i.parentId) { const b = el("button", "linkbtn", byId(i.parentId) ? `${i.parentId} · ${byId(i.parentId).title}` : i.parentId); b.type = "button"; b.addEventListener("click", () => openPanel(i.parentId)); fact("Part of", b); }
+      const pn = projectOf(i);
+      if (pn) {
+        const pp = projByName(pn);
+        if (pp) { const b = el("button", "linkbtn"); b.type = "button"; b.style.cssText = "display:inline-flex;gap:6px;align-items:center"; b.append(healthIcon(healthOf(pp)), document.createTextNode(pn)); b.addEventListener("click", () => openProject(pkey(pp))); fact("Project", b); }
+        else fact("Project", pn);
+      }
       const kids = openIssues().filter(x => x.parentId === i.id).sort(sorter);
       if (kids.length) { const box = el("span"); box.style.cssText = "display:grid;gap:3px"; kids.forEach(k => { const b = el("button", "linkbtn", `${k.id} · ${k.title}`); b.type = "button"; b.addEventListener("click", () => openPanel(k.id)); box.append(b); }); fact("Sub-issues", box); }
       const f = folderOf(i); if (f) { const c = el("code", null, f); fact("Folder", c); }
@@ -924,6 +1103,52 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
     }
     const scrim = el("div", "scrim"); scrim.addEventListener("click", closePanel);
     host.append(scrim, panel);
+  }
+
+  function renderProjectPanel(panel, top, close) {
+    const p = projByKey(openId.slice(2));
+    top.append(el("span", "id", p ? String(p.id) : "Project"), close);
+    panel.append(top);
+    if (!p) { panel.append(el("p", "loading", proj.status === "loading" ? "Loading…" : "This project isn't on the board.")); return; }
+    const h2 = el("h2", null, p.name); h2.id = "p-title"; panel.setAttribute("aria-labelledby", "p-title");
+    panel.append(h2);
+    const dl = el("dl", "facts");
+    const fact = (k, ...v) => { const dd = el("dd"); v.filter(Boolean).forEach(x => dd.append(typeof x === "string" ? document.createTextNode(x) : x)); dl.append(el("dt", null, k), dd); };
+    const h = healthOf(p);
+    fact("Health", healthIcon(h), healthTag(p));
+    if (p.status && p.status.name) fact("Status", p.status.name);
+    const a = pAreaOf(p); if (a) { const t = el("span", "area"); t.append(el("span", "dot " + a.toLowerCase()), document.createTextNode(a)); fact("Area", t); }
+    if (p.targetDate) fact("Target", fmtLong(p.targetDate));
+    const f = folderIn(p.description); if (f) fact("Folder", el("code", null, f));
+    panel.append(dl);
+
+    const u = updateOf(p);
+    const up = el("div", "update");
+    up.append(el("span", "k2", u ? `Latest update · ${fmtIso(u.createdAt)}` : "Latest update"));
+    if (u && String(u.body || "").trim()) { const d = el("div", "desc"); d.innerHTML = markdown(u.body); up.append(d); }
+    else up.append(el("p", "loading", "No project update yet. Post one in Linear with the brief's Status."));
+    const uu = u && safeUrl(u.url); if (uu) { const l = el("a", "p-link", "All updates ↗"); l.href = uu; l.target = "_blank"; l.rel = "noopener"; up.append(l); }
+    panel.append(up);
+
+    const iss = issuesOfProject(p).sort(byPlan);
+    const box = el("div"); box.style.cssText = "display:grid;gap:8px";
+    box.append(el("span", "k2", `Open issues (${iss.length})`));
+    if (iss.length) {
+      const l = el("div", "plist");
+      iss.forEach(i => {
+        const b = el("button"); b.type = "button"; b.setAttribute("aria-label", `${i.id} ${i.title}, ${i.status || ""}. Open it.`);
+        b.append(statusIcon(i), el("span", "nid", i.id), el("span", "pt", i.title || ""));
+        const d = dateTag(i); if (d) { d.classList.add("pd"); b.append(d); }
+        b.addEventListener("click", () => openPanel(i.id));
+        l.append(b);
+      });
+      box.append(l);
+    } else box.append(el("p", "loading", "No open issue. Add the next step in Linear."));
+    panel.append(box);
+
+    const body = p.description || p.summary || "";
+    if (body.trim()) { const dbx = el("div"); dbx.style.cssText = "display:grid;gap:8px"; dbx.append(el("span", "k2", "Description")); const d = el("div", "desc"); d.innerHTML = markdown(body); dbx.append(d); panel.append(dbx); }
+    const pu = safeUrl(p.url); if (pu) { const l = el("a", "p-link", "Open in Linear ↗"); l.href = pu; l.target = "_blank"; l.rel = "noopener"; panel.append(l); }
   }
 
   // ---------- Today: timeboxes and the agenda ----------
@@ -1312,6 +1537,53 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
     }
     render();
   }
+  const projInput = { team: TEAM, limit: 50, fields: PFIELDS };
+  const updInput = { type: "project", user: "me", orderBy: "createdAt", limit: 100 };
+  function onProjects(ev, direct) {
+    if (ev.type === "error" && !direct) retryOnce(ev.error);
+    if (ev.type === "data") {
+      const p = ev.result && ev.result.payload;
+      proj.list = p && Array.isArray(p.projects) ? p.projects : [];
+      proj.status = "ok"; proj.error = null;
+    } else {
+      proj.error = ev.error || { code: "upstream_error" };
+      if (AUTHZ.has(proj.error.code)) { proj.list = []; proj.status = "error"; }
+      else if (proj.status !== "ok") proj.status = "error";
+    }
+    render();
+  }
+  // Keeps the newest update per project (matched by the project's uuid).
+  function onUpdates(ev, direct) {
+    if (ev.type === "error" && !direct) retryOnce(ev.error);
+    if (ev.type === "data") {
+      const p = ev.result && ev.result.payload, m = new Map();
+      (p && Array.isArray(p.statusUpdates) ? p.statusUpdates : []).forEach(u => {
+        if (!u || !u.project || !u.project.id || u.archivedAt) return;
+        const k = String(u.project.id), cur = m.get(k);
+        if (!cur || String(u.createdAt) > String(cur.createdAt)) m.set(k, u);
+      });
+      proj.updates = m; proj.updErr = null;
+    } else {
+      proj.updErr = ev.error || { code: "upstream_error" };
+      if (AUTHZ.has(proj.updErr.code)) proj.updates = new Map();
+    }
+    render();
+  }
+  // One direct read of projects and updates (callTool can ask for the viewer's OK; a watch cannot).
+  async function loadProjectsOnce() {
+    if (!mcp) return;
+    await Promise.all([
+      mcp.callTool(LINEAR, "list_projects", projInput).then(r => onProjects({ type: "data", result: r }, true), e => onProjects({ type: "error", error: e }, true)),
+      mcp.callTool(LINEAR, "get_status_updates", updInput).then(r => onUpdates({ type: "data", result: r }, true), e => onUpdates({ type: "error", error: e }, true)),
+    ]);
+  }
+  // A retryable failure (e.g. consent not decided just now) is retried once, after its retryAfterMs.
+  let projRetried = false;
+  function retryOnce(err) {
+    if (projRetried || !err || !err.retryable) return;
+    projRetried = true;
+    setTimeout(loadProjectsOnce, Math.max(1000, Number(err.retryAfterMs) || 0) + Math.round(Math.random() * 800));
+  }
   async function loadOnce() {
     if (!mcp) return;
     try { onList({ type: "data", result: await mcp.callTool(LINEAR, "list_issues", listInput) }); }
@@ -1330,6 +1602,8 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
     if (!m) { state.status = "error"; state.error = { code: "not_granted" }; document.getElementById("fresh").textContent = "Not connected"; render(); return; }
     mcp = m;
     mcp.watchTool(LINEAR, "list_issues", listInput, onList, { cache: { staleTime: 60000, gcTime: 86400000 }, refetchInterval: 300000 });
+    mcp.watchTool(LINEAR, "list_projects", projInput, onProjects, { cache: { staleTime: 60000, gcTime: 86400000 }, refetchInterval: 300000 });
+    mcp.watchTool(LINEAR, "get_status_updates", updInput, onUpdates, { cache: { staleTime: 60000, gcTime: 86400000 }, refetchInterval: 300000 });
     ensureToday();
   })();
   (async () => {

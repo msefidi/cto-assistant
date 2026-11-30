@@ -8,7 +8,7 @@ metadata:
   modified: 2026-11-19T11:20:12.099Z
 ---
 
-The choice of AI platform for FOMF's non-technical departments lives in `enterprise-ai/`: `AGENTS.md` is the brief (current set-up and spend, criteria, shortlist, open points, source map), `docs/decisions.md` and `docs/log.md` the record. Board issue CTO-8, with CTO-7 (Google's offer) as sub-issue. Read the brief before advising; this note is only the pointer.
+The choice of AI platform for FOMF's non-technical departments lives in `enterprise-ai/`: `AGENTS.md` is the brief (current set-up and spend, criteria, shortlist, open points, source map), `docs/decisions.md` and `docs/log.md` the record. Board project "Enterprise AI platform" on `CTO`. Read the brief before advising; this note is only the pointer.
 
 - **Scope:** only the non-technical departments. Product & Engineering stays on Claude Team (Claude Code, Claude Design).
 - **Vendor prices stay in the repo**, never on Linear.

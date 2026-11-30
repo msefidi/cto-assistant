@@ -8,7 +8,7 @@ Prices and question quotas of the Eviplex B2C tiers (Free, Plus, Pro) in DE/AT a
 
 - **Next step (student package):** EVP-1385 (Backlog, assigned to Mahyar). Open: which FOMF data marks a programme student, and the page copy. (EVP team)
 - **Next step:** check what is live today in Stripe and on eviplex.com, confirm the real cost per question (heavy users included), then settle the proposal with Wafa. (Mahyar, by 27 Nov)
-- **Next date:** check-in 27 Nov 2026 (CTO-30).
+- **Next date:** check-in 27 Nov 2026 (CTO-37).
 - **Waiting on:** Mahyar.
 
 ### Proposal (Mahyar with Wafa, 25 Nov 2026, not decided)
@@ -78,7 +78,7 @@ Where this topic lives outside this folder. A catch-up searches every row.
 | Slack | none |
 | SharePoint | Sales Membership › Preislisten GMS › "2025_08_Staffelpreise GMS DE-AT-CH inkl. Klinik-Modell.xlsx" (Eviplex block, hospital prices). The proposal spreadsheet from 25 Nov: location not recorded (screenshot in the session only). |
 | Notion | "FOMF All Access" (Eviplex terms for members per tier); Eviplex CS rulebook "Eviplex – Customer Support: Zuständigkeiten, Abläufe & verbindliche Aussagen". |
-| Linear | Board issue CTO-30 (private team cto-assistant), sub-issue CTO-16 (annual payments); related CTO-15 (selling outside the app stores). Product work in team EVP: EVP-1385 (student package; Backlog, assigned to Mahyar). |
+| Linear | Board project "Eviplex pricing" (private team cto-assistant), with issues CTO-37 (Stripe check, settle with Wafa), CTO-16 (annual payments) and CTO-15 (selling outside the app stores). Product work in team EVP: EVP-1385 (student package; Backlog, assigned to Mahyar). |
 | Other | Stripe (live prices); meviq repo: `chatConfig.quota`, `web/shared-ui/pricing/plan-content.ts`; eviplex.com pricing page. |
 
 ## Files

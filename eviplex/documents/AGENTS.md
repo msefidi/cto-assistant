@@ -51,7 +51,7 @@ A product decision on documents in Eviplex: which use case, which tiers, where t
 | Slack | none yet |
 | SharePoint | CH pitch with tech fact sheet: eng › 09-Eviplex/Marketing Planung/03_Pitches/Eviplex final |
 | Notion | Meviq › 01 - Product › "KIS and PVS integration – research" |
-| Linear | Board issue CTO-22 (private team cto-assistant), sub-issue CTO-29 (call with Hansueli). EVP: project "Patient context in chat" (P-EVP-246), project "MDR assessment" (P-EVP-245), backlog issues EVP-935 "Upload lab results and patient documentation" and EVP-1289 "Structured patient content" |
+| Linear | Board project "Eviplex patient documents" (private team cto-assistant), with issues CTO-29 (call with Hansueli), CTO-33 (Johner Institute) and CTO-38 (product framing). EVP: project "Patient context in chat" (P-EVP-246), project "MDR assessment" (P-EVP-245), backlog issues EVP-935 "Upload lab results and patient documentation" and EVP-1289 "Structured patient content" |
 | Other | https://alpineai.swiss (pages /gesundheitswesen/, /sicherheit/, /produkt/; read 18 Nov 2026) |
 
 ## Files
