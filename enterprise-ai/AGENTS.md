@@ -85,7 +85,7 @@ A decision on the platform for the non-technical departments, made in time to ac
 | Slack | none so far |
 | SharePoint | none so far |
 | Notion | Decisions database: "Claude / AI Implementation" (13 Jul 2026); Executive Board Meetings database, page "2026.11.23" (pilot decision, governance duties, inventory template attached); page "Entwurf FOMF-KI-Nutzungsrichtlinie" (draft AI usage policy) |
-| Linear | Board issue CTO-8 (private team cto-assistant); sub-issue CTO-7 (Google's offer) |
+| Linear | Board project "Enterprise AI platform" (private team cto-assistant), with issues CTO-7 (Google's offer), CTO-25 (Copilot setting), CTO-47 (pilot accounts) and CTO-48 (onboarding Wafa and Sina) |
 | Other | Glean decks attached to the 21 Sep recap mail; Claude Enterprise admin console (seats, usage) |
 
 ## Files

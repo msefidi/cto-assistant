@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # SessionStart hook: prints Mahyar's board (Linear team CTO) into the session context.
-# Lists every open issue and every issue changed since the last session that ran this hook.
+# Lists the open projects (one per long-running topic) with their health, every open issue, and every
+# issue changed since the last session that ran this hook.
 # The Linear personal API key lives in GCP Secret Manager (secret cto-assistant-linear-api-key in
 # project fomf-common), so every machine gets it. Each machine caches it as LINEAR_API_KEY in the
 # git-ignored .env at the repo root, so a session start needs no gcloud call and still works when the
@@ -32,7 +33,7 @@ else
   query() {
     curl -sS --max-time 8 https://api.linear.app/graphql -H "Content-Type: application/json" \
       -H @<(printf 'Authorization: %s\n' "$1") \
-      -d '{"query":"{ issues(first: 200, filter: {team: {key: {eq: \"CTO\"}}}) { nodes { identifier title dueDate updatedAt state { name type } labels { nodes { name } } parent { identifier } assignee { name } } } }"}' 2>&1
+      -d '{"query":"{ issues(first: 200, filter: {team: {key: {eq: \"CTO\"}}}) { nodes { identifier title dueDate updatedAt state { name type } labels { nodes { name } } parent { identifier } project { name } assignee { name } } } projects(first: 50, filter: {accessibleTeams: {some: {key: {eq: \"CTO\"}}}}) { nodes { name updatedAt targetDate status { name type } labels { nodes { name } } lastUpdate { health createdAt } } } }"}' 2>&1
   }
   KEY="$(cached_key)"; FROM=cache
   [ -z "$KEY" ] && { KEY="$(fetch_key)"; FROM=gcp; }
@@ -54,12 +55,19 @@ OUT="$(printf '%s' "$RESPONSE" | jq -r --arg last "$LAST" --arg now "$NOW" '
     | def line: "- \(.identifier) [\(.state.name)] \(.title)"
         + (if .dueDate then " · due \(.dueDate)" else "" end)
         + (if (.labels.nodes | length) > 0 then " · " + (.labels.nodes | map(.name) | join(", ")) else "" end)
+        + (if .project then " · project \(.project.name)" else "" end)
         + (if .parent then " · sub-issue of \(.parent.identifier)" else "" end);
-    ($all | map(select(.state.type | IN("completed", "canceled", "duplicate") | not))
+    def pline: "- \(.name) [\(.status.name)]"
+        + (if .lastUpdate then " · \(.lastUpdate.health) since \(.lastUpdate.createdAt[0:10])" else " · no update yet" end)
+        + (if .targetDate then " · target \(.targetDate)" else "" end)
+        + (if (.labels.nodes | length) > 0 then " · " + (.labels.nodes | map(.name) | join(", ")) else "" end);
+    ((.data.projects.nodes // []) | map(select(.status.type | IN("completed", "canceled") | not)) | sort_by(.name)) as $projects
+    | ($all | map(select(.state.type | IN("completed", "canceled", "duplicate") | not))
           | sort_by(.dueDate // "9999-12-31")) as $open
     | ($all | map(select($last != "" and .updatedAt > $last)) | sort_by(.updatedAt) | reverse) as $changed
     | "## Board (Linear team CTO), read \($now)\n"
       + "Sync rule (AGENTS.md, Board): write into the matching topic brief whatever Mahyar changed here.\n\n"
+      + "### Projects (\($projects | length))\n" + ($projects | map(pline) | join("\n")) + "\n\n"
       + (if $last == "" then "First run: no earlier session to compare with.\n"
          elif ($changed | length) == 0 then "No issue changed since the last session (\($last)).\n"
          else "### Changed since the last session (\($last))\n" + ($changed | map(line) | join("\n")) + "\n" end)
