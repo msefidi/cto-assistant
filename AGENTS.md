@@ -38,7 +38,7 @@ Company figures come only from the page "FOMF in Zahlen", linked from the Produk
 ## Org
 
 ### Executive Board (FOMF leadership)
-- **Wafa** & **Sina** — co-founders
+- **Wafa** (Co-CEO) & **Sina** — co-founders
 - **Habib** — CGO
 - **Erfan** — CFO
 - **Mahyar** — CTO (this user)

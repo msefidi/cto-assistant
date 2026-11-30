@@ -2,6 +2,23 @@
 
 Newest first. One entry per event or result. Decisions go in `decisions.md`, one line each. Each entry ends with who said it and where, in brackets. Summarise the source; the original stays where it is.
 
+## 2026-11-28: Langdock has no design system
+
+Checked in the docs: there is no workspace brand definition that generated outputs follow, the way Claude's design systems do. The closest pieces: **file templates** (.pptx/.potx/.docx/.dotx/.pdf in the Library; new files take the template's layout, fonts and colours; shareable with the workspace by an admin, attachable to an agent; need Skills enabled), **workspace-mandated Skills** (up to 8, text instructions such as brand tone, regular chats only), the **company description** (text context, regular chats only) and workspace **branding** (styles the Langdock interface, not the outputs). Nothing documented for HTML apps or code-editor output, or for images. Not read: PowerPoint add-in ("your company's design"). (Claude, session with Mahyar; docs.langdock.com: library/file-templates, guides/library/presentation-templates, skills/workspace-skills, admin/workspace)
+
+## 2026-11-27: Andreas's Langdock minus points checked
+
+Checked against Langdock's docs and pricing page:
+- **Confirmed:** app code is changed only through chat. Core shares an app with at most 5 people, and Work shares it without limit. Apps use each user's own connection. App analytics give totals only. open_url fetches a page as text (3 calls per turn), and no browser agent is documented.
+- **Partly wrong:** workflows are not extra by default. Core includes 2,500 runs a month and Work 10,000. The add-on is €449 (40k runs) or €999 (100k), per workspace per month on annual billing, and model usage comes on top. Agents can run with a preselected connection, and API-key connections can be shared with the workspace, so prepared data works through an agent, not an app.
+- **Not documented:** the 32-call limit, the HubSpot warning (it matches HubSpot's rule for unverified apps; an admin can set FOMF's own OAuth client) and the minor glitches. Apps are in early access.
+
+(Andreas, to Mahyar; Claude, session with Mahyar; docs.langdock.com, langdock.com/pricing)
+
+## 2026-11-27: ChatGPT Enterprise checked before applying
+
+Mahyar wants to apply through OpenAI's sales form and name the existing API Enterprise Agreement (org ID). OpenAI's own pages: EU data residency at rest (EEA + Switzerland) and EU inference residency for Enterprise at no extra cost, but only for new workspaces and after approval by sales; Apps, MCP and web search fall outside residency. Retention is admin-set, deleted chats go within 30 days; zero retention exists only for the API. No training by default, DPA by form, SOC 2 Type 2; no ISO named. Agents "ChatGPT Work" and Codex; SharePoint and Outlook named, no connector list. No public price; third-party sites report about 150 seats minimum and about $60 per seat per month (unconfirmed). Nothing public on combining the API agreement with Enterprise. (Claude, session with Mahyar; openai.com/enterprise-privacy, help.openai.com article 9903489, chatgpt.com/pricing)
+
 ## 2026-11-25: Langdock's data processing agreement needs no signature
 
 Langdock's agreement (Art. 28 GDPR, PDF at langdock.com/dpa) is concluded automatically with the Terms of Use when you sign up. The party is the company that provides the workspace, so the pilot workspace must be set up under FOMF's company billing details, not the trial seat. Art. 28(9) GDPR accepts electronic form. The open question is which FOMF company is billed when staff in DE, AT and CH take part (Felix Dümpert). (Claude, session with Mahyar; Langdock Terms, privacy policy, docs)

@@ -4,11 +4,11 @@ FOMF bid in the public tender of the Ärztekammer Wien (ÄKW) for a streaming pl
 
 ## Status
 
-**As of 13 Nov 2026:** Won unofficially (by phone, 11 Nov); the official award is pending. Delivery is not planned: no owner per build item, no Linear project.
+**As of 27 Nov 2026:** Won unofficially (by phone, 11 Nov); the official award is pending. Breitenfeld holds an Aufklärungsgespräch on data protection on Mon 30 Nov, 15:30, at ÄKW and on Teams (Sina, Andreas Eberl, Mahyar). Talking points: `docs/prep-2026-11-30-aufklaerungsgespraech.md`. Delivery is not planned: no owner per build item, no Linear project.
 
-- **Next step:** plan the delivery for 01.02.2027 (proposed, not yet confirmed by Mahyar). The first item would be the silent-SSO prototype.
-- **Next date:** official award, which the tender schedules for KW 49 (30 Nov to 6 Dec 2026). Service start 01.02.2027.
-- **Waiting on:** ÄKW and Breitenfeld for the official award.
+- **Next step:** align the two-layer data model (ÄKW access as processing for ÄKW, FOMF account as FOMF's own contract) with Sina, Andreas and Felix Dümpert before 30 Nov; then plan the delivery for 01.02.2027, starting with the silent-SSO prototype.
+- **Next date:** Aufklärungsgespräch 30 Nov, 15:30. Official award, which the tender schedules for KW 49 (30 Nov to 6 Dec 2026). Service start 01.02.2027.
+- **Waiting on:** Breitenfeld for the meeting and the official award.
 
 ## Goal
 
@@ -26,14 +26,14 @@ On 01.02.2027 ÄKW doctors reach FOMF content from ÄKW's Ärzte Service Portal 
 | Felix Dümpert | Data protection officer; in copy on the tender thread |
 | Dr. Glaser (ÄKW) | Our contact at ÄKW; argued for FOMF in ÄKW's Präsidialsitzung |
 | ÄKW's head of IT (name not recorded) | Mahyar's counterpart for the ÄSP interface |
-| RA Kröswang, Breitenfeld Rechtsanwälte | Runs the tender for ÄKW; formal communication goes through their portal |
+| RA Mag. Michael Kröswang, Breitenfeld Rechtsanwälte | Runs the tender for ÄKW; formal communication goes through their portal; leads the Aufklärungsgespräch of 30 Nov |
 
 ## Open points
 
 - Silent SSO inside an iFrame is unproven. Prototype `prompt=none` in Safari, Firefox and Chrome before building on it. (owner: Mahyar)
 - It is not confirmed that the ÄSP supports OIDC. ÄKW's effort depends on it. (owner: Mahyar, with ÄKW's head of IT)
 - The full-account data model contradicts ÄKW's demand that FOMF neither uses nor stores member data: contract clause 15.3, and Beilage 2 takes precedence over our concept (contract 2.2). (owner: Mahyar)
-- The concept made the 01.02.2027 start conditional on an award by 15 Nov. The tender awards in KW 49. Whether the date still holds is not settled. (owner: Mahyar and Sina)
+- The concept made the 01.02.2027 start conditional on an award by 15 Nov. The tender awards in KW 49. Whether the date still holds is not settled. It matters because the contract text (Beilage 1, 7.5) requires the landing page to be implemented, live and accepted by 01.02.2027, and the implementation fee can be invoiced only after acceptance (10.5); the contract ranks above our concept (2.2). (owner: Mahyar and Sina)
 - Back-channel logout, the consent dialog, the leaver signal, per-specialty video selection, KPJ registration and the 20 % discount are new work with no owner yet. The SSO would run through Hydra/Keycloak in the user-service, like DocCheck. (owner: Mahyar)
 - The bid price and the final contract are not recorded in this folder. The April 2026 offer in SharePoint names €280k net a year.
 
@@ -49,7 +49,7 @@ On 01.02.2027 ÄKW doctors reach FOMF content from ÄKW's Ärzte Service Portal 
 
 | Where | What to search or open |
 |---|---|
-| Outlook | Search `ÄKW`, `ÄK Wien`, `Ärztekammer Wien`, `256139-00`. Threads so far: "Start Ausschreibung Ärztekammer Wien", "Ausschreibung ÄK Wien!", "Kooperation Ärztekammer Wien/Schnittstelle IT", "Claude soll das Konzept", "Abgabeprotokoll ÄK Wien", "eAbgabe: Abgabeinformation zu dem Verfahren 256139-00", "ÄKW antworten". Senders: Ute Schellerer, Andreas Eberl, Martin S. Taheri (Sina, who also writes from a private address as "S. M. Taheri"), Wafa Enayati. |
+| Outlook | Search `ÄKW`, `ÄK Wien`, `Ärztekammer Wien`, `256139-00`. Threads so far: "Start Ausschreibung Ärztekammer Wien", "Ausschreibung ÄK Wien!", "Kooperation Ärztekammer Wien/Schnittstelle IT", "Claude soll das Konzept", "Abgabeprotokoll ÄK Wien", "eAbgabe: Abgabeinformation zu dem Verfahren 256139-00", "ÄKW antworten", "Termin ÄK-Wien, 30.11. 15 30h". Senders: Ute Schellerer, Andreas Eberl, Martin S. Taheri (Sina, who also writes from a private address as "S. M. Taheri"), Wafa Enayati. |
 | Teams | Search `ÄKW OR Ärztekammer OR "ÄK Wien" OR "ÄK-Wien" OR Zuschlag`. Mahyar's 1:1 chat with Sina; the meeting chat where Andreas Eberl posted the win on 12 Nov; the group chat that arranged the 27 Oct presentation. |
 | Slack | Not searched yet. |
 | SharePoint | `Sales Membership/Ausschreibung Ärztekammer Wien`. Our drafts are the `_US` files. `original/` holds the tender documents, `Aktualisierung 16.10.2026/` the binding Q&A (`Bieteranfragen-161026.pdf`), `Unsere Angebote an Ärztekammer Wien/` the April 2026 offer. Concept as submitted: `ÄKW (Stream)-Konzept_Entwurf_MS_US_ST_v2.docx`. The letter of 4 Nov: `ÄKW _Stream_-Aufforderungsschreiben-041126.pdf`, shared in the Teams chat with Sina. |
@@ -63,3 +63,4 @@ On 01.02.2027 ÄKW doctors reach FOMF content from ÄKW's Ärzte Service Portal 
 |---|---|
 | `docs/decisions.md` | Every decision, one line each, newest first |
 | `docs/log.md` | Dated record of events and results, newest first |
+| `docs/prep-2026-11-30-aufklaerungsgespraech.md` | Talking points for the Aufklärungsgespräch of 30 Nov (German) |

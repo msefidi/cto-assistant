@@ -2,6 +2,14 @@
 
 Newest first. One entry per event or result. Decisions go in `decisions.md`, one line each. Each entry ends with who said it and where, in brackets. Summarise the source; the original stays where it is.
 
+## 2026-11-27: delivery dates in the documents
+
+The tender documents set one delivery date: 01.02.2027. The contract (Beilage 1) says group membership starts 01.02.2027 (4.2) and the landing page must be implemented, live and accepted by then (7.5); the contract starts at the award (4.1). The implementation fee is invoiced after acceptance (10.5). The bid terms name "Auftragsbeginn 01/2027" and award in KW 49. Our concept v2, section 6, lists kick-off right after the award, a test environment, a joint test and ÄKW acceptance before 01.02.2027, "provided the award comes by 15 Nov"; the contract ranks above the concept (2.2). The answers of 11 Nov ask ÄKW for a test environment, test accounts and a technical contact at least six weeks before go-live. No other milestone dates exist. (SharePoint, `Sales Membership/Ausschreibungen/Ausschreibung Ärztekammer Wien/`; session of 27 Nov)
+
+## 2026-11-27: prep for the Aufklärungsgespräch of 30 Nov
+
+Breitenfeld set the Aufklärungsgespräch for Mon 30 Nov, 15:30, at ÄKW (Weihburggasse) with a Teams link; the meeting planned for 19 Nov fell through. Kröswang's agenda is six data-protection points: roles for KPJ access, data sent at SSO (data minimisation), minimisation for the 8 videos, deletion on leaving the Ärzteliste, roles for the FOMF account ("only for ÄKW purposes"), separation of ÄKW record and FOMF account. The six points restate the questions of 4 Nov that we answered on 11 Nov (1.1 to 1.6): our answers never named controller and processor, and on deletion and "only for ÄKW purposes" they contradict ÄKW's demand. Sina wants FOMF to bring its own demands: the FOMF account stays independent, marketing allowed. Internal prep call Fri 27 Nov, 13:00. Talking points in `docs/prep-2026-11-30-aufklaerungsgespraech.md`; their core proposal is two layers: ÄKW access as processing on ÄKW's behalf, FOMF account as FOMF's own contract with the doctor. (Kröswang, mail to Andreas forwarded 26 Nov "Fw: Termin ÄK-Wien, 30.11. 15 30h"; Sina and Andreas, Teams chat 17 and 26 Nov; session of 27 Nov)
+
 ## 2026-11-13: folder set up
 
 Brief and log written from the memory note `aekw-tender` and a first search of Outlook and Teams. No Linear project exists for the delivery. Slack was not searched. (session with Mahyar)
