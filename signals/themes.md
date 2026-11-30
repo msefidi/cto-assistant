@@ -63,6 +63,7 @@ AI tooling risk, data handling, EU AI Act / MDR, shadow AI; ties to cybersecurit
 - **Open questions:** —
 - **Moves:** —
 - **Signals:**
+  - 2026-11-30 [Apple and OpenEvidence bring cited evidence answers to patients](entries/2026-11-30-apple-openevidence-patient-ai.md) — personalised answers from Apple Health data; 24 h deletion, no training (per Apple)
 
 ## AI in medical care
 What doctors, practices and hospitals actually adopt, and what blocks them; market signals for Eviplex and the platform.
@@ -71,4 +72,5 @@ What doctors, practices and hospitals actually adopt, and what blocks them; mark
 - **Open questions:** —
 - **Moves:** —
 - **Signals:**
+  - 2026-11-30 [Apple and OpenEvidence bring cited evidence answers to patients](entries/2026-11-30-apple-openevidence-patient-ai.md) — US study, 200k users; OpenEvidence moves from physicians to patients
   - 2026-11-23 [Practices adopt AI that buys time; unstructured letters are the blocker](entries/2026-11-23-practices-adopt-ai-that-buys-time.md) — MEDICA 2026 panel: time saved drives adoption, PDF discharge letters block it; KV Nordrhein pilot lab

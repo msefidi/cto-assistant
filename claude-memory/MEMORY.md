@@ -1,7 +1,7 @@
 - [Workspace repo setup](workspace-repo-setup.md) — own repo msefidi/cto-assistant (since 17 Nov 2026); memory lives in claude-memory/ (symlinked); PR + squash
 - [Artifact Index](artifact-index.md) — claude.ai page listing every workspace output (rows in its db); add a row when producing one
 - [Topic shape](topic-shape.md) — conventions go into the root AGENTS.md with a template; every folder is a topic in TOPICS.md; active topics copy _template/; no 'initiative'
-- [People: M365 names](people-m365-names.md) — Sina is Martin S. Taheri; Head of IT is Andreas Langer, not Andreas Eberl (ÄKW)
+- [People: M365 names](people-m365-names.md) — Sina is Martin S. Taheri; Wafa is a man, Co-CEO; Head of IT is Andreas Langer, not Andreas Eberl (ÄKW)
 - [Comms style: short](comms-style-short.md) — Mahyar's drafts: kind, clear, precise, short; ~5–8 lines, link out for details
 - [Research = sourced facts only](research-sourced-facts-only.md) — drop estimates/unverified claims from findings; suggestions may stay
 - [Analysis pages style](analysis-pages-style.md) — finding first in a small table, one caveat; build step by step; pasted definitions implemented literally
@@ -32,3 +32,4 @@
 - [How Mahyar plans](mahyar-daily-routine.md) — by hand from a plain priority list; one morning look; missed blocks and mail/Slack promises break the week
 - [No serif headings](no-serif-headings.md) — don't use Instrument Serif or other serif display fonts on Mahyar's pages; sans semibold headings
 - [Cross-company docs in Notion](notion-cross-company-docs.md) — FOMF teamspace > Docs ("01 - Documents") holds company-wide context; Produktwelt moved there 25 Nov 2026
+- [Stripe account team](stripe-account-team.md) — FOMF + Eviplex payments; Fenja Butterweck (AE) for both; rates and options in platform/knowledge/stripe.md
