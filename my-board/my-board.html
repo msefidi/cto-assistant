@@ -912,12 +912,8 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
   function renderProjects() {
     const wrap = el("div"); wrap.style.cssText = "display:grid;gap:18px";
     if (proj.status === "loading") { wrap.append(el("p", "loading", "Loading your projects from Linear…")); return wrap; }
-    if (proj.error && !proj.list.length) {
-      const c = errorCopy(proj.error), b = el("div", "banner " + c.tone);
-      b.append(el("p", null, proj.error.code === "not_in_manifest" ? "This page isn't allowed to read Linear projects yet. Republish it with list_projects and get_status_updates in its Linear tools." : c.text));
-      wrap.append(b); return wrap;
-    }
-    if (proj.updErr) { const b = el("div", "banner warn"); b.append(el("p", null, "Project updates didn't load, so health is missing. " + errorCopy(proj.updErr).text)); wrap.append(b); }
+    if (proj.error && !proj.list.length) { wrap.append(projBanner(proj.error, "projects")); return wrap; }
+    if (proj.updErr) wrap.append(projBanner(proj.updErr, "updates"));
     const list = openProjects();
     if (!list.length) { wrap.append(el("p", "empty", "No open projects on the board.")); return wrap; }
     [...AREAS, ""].forEach(a => {
@@ -931,6 +927,27 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
       g.append(head, ul); wrap.append(g);
     });
     return wrap;
+  }
+  // A watch never asks for the viewer's OK; on older runtimes that refusal arrives as upstream_error.
+  // So a failed projects read offers one direct call (which can ask), instead of a dead end.
+  function projBanner(err, what) {
+    const code = (err && err.code) || "unknown";
+    const asks = ["approval_required", "consent_required", "upstream_error"].includes(code);
+    const authz = ["needs_reauth", "server_not_connected", "blocked_by_policy", "selection_required", "not_granted", "capability_disabled", "capability_removed"].includes(code);
+    const b = el("div", "banner " + (authz ? errorCopy(err).tone : "warn"));
+    const lead = what === "updates" ? "Project updates didn't load, so health is missing." : "Your projects didn't load.";
+    const text = code === "not_in_manifest" ? `${lead} Linear projects are turned off for this page; allow Linear under the page's Permissions.`
+      : authz ? `${lead} ${errorCopy(err).text}`
+      : asks ? `${lead} The page may need your OK to read Linear projects (${code}).`
+      : `${lead} Linear didn't answer (${code}).`;
+    b.append(el("p", null, text));
+    if (!authz && code !== "not_in_manifest" && mcp) {
+      const btn = el("button", null, asks ? "Allow and load" : "Try again"); btn.type = "button";
+      btn.addEventListener("click", () => { btn.disabled = true; btn.textContent = "Loading…"; loadProjectsOnce(); });
+      b.append(btn);
+    }
+    if (code === "not_in_manifest") { const btn = el("button", null, "Open permissions"); btn.type = "button"; btn.addEventListener("click", async () => { try { const pm = await window.claude.use("permissions"); if (pm) await pm.manage(); } catch (e) {} }); b.append(btn); }
+    return b;
   }
   function projectRow(p) {
     const k = pkey(p), h = healthOf(p);
@@ -1522,7 +1539,8 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
   }
   const projInput = { team: TEAM, limit: 50, fields: PFIELDS };
   const updInput = { type: "project", user: "me", orderBy: "createdAt", limit: 100 };
-  function onProjects(ev) {
+  function onProjects(ev, direct) {
+    if (ev.type === "error" && !direct) retryOnce(ev.error);
     if (ev.type === "data") {
       const p = ev.result && ev.result.payload;
       proj.list = p && Array.isArray(p.projects) ? p.projects : [];
@@ -1535,7 +1553,8 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
     render();
   }
   // Keeps the newest update per project (matched by the project's uuid).
-  function onUpdates(ev) {
+  function onUpdates(ev, direct) {
+    if (ev.type === "error" && !direct) retryOnce(ev.error);
     if (ev.type === "data") {
       const p = ev.result && ev.result.payload, m = new Map();
       (p && Array.isArray(p.statusUpdates) ? p.statusUpdates : []).forEach(u => {
@@ -1549,6 +1568,21 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
       if (AUTHZ.has(proj.updErr.code)) proj.updates = new Map();
     }
     render();
+  }
+  // One direct read of projects and updates (callTool can ask for the viewer's OK; a watch cannot).
+  async function loadProjectsOnce() {
+    if (!mcp) return;
+    await Promise.all([
+      mcp.callTool(LINEAR, "list_projects", projInput).then(r => onProjects({ type: "data", result: r }, true), e => onProjects({ type: "error", error: e }, true)),
+      mcp.callTool(LINEAR, "get_status_updates", updInput).then(r => onUpdates({ type: "data", result: r }, true), e => onUpdates({ type: "error", error: e }, true)),
+    ]);
+  }
+  // A retryable failure (e.g. consent not decided just now) is retried once, after its retryAfterMs.
+  let projRetried = false;
+  function retryOnce(err) {
+    if (projRetried || !err || !err.retryable) return;
+    projRetried = true;
+    setTimeout(loadProjectsOnce, Math.max(1000, Number(err.retryAfterMs) || 0) + Math.round(Math.random() * 800));
   }
   async function loadOnce() {
     if (!mcp) return;
