@@ -27,7 +27,7 @@ Compare by category only (klinische Wissensportale, internationale KI-Tools, gen
 | Market | What holds |
 |---|---|
 | Germany, Austria | Home markets; the Google PSA covers DE and AT (signed 24 Nov 2026) |
-| Switzerland | B2B to hospitals (Hirslanden Zürich asked, Oct 2026). EU hosting only, no Swiss-hosting offer; cantonal DPOs may ask for Swiss servers. Art. 321 StGB is not covered by Google until an Enterprise Agreement PSA exists. See `claims-and-legal.md`. |
+| Switzerland | B2B to hospitals (Hirslanden Zürich asked, Oct 2026). EU hosting only, no Swiss-hosting offer; cantonal DPOs may ask for Swiss servers. Art. 321 StGB is not covered by Google until an Enterprise Agreement PSA exists. See `claims-and-legal.md`. Guidelines are weighted by the user's country (from the FOMF account): for CH users Swiss first, then DE, EU, FR; international ones in a separate comparison (live since 30 Nov 2026, EVP-1353). About 460 CH-tagged guidelines, mainly SGInf, SGPP, SGGG, ORL-HNO, Neonet and Onkopedia; **no mediX** and no Swiss hypertension guideline (index checked 1 Dec 2026). |
 | Romania | Through the partner Medichub (referral of doctors), see `../partnermodell/` |
 | UAE | One contact (Oct 2026). The deck offered regional and in-country hosting and made no UAE compliance claims, see `claims-and-legal.md` |
 

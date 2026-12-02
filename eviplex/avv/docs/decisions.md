@@ -2,6 +2,9 @@
 
 One line per decision, newest first. Each line ends with who decided and where. A line is never edited; when a decision changes, add a new line that says which one it replaces.
 
+- 2026-12-02: Google Enterprise Agreement: one-year commit of USD 300k, no headroom; replaces the USD 250k of 30 Nov. Marketplace counts up to 25 % (Google, 1 Dec). (Mahyar, session)
+- 2026-11-30: Max focuses Eviplex model testing on Google models: if FOMF signs the Enterprise Agreement, Google is the only path to Art. 321 StGB cover in Switzerland. (Mahyar, session)
+- 2026-11-30: Google Enterprise Agreement: offer a one-year commit of about USD 250k, not multi-year; replaces Alex's draft of USD 260k as FOMF's starting position. (Mahyar, mail to Stefanie Wonneberger "Re: FW: Proposal Commit _ FomF")
 - 2026-11-27: B2B SLA (Anlage 5): outages at OpenAI or Google do not count against the 99.5 % monthly availability; if Eviplex still answers, slower or with less, that is degraded mode, not an outage. (Mahyar, session)
 - 2026-11-27: B2B SLA (Anlage 5): response times run only within support hours (Mon–Fri 9–17); no on-call. (Mahyar, session)
 - 2026-11-27: B2B deletion policy: Mahyar delivers it to Habib before 20 Dec 2026; § 8.4 of the B2B contract is to point to it. (Mahyar, session)

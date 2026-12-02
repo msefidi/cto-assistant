@@ -2,6 +2,14 @@
 
 Newest first. One entry per event or result. Decisions go in `decisions.md`, one line each. Each entry ends with who said it and where, in brackets. Summarise the source; the original stays where it is.
 
+## 2026-11-30: no ÄKW validation exists yet
+
+The learning-platform code (main, 30 Nov) has nothing ÄKW-specific; "medical chamber" appears only in the per-event CME attendance report. The Notion PRD "ÄK Wien" (not started) plans the check: OIDC client to ÄKW's Keycloak, ÄKW login or ID Austria, membership status checked at every login, group access for active regular members only, account created from ÄKW data at first access. It sends name, e-mail and ÖÄK number at every login, more than the minimal set in our prep; it also lists a "Partner Membership Verified" event by ÖÄK number in onboarding, and leaves KPJ verification open. (fomf-learning-platform; Notion PRD; session of 30 Nov)
+
+## 2026-11-30: Vienna figures for the meeting
+
+Raphaela asked Product for Vienna figures for Sina and Andreas; Vahid answered from Metabase: 5,322 registered doctors in Vienna, 407 with All Access B2C, 91 B2B, 1,334 without All Access but regularly engaged. Vienna means home address, so B2B is likely low; "regularly" is Vahid's own threshold. Added to the prep. (Raphaela and Vahid, Slack, 30 Nov 08:30 and 08:37)
+
 ## 2026-11-27: delivery dates in the documents
 
 The tender documents set one delivery date: 01.02.2027. The contract (Beilage 1) says group membership starts 01.02.2027 (4.2) and the landing page must be implemented, live and accepted by then (7.5); the contract starts at the award (4.1). The implementation fee is invoiced after acceptance (10.5). The bid terms name "Auftragsbeginn 01/2027" and award in KW 49. Our concept v2, section 6, lists kick-off right after the award, a test environment, a joint test and ÄKW acceptance before 01.02.2027, "provided the award comes by 15 Nov"; the contract ranks above the concept (2.2). The answers of 11 Nov ask ÄKW for a test environment, test accounts and a technical contact at least six weeks before go-live. No other milestone dates exist. (SharePoint, `Sales Membership/Ausschreibungen/Ausschreibung Ärztekammer Wien/`; session of 27 Nov)

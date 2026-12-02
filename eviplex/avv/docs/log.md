@@ -2,6 +2,26 @@
 
 Newest first. One entry per event or result. Decisions go in `decisions.md`, one line each. Each entry ends with who said it and where, in brackets. Summarise the source; the original stays where it is.
 
+## 2026-12-02: Commit of USD 300k and billing account sent to Google
+
+Mahyar answered Stefanie (cc Laura Latsch): billing account 010C6F-F904E0-0CE258 (FomF GmbH), which holds all projects incl. Eviplex; Eviplex might move to another billing account, asked whether the agreement can consider that; FOMF needs invoice-based billing instead of card payment (card limits); commit 300k, without the headroom of 250k. He did not ask for the discount and credits at 300k explicitly. (Mahyar, mail "Re: FW: Proposal Commit _ FomF", 2 Dec 07:55 CET)
+
+## 2026-12-01: Google: Marketplace counts up to 25 %; 250k is below FOMF's run rate
+
+Stefanie forwarded the questions to Christian Putzar; answers to follow. She asks which billing (payment) account the commit contract should name. She is checking credits or discounts for a one-year USD 250k commit, but notes that Google's system shows average annual consumption above USD 300k excluding Marketplace, so 250k would be below current usage. Marketplace purchases (incl. Private Offers) count toward the commit up to 25 % of it; commit discounts do not apply to Marketplace SKUs. (Stefanie Wonneberger, cc Laura Latsch; mail "Re: FW: Proposal Commit _ FomF", 1 Dec 11:45 CET)
+
+## 2026-11-30: Commit amount and questions for Christian sent to Google
+
+Mahyar answered Stefanie: about €297k Google Cloud spend in the last 12 months including Marketplace; his understanding that Marketplace does not count toward the commit, asked her to confirm; proposed a one-year commit of about USD 250k. For Christian Putzar he listed counsel's five points of 18 Nov (access, retention and deletion, training, location and access, audit and incidents) as assurances to possibly make part of an Enterprise Agreement, and asked whether an agreement with FOMF can cover both FOMF and Eviplex. No call date in the mail; the Swiss PSA was not repeated (asked on 25 Nov). Google has the ball. (Mahyar, mail "Re: FW: Proposal Commit _ FomF", 30 Nov)
+
+## 2026-11-30: GCP spend re-checked for the commit answer
+
+Net spend Dec 2025 to Nov 2026 (Nov not yet final): about €297k, average €24.8k a month; Sep to Nov about €23.5k a month. Elastic Cloud (Marketplace) about €39k and Maps/Geocoding about €7k of it, so about €251k (about $290k) without them. All projects are on billing account 010C6F, Eviplex included: meviq-prod about €43k, medical-copilot-dev €1.5k. Without Eviplex, Elastic and Maps about €206k (about $240k). Vertex AI about €11k plus Vertex AI Search €2.6k. This replaces the Aug–Oct annualised figures of 25 Nov ($306k, $258k without Elastic and Maps). (Claude, session with Mahyar; BigQuery `fomf-v2-prod.billing_export_standard`)
+
+## 2026-11-26: Google asks for the commit amount, growth and the questions for Christian
+
+Mahyar replied on the PSA thread that he forwarded Alex's proposal and wants to discuss the next step to the offline terms (07:21 CET). Stefanie then asked for the annual consumption to include in the Enterprise Agreement, any expected growth over the coming years, and the specific questions for Christian Putzar; no call date confirmed. Mahyar has the ball. (Mahyar, mail "Re: DRAFT version - PSA", 26 Nov; Stefanie Wonneberger, mail "Re: FW: Proposal Commit _ FomF", 26 Nov 10:48 CET)
+
 ## 2026-11-27: Mahyar answered Habib on the B2B contract
 
 Mahyar replied to all (Habib, Wafa; cc Jasmin Naimi, Ute Schellerer): deletion policy by 20 Dec; § 8.4 cannot be promised as written (Google backups up to 180 days, DIN 66399 is for physical media) and should point to the policy; § 4.5 conflicts with full deletion and hangs on Habib's question to Mandy about FOMF's role. SLA: the LLM providers define no degraded mode; Mahyar sends their availability promises and proposes Eviplex's own definition, with provider outages excluded from the 99.5 % and response times within support hours only. Prices and licences: he goes through them with Wafa; Anlage 3 to say per-user pricing with one shared quota for the organisation. Not in the mail: the tax clause (§ 7.5) and the missing Swiss cover (Art. 321 StGB). (Mahyar, reply "Re: B2B-Vereinbarung Eviplex – offene Punkte, SLA und abschließende Prüfung", 27 Nov 08:49 CET)
