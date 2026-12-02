@@ -4,13 +4,13 @@ Habib (CGO) is negotiating master service agreements (MSAs) with two pharma spon
 
 ## Status
 
-**As of 19 Nov 2026:** Two requests from Habib are open, and Outlook shows no reply from Mahyar to either.
+**As of 1 Dec 2026:** Both requests from Habib are open; he nudged on Madrigal on 1 Dec and wants both MSAs final before year end.
 
-1. **Moderna** (MSA contract ID 102611, Moderna Switzerland GmbH): Moderna's security requirements (referenced in MSA Section 3.9) arrived on 22 Sep 2026 and need FOMF's acknowledgement or feedback. Habib wants the MSA final for 2027 before the end of the year.
-2. **Madrigal**: the MSA is negotiated apart from details and includes a Data Privacy Addendum. Habib needs the list of sub-processors: every system that processes data about the pharma company's employees (he assumes Microsoft and HubSpot), plus the platform's services that process user data, because the client gets access to the platform. Felix has no overview because the platform's processing register (Verarbeitungsverzeichnis) is not final.
+1. **Moderna** (MSA contract ID 102611, Moderna Switzerland GmbH): Moderna's security requirements (referenced in MSA Section 3.9) arrived on 22 Sep 2026 and need FOMF's acknowledgement or feedback. No reply from Mahyar yet.
+2. **Madrigal**: MSA nearly final, with a Data Privacy Addendum (Exhibit C). Annex III (sub-processors) and Annex II (TOMs) are blank. A sub-processor list exists in `../knowledge/subprocessors.md` (legal entities, addresses, contacts and most locations still to fill); a reply to Habib was drafted on 1 Dec. The DPA requires Madrigal's prior written consent for every new sub-processor.
 
-- **Next step:** Mahyar reads Moderna's security requirements and the Madrigal MSA/DPA and replies to Habib on both (week of 23 Nov).
-- **Next date:** 27 Nov 2026 (target for the reply); year end (Moderna MSA final)
+- **Next step:** Mahyar sends the Madrigal reply; Felix fills addresses and contacts and, with Mahyar, Annex II (TOMs). Then Moderna's security requirements.
+- **Next date:** 3 Dec 2026 (Madrigal reply sent); year end (both MSAs final)
 - **Waiting on:** Mahyar
 
 ## Goal

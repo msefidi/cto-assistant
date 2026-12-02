@@ -39,6 +39,20 @@ Die sechs Punkte sind unsere Antworten 1.1 bis 1.6 vom 11.11., neu formuliert. S
 
 Keine gemeinsame Verantwortlichkeit (Art. 26) anbieten: Die macht beide für alles haftbar.
 
+## Zahlen Wien (Vahid, Metabase, 30.11.)
+
+Aggregiert, Stand 30.11.2026; "Wien" = Wohnadresse PLZ 1010–1230 oder Bundesland Wien; Ärztinnen inkl. Assistenzärztinnen.
+
+| | Ärztinnen in Wien |
+|---|---|
+| Registriert bei FOMF | 5.322 (rund ein Drittel der ca. 15.300 ÄKW-Mitglieder) |
+| All Access B2C | 407 (440 inkl. unbezahlter Verlängerung und pausiert) |
+| All Access B2B | 91 (eher zu niedrig: Klinik in Wien, Wohnort außerhalb fehlt) |
+| Ohne All Access, regelmäßig aktiv | 1.334 (davon 1.265 mit Kursbesuch in 12 Monaten) |
+| Ohne All Access, irgendeine Aktivität in 12 Monaten | 1.656 |
+
+"Regelmäßig" (≥3 aktive Monate von 12 oder ein Kurs) ist Vahids eigene Schwelle. Nutzen im Gespräch: Viele ÄKW-Mitglieder haben schon ein FOMF-Konto unter FOMF-Bedingungen; das stützt Punkt 5 und 6 (FOMF-Konto eigenständig, Verknüpfung nur durch eigene Anmeldung). Nur als gerundete Größenordnung nennen.
+
 ## Die sechs Punkte
 
 **1. KPJ-Studierende: Rollenverteilung**

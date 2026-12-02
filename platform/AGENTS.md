@@ -46,6 +46,7 @@ The medical team owns course content. Habib's EB project "PA-analysis" (SharePoi
 | `knowledge/b2c-members.md` | Agreed definitions and what we know about members: renewal, churn, acquisition, numbers by product |
 | `knowledge/data.md` | Where the data lives: BigQuery tables, Metabase, how to query |
 | `knowledge/tech-and-security.md` | Stack, legacy systems, incidents, bot traffic |
+| `knowledge/subprocessors.md` | Third parties that process platform user data and partner contact data; reference for customer DPAs (built 1 Dec 2026) |
 | `knowledge/stripe.md` | Stripe account team (FOMF and Eviplex), payment rates, how we use it, products Stripe proposed |
 | `knowledge/products/` | One file per product: what it is, catalogue, prices, packaging, data model, audience |
 
