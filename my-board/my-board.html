@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: tabs Projects · All · Unscheduled · Overdue · This week · Today. Projects lists the open CTO projects (one per long-running topic) by area, each with the health of its latest project update, its next open issue and counts; a row opens the project in the side panel (latest update, open issues, description). The issue tabs show one list of open CTO issues grouped by priority, each row with Linear-style priority and status icons; a row opens its details in a side panel. Reads Linear live; the CTO statuses Unscheduled, This week and Today are the plan and drive the tabs; the status icon is a menu and the hover actions set the status, both written back to Linear. Overdue uses the due date (check-in date), which the page never changes. The Today tab has two columns: the Today issues (not timeboxed on top, timeboxed below) and today's agenda (Outlook events, read live, plus the timeboxes). Dragging an issue onto the agenda sets its slot; slots live in the page's own database (collection slots), never in Linear. */
+/* Layout: tabs Projects · All · Unscheduled · Overdue · This week · Today. Projects lists the open CTO projects (one per long-running topic) by area, each with the health of its latest project update, its next open issue and counts; a row opens the project in the side panel (latest update, open issues, description). The issue tabs show one list of open CTO issues grouped by priority, each row with Linear-style priority and status icons; a row opens its details in a side panel. Reads Linear live; the CTO statuses Unscheduled, This week and Today are the plan and drive the tabs; the status icon is a menu and the hover actions set the status, both written back to Linear. The due date (check-in date) is changed from the date chip on a row or in the panel, and it sets the status: today or earlier → Today, later this week → This week, next week or later → Unscheduled (clearing it leaves the status). On opening (and when the day turns) the page reads Linear fresh and moves forward each open issue dated today (to Today) or later this week (to This week), never backward and never an issue whose status was set today. Overdue uses the due date. The Today tab has two columns: the Today issues (not timeboxed on top, timeboxed below) and today's agenda (Outlook events, read live, plus the timeboxes). Dragging an issue onto the agenda sets its slot; slots live in the page's own database (collection slots), never in Linear. */
 :root {
   --bg: #f3f5f7; --surface: #ffffff; --sunk: #e9edf1; --ink: #18202b; --muted: #5b6574; --faint: #8a93a1; --line: #dde2e8; --line-soft: #edf0f3;
   --accent: #12676b; --accent-soft: #e2f0ef; --accent-ink: #ffffff;
@@ -111,7 +111,7 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
 .row .meta { display: flex; flex-wrap: wrap; gap: 5px; font-size: 0.74rem; color: var(--muted); align-items: center; }
 .tag { display: inline-flex; gap: 5px; align-items: center; padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; line-height: 1.5; }
 .tag.overdue { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); }
-.tag.today { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.tag.due-today { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
 .tag svg { width: 11px; height: 11px; flex: none; }
 .row .right { display: flex; gap: 6px; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
 .act { width: 28px; height: 28px; padding: 0; display: inline-grid; place-items: center; border-radius: 7px; color: var(--muted); background: var(--surface); }
@@ -140,6 +140,17 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
 .stbtn:hover, .stbtn[aria-expanded="true"] { background: var(--line); border-color: transparent; }
 .smenu { position: fixed; z-index: 40; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 4px; min-width: 200px; display: grid; gap: 1px; box-shadow: 0 8px 22px rgba(16, 20, 26, 0.16); }
 .smenu .mnote { padding: 6px 8px; font-size: 0.84rem; color: var(--muted); max-width: 260px; }
+/* Due date (check-in date): the chip is a button that opens the date menu; rows without a date show "Add date" on hover. */
+button.tag.datebtn { font: inherit; cursor: pointer; }
+button.tag.datebtn:hover, button.tag.datebtn[aria-expanded="true"] { border-color: var(--accent); color: var(--ink); }
+button.tag.datebtn.nodate { border-style: dashed; color: var(--faint); }
+@media (hover: hover) { .row .tag.nodate { opacity: 0; transition: opacity 0.12s; } .row:hover .tag.nodate, .row:focus-within .tag.nodate, .row .tag.nodate[aria-expanded="true"] { opacity: 1; } }
+.dmenu { min-width: 250px; }
+.dmenu .mhead { padding: 6px 8px 4px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.dmenu .mi .n { font-family: inherit; font-size: 0.76rem; }
+.dmenu .pick { display: flex; align-items: center; gap: 8px; padding: 6px 8px; font-size: 0.86rem; color: var(--ink); }
+.dmenu .pick input { flex: 1; min-width: 0; font: inherit; font-size: 0.84rem; padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); }
+.dmenu .rule { padding: 6px 8px 4px; font-size: 0.74rem; color: var(--faint); border-top: 1px solid var(--line-soft); margin-top: 3px; max-width: 250px; }
 .toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 50; max-width: calc(100% - 32px); display: flex; gap: 10px; align-items: center; background: var(--ink); color: var(--bg); border-radius: 10px; padding: 8px 10px 8px 14px; font-size: 0.86rem; box-shadow: 0 8px 22px rgba(16, 20, 26, 0.2); }
 .toast button { background: none; border: 0; color: inherit; font-weight: 600; text-decoration: underline; padding: 2px 4px; }
 .empty { color: var(--muted); margin: 0; padding: 18px; text-align: center; border: 1px dashed var(--line); border-radius: 12px; }
@@ -430,7 +441,7 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
   // ---------- one menu at a time: display, filter fields, or one field's values ----------
   let menu = null; // { type: "display" | "fields" | "values", field?, anchor: element id }
   const menuEl = document.getElementById("menu");
-  function openMenu(m) { if (smenu) { smenu = null; smenuEl.hidden = true; } menu = (menu && menu.type === m.type && menu.field === m.field && menu.anchor === m.anchor) ? null : m; renderMenu(); }
+  function openMenu(m) { if (smenu) { smenu = null; smenuEl.hidden = true; } if (dmenu) { dmenu = null; dmenuEl.hidden = true; } menu = (menu && menu.type === m.type && menu.field === m.field && menu.anchor === m.anchor) ? null : m; renderMenu(); }
   function closeMenu(focusBack) { if (!menu) return; const a = menu.anchor; menu = null; renderMenu(); if (focusBack) { const b = document.getElementById(a); if (b) b.focus(); } }
   document.getElementById("filter-btn").addEventListener("click", e => { e.stopPropagation(); openMenu({ type: "fields", anchor: "filter-btn" }); });
   document.getElementById("display-btn").addEventListener("click", e => { e.stopPropagation(); openMenu({ type: "display", anchor: "display-btn" }); });
@@ -614,7 +625,7 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
   window.addEventListener("resize", () => { if (smenu) closeStatusMenu(false); });
   function toggleStatusMenu(id, where, btn) {
     if (smenu && smenu.id === id && smenu.where === where) { closeStatusMenu(true); return; }
-    closeMenu(false);
+    closeMenu(false); dmenu = null;
     const r = btn.getBoundingClientRect();
     smenu = { id, where, left: r.left, top: r.bottom + 4, bottom: r.top - 4, focus: true };
     loadStatuses();
@@ -671,9 +682,149 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
     }
   }
 
+  // ---------- due date drives the plan ----------
+  // Changing the due date (check-in date) on the board also sets the status:
+  //   today or earlier → Today · later this week (to Sunday) → This week · next week or later → Unscheduled.
+  // Clearing the date leaves the status as it is.
+  const addDays = (s, n) => { const d = parseYmd(s); d.setDate(d.getDate() + n); return ymd(d); };
+  const mondayYmd = () => { const n = new Date(); return ymd(new Date(n.getFullYear(), n.getMonth(), n.getDate() - ((n.getDay() + 6) % 7))); };
+  const sundayYmd = () => addDays(mondayYmd(), 6);
+  const planForDate = d => !d ? null : d <= todayYmd() ? "today" : d <= sundayYmd() ? "week" : "unscheduled";
+  const planStatus = key => (statuses || []).find(s => s.name === PLAN[key].name) || PLAN[key];
+  function setDue(id, d) {
+    const i = byId(id); if (!i || (i.dueDate || null) === (d || null)) return;
+    const key = planForDate(d), patch = { dueDate: d || null };
+    if (key && key !== planOf(i)) patch.status = planStatus(key);
+    const msg = !d ? `${id} date cleared` : `${id} due ${fmtDate(d)}` + (patch.status ? ` · ${PLAN[key].name}` : "");
+    applyChange(id, patch, msg);
+  }
+
+  // The date menu: quick picks, any date, or clear. Each pick shows the status it leads to.
+  let dmenu = null; // { id, where, left, top, bottom, focus }
+  const dmenuEl = el("div", "smenu dmenu"); dmenuEl.setAttribute("role", "menu"); dmenuEl.setAttribute("aria-label", "Due date"); dmenuEl.hidden = true;
+  document.body.append(dmenuEl);
+  dmenuEl.addEventListener("click", e => e.stopPropagation());
+  dmenuEl.addEventListener("keydown", e => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    if (e.target && e.target.tagName === "INPUT") return;
+    e.preventDefault();
+    const items = [...dmenuEl.querySelectorAll("button, input")], k = items.indexOf(document.activeElement);
+    const next = items[(k + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length]; if (next) next.focus();
+  });
+  document.addEventListener("click", () => { if (dmenu) closeDateMenu(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && dmenu) { e.stopImmediatePropagation(); closeDateMenu(true); } }, true);
+  window.addEventListener("scroll", e => { if (dmenu && !dmenuEl.contains(e.target)) closeDateMenu(false); }, true);
+  window.addEventListener("resize", () => { if (dmenu) closeDateMenu(false); });
+  function dateButton(i, where) {
+    const has = !!i.dueDate, t = todayYmd();
+    const cls = !has ? " nodate" : i.dueDate < t ? " overdue" : i.dueDate === t ? " due-today" : "";
+    const b = el("button", "tag datebtn" + cls); b.type = "button";
+    b.dataset.id = i.id; b.dataset.where = where;
+    b.title = has ? "Check-in date: change it" : "Add a check-in date";
+    b.setAttribute("aria-haspopup", "menu"); b.setAttribute("aria-expanded", String(!!dmenu && dmenu.id === i.id && dmenu.where === where));
+    b.append(tagIcon(ICON_CAL), document.createTextNode(!has ? "Add date" : where === "panel" ? fmtLong(i.dueDate) + (i.dueDate < t ? " · overdue" : "") : i.dueDate < t ? `Overdue · ${fmtDate(i.dueDate)}` : i.dueDate === t ? "Due today" : `Due ${fmtDate(i.dueDate)}`));
+    b.setAttribute("aria-label", has ? `Check-in date ${fmtDate(i.dueDate)}. Change date` : "Add a check-in date");
+    b.addEventListener("click", e => { e.stopPropagation(); toggleDateMenu(i.id, where, b); });
+    b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") e.stopPropagation(); });
+    b.addEventListener("dragstart", e => e.preventDefault());
+    return b;
+  }
+  function toggleDateMenu(id, where, btn) {
+    if (dmenu && dmenu.id === id && dmenu.where === where) { closeDateMenu(true); return; }
+    closeMenu(false); if (smenu) { smenu = null; smenuEl.hidden = true; }
+    const r = btn.getBoundingClientRect();
+    dmenu = { id, where, left: r.left, top: r.bottom + 4, bottom: r.top - 4, focus: true };
+    loadStatuses();
+    render();
+  }
+  function closeDateMenu(focusBack) {
+    const was = dmenu; dmenu = null;
+    render();
+    if (focusBack && was) { const b = document.querySelector(`.datebtn[data-id="${CSS.escape(was.id)}"][data-where="${was.where}"]`); if (b) b.focus(); }
+  }
+  function renderDateMenu() {
+    dmenuEl.textContent = "";
+    const i = dmenu && byId(dmenu.id);
+    if (!i) { dmenu = null; dmenuEl.hidden = true; return; }
+    // A refresh while the date field is in use would close its picker: keep the open menu as it is.
+    if (!dmenuEl.hidden && dmenuEl.dataset.id === i.id && dmenuEl.contains(document.activeElement) && document.activeElement.tagName === "INPUT") return;
+    dmenuEl.dataset.id = i.id;
+    const pick = d => { closeDateMenu(true); setDue(i.id, d); };
+    dmenuEl.append(el("div", "mhead", "Check-in date"));
+    if (!mcp) dmenuEl.append(el("div", "mnote", "Linear isn't connected on this page."));
+    else {
+      const t = todayYmd(), mon = mondayYmd();
+      const opts = [["Today", t], ["Tomorrow", addDays(t, 1)], ["Next Monday", addDays(mon, 7)], ["Monday in two weeks", addDays(mon, 14)]];
+      opts.forEach(([name, d]) => {
+        const b = el("button", "mi"); b.type = "button"; b.setAttribute("role", "menuitemradio");
+        const cur = i.dueDate === d; b.setAttribute("aria-checked", String(cur));
+        b.append(document.createTextNode(name), el("span", "n", `${fmtDate(d)} · ${PLAN[planForDate(d)].name}${cur ? " ✓" : ""}`));
+        b.addEventListener("click", () => pick(d));
+        dmenuEl.append(b);
+      });
+      const row = el("label", "pick"); row.append(document.createTextNode("Date"));
+      const inp = el("input"); inp.type = "date"; inp.value = i.dueDate || ""; inp.setAttribute("aria-label", "Pick a check-in date");
+      inp.addEventListener("change", () => { if (/^\d{4}-\d{2}-\d{2}$/.test(inp.value)) pick(inp.value); });
+      inp.addEventListener("keydown", e => { if (e.key === "Enter" && /^\d{4}-\d{2}-\d{2}$/.test(inp.value)) { e.preventDefault(); pick(inp.value); } });
+      row.append(inp); dmenuEl.append(row);
+      if (i.dueDate) { const c = el("button", "mi", "Clear date"); c.type = "button"; c.setAttribute("role", "menuitem"); c.addEventListener("click", () => pick(null)); dmenuEl.append(c); }
+      dmenuEl.append(el("div", "rule", "Today → Today · this week → This week · next week or later → Unscheduled."));
+    }
+    dmenuEl.hidden = false;
+    const w = dmenuEl.offsetWidth, h = dmenuEl.offsetHeight;
+    dmenuEl.style.left = Math.max(8, Math.min(dmenu.left, innerWidth - w - 8)) + "px";
+    dmenuEl.style.top = (dmenu.top + h > innerHeight - 8 && dmenu.bottom - h > 8 ? dmenu.bottom - h : dmenu.top) + "px";
+    if (dmenu.focus) { dmenu.focus = false; const c = dmenuEl.querySelector('[aria-checked="true"]') || dmenuEl.querySelector("button"); if (c) c.focus(); }
+  }
+
+  // ---------- auto-plan: on opening the board (and when the day turns), dates pull issues forward ----------
+  // An open issue whose date is later this week moves up to This week; one whose date is today moves up
+  // to Today. It only ever moves an issue forward, never back, and it leaves alone any issue whose status was
+  // set today (from its Linear state history), so a manual Unschedule or Remove from today holds for the day. Past dates stay where they are (they
+  // show in Overdue). Reads Linear fresh first.
+  let autoPlanDay = null;
+  async function autoPlan() {
+    if (!mcp || autoPlanDay === todayYmd()) return;
+    autoPlanDay = todayYmd();
+    let r;
+    try { r = await mcp.callTool(LINEAR, "list_issues", listInput, { cache: { refresh: true } }); }
+    catch (err) { autoPlanDay = null; onList({ type: "error", error: err }); return; }
+    onList({ type: "data", result: r });
+    const sun = sundayYmd(), dayStart = parseYmd(todayYmd()).getTime();
+    let moves = openIssues()
+      .filter(i => i.dueDate && i.dueDate >= todayYmd() && i.dueDate <= sun)
+      .map(i => ({ i, key: planForDate(i.dueDate) }))
+      .filter(m => PLAN_RANK[m.key] < PLAN_RANK[planOf(m.i)]);
+    if (!moves.length) return;
+    // Skip an issue whose status was set today (a manual Unschedule or Remove from today holds for the day).
+    // Other edits today (description, comments) do not count. Unknown history: plan it.
+    const setToday = await Promise.all(moves.map(async ({ i }) => {
+      try {
+        const g = await mcp.callTool(LINEAR, "get_issue", { id: i.id, fields: ["stateHistory"] }, { cache: { refresh: true } });
+        const h = (g && g.payload && g.payload.stateHistory) || [];
+        const cur = h.find(x => x && !x.endedAt);
+        return !!(cur && cur.startedAt && new Date(cur.startedAt).getTime() >= dayStart);
+      } catch (e) { return false; }
+    }));
+    moves = moves.filter((m, k) => !setToday[k]);
+    if (!moves.length) return;
+    await loadStatuses();
+    const done = [];
+    for (const { i, key } of moves) {
+      const prev = { status: i.status, statusType: i.statusType }, st = planStatus(key);
+      i.status = st.name; i.statusType = st.type; render();
+      try { await mcp.callTool(LINEAR, "save_issue", { id: i.id, state: st.id || st.name }); done.push({ id: i.id, key, prev }); }
+      catch (err) { const j = byId(i.id); if (j) { j.status = prev.status; j.statusType = prev.statusType; } render(); }
+    }
+    if (!done.length) { showToast("The board could not plan issues from their dates. Try Refresh."); return; }
+    const list = done.map(d => `${d.id} → ${PLAN[d.key].name}`).join(", ");
+    showToast(`Planned from dates: ${list}`, () => done.forEach(d => applyChange(d.id, { status: { name: d.prev.status, type: d.prev.statusType } }, `${d.id} restored`, true)));
+    try { await mcp.invalidate(LINEAR); } catch (e) {}
+  }
+
   // ---------- row actions (shown on hover), from the issue's status ----------
-  // The actions change only the status (Unscheduled, This week, Today). The due date is the
-  // check-in date and stays as it is; change it in Linear.
+  // The actions change only the status (Unscheduled, This week, Today). The due date is changed
+  // from the date chip (see setDue above).
   function plan(i, key) {
     const want = PLAN[key];
     const st = (statuses || []).find(s => s.name === want.name) || want;
@@ -743,12 +894,7 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
     const out = [];
     const s = view === "today" && slots.get(i.id);
     if (s) { const c = el("span", "tag slot"); c.title = "Timebox today"; c.append(tagIcon(ICON_CLOCK), document.createTextNode(`${fmtMin(s.start)}–${fmtMin(s.end)}`)); out.push(c); }
-    if (i.dueDate) {
-      const t = todayYmd(), cls = i.dueDate < t ? " overdue" : i.dueDate === t ? " today" : "";
-      const c = el("span", "tag" + cls); c.title = "Check-in date";
-      c.append(tagIcon(ICON_CAL), document.createTextNode(i.dueDate < t ? `Overdue · ${fmtDate(i.dueDate)}` : i.dueDate === t ? "Due today" : `Due ${fmtDate(i.dueDate)}`));
-      out.push(c);
-    }
+    out.push(dateButton(i, "row"));
     const a = areaOf(i);
     if (a) { const c = el("span", "tag"); c.append(el("span", "dot " + a.toLowerCase()), document.createTextNode(a)); out.push(c); }
     const pn = projectOf(i);
@@ -861,6 +1007,7 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
       renderMenu();
       renderPanel();
       renderStatusMenu();
+      renderDateMenu();
       return;
     }
     if (isProjects) {
@@ -869,6 +1016,7 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
       renderMenu();
       renderPanel();
       renderStatusMenu();
+      renderDateMenu();
       return;
     }
     root.textContent = "";
@@ -907,6 +1055,7 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
     renderMenu();
     renderPanel();
     renderStatusMenu();
+    renderDateMenu();
   }
   // ---------- Projects tab ----------
   function renderProjects() {
@@ -1069,7 +1218,7 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
       fact("Priority", pr);
       fact("Status", statusButton(i, "panel"), statusPill(i));
       if (areaOf(i)) fact("Area", areaTag(i));
-      if (i.dueDate) fact("Check-in", dateTag(i));
+      fact("Check-in", dateButton(i, "panel"));
       if (i.parentId) { const b = el("button", "linkbtn", byId(i.parentId) ? `${i.parentId} · ${byId(i.parentId).title}` : i.parentId); b.type = "button"; b.addEventListener("click", () => openPanel(i.parentId)); fact("Part of", b); }
       const pn = projectOf(i);
       if (pn) {
@@ -1605,6 +1754,7 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
     mcp.watchTool(LINEAR, "list_projects", projInput, onProjects, { cache: { staleTime: 60000, gcTime: 86400000 }, refetchInterval: 300000 });
     mcp.watchTool(LINEAR, "get_status_updates", updInput, onUpdates, { cache: { staleTime: 60000, gcTime: 86400000 }, refetchInterval: 300000 });
     ensureToday();
+    autoPlan();
   })();
   (async () => {
     const d = await (window.claude && window.claude.use ? window.claude.use("db") : Promise.resolve(null));
@@ -1613,6 +1763,6 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
     render();
   })();
   setInterval(render, 10 * 60 * 1000); // Today and Week follow the clock past midnight
-  setInterval(() => { ensureToday(); updateNow(); }, 60 * 1000); // the agenda's now-line, and a new day's slots and events
+  setInterval(() => { ensureToday(); updateNow(); if (autoPlanDay && autoPlanDay !== todayYmd()) autoPlan(); }, 60 * 1000); // the agenda's now-line, and a new day's slots and events
 })();
 </script>
