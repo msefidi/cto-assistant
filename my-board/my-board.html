@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: tabs Projects · All · Unscheduled · Overdue · This week · Today. Projects lists the open CTO projects (one per long-running topic) by area, each with the health of its latest project update, its next open issue and counts; a row opens the project in the side panel (latest update, open issues, description). The issue tabs show one list of open CTO issues grouped by priority, each row with Linear-style priority and status icons; a row opens its details in a side panel. Reads Linear live; the CTO statuses Unscheduled, This week and Today are the plan and drive the tabs; the status icon is a menu and the hover actions set the status, both written back to Linear. The due date (check-in date) is changed from the date chip on a row or in the panel, and it sets the status: today or earlier → Today, later this week → This week, next week or later → Unscheduled (clearing it leaves the status). On opening (and when the day turns) the page reads Linear fresh and moves forward each open issue dated today (to Today) or later this week (to This week), never backward and never an issue whose status was set today. Overdue uses the due date. The Today tab has two columns: the Today issues (not timeboxed on top, timeboxed below) and today's agenda (Outlook events, read live, plus the timeboxes). Dragging an issue onto the agenda sets its slot; slots live in the page's own database (collection slots), never in Linear. */
+/* Layout: tabs Projects · All · Unscheduled · Scheduled · Overdue · This week · Today. Projects lists the open CTO projects (one per long-running topic) by area, each with the health of its latest project update, its next open issue and counts; a row opens the project in the side panel (latest update, open issues, description). The issue tabs show one list of open CTO issues grouped by priority, each row with Linear-style priority and status icons; a row opens its details in a side panel. Reads Linear live; the CTO statuses Unscheduled, This week and Today are the plan and drive the tabs; the status icon is a menu and the hover actions set the status, both written back to Linear. The due date (check-in date) is changed from the date chip on a row or in the panel, and it sets the status: today or earlier → Today, later this week → This week, next week or later → Scheduled (clearing it leaves the status; a Scheduled issue goes back to Unscheduled). On opening (and when the day turns) the page reads Linear fresh and moves each Scheduled issue whose date has come up to This week or Today (past dates to Today), each Unscheduled issue with a date from today on by the same rule (after this week: Scheduled), and each This week issue dated today to Today, never backward and never an issue whose status was set today. Overdue uses the due date. The Today tab has two columns: the Today issues (not timeboxed on top, timeboxed below) and today's agenda (Outlook events, read live, plus the timeboxes). Dragging an issue onto the agenda sets its slot; slots live in the page's own database (collection slots), never in Linear. */
 :root {
   --bg: #f3f5f7; --surface: #ffffff; --sunk: #e9edf1; --ink: #18202b; --muted: #5b6574; --faint: #8a93a1; --line: #dde2e8; --line-soft: #edf0f3;
   --accent: #12676b; --accent-soft: #e2f0ef; --accent-ink: #ffffff;
@@ -135,16 +135,17 @@ h1 { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 
 .prio { width: 16px; height: 16px; display: block; color: var(--muted); }
 .prio.urgent { color: var(--urgent); }
 .st { width: 14px; height: 14px; display: block; flex: none; color: var(--muted); }
-.st.backlog { color: var(--faint); } .st.triage { color: var(--st-triage); } .st.started { color: var(--st-progress); } .st.review { color: var(--st-review); } .st.waiting { color: var(--st-wait); } .st.completed { color: var(--st-done); } .st.canceled { color: var(--faint); }
+.st.backlog { color: var(--faint); } .st.scheduled { color: var(--a-platform); } .st.triage { color: var(--st-triage); } .st.started { color: var(--st-progress); } .st.review { color: var(--st-review); } .st.waiting { color: var(--st-wait); } .st.completed { color: var(--st-done); } .st.canceled { color: var(--faint); }
 .stbtn { width: 22px; height: 22px; padding: 0; border: 0; border-radius: 6px; background: none; display: inline-grid; place-items: center; cursor: pointer; }
 .stbtn:hover, .stbtn[aria-expanded="true"] { background: var(--line); border-color: transparent; }
 .smenu { position: fixed; z-index: 40; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 4px; min-width: 200px; display: grid; gap: 1px; box-shadow: 0 8px 22px rgba(16, 20, 26, 0.16); }
 .smenu .mnote { padding: 6px 8px; font-size: 0.84rem; color: var(--muted); max-width: 260px; }
-/* Due date (check-in date): the chip is a button that opens the date menu; rows without a date show "Add date" on hover. */
+/* Due date (check-in date): the chip is a button that opens the date menu; a row without a date has a "Set date" hover action instead. */
 button.tag.datebtn { font: inherit; cursor: pointer; }
 button.tag.datebtn:hover, button.tag.datebtn[aria-expanded="true"] { border-color: var(--accent); color: var(--ink); }
 button.tag.datebtn.nodate { border-style: dashed; color: var(--faint); }
-@media (hover: hover) { .row .tag.nodate { opacity: 0; transition: opacity 0.12s; } .row:hover .tag.nodate, .row:focus-within .tag.nodate, .row .tag.nodate[aria-expanded="true"] { opacity: 1; } }
+.act.datebtn[aria-expanded="true"] { color: var(--ink); border-color: var(--accent); }
+@media (hover: hover) { .row:has(.act[aria-expanded="true"]) .acts { opacity: 1; } }
 .dmenu { min-width: 250px; }
 .dmenu .mhead { padding: 6px 8px 4px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .dmenu .mi .n { font-family: inherit; font-size: 0.76rem; }
@@ -369,17 +370,19 @@ button.tag.datebtn.nodate { border-style: dashed; color: var(--faint); }
   const fmtIso = iso => { const d = new Date(iso); return isNaN(d) ? "" : fmtDate(ymd(d)); };
   const folderIn = text => { const m = String(text || "").match(/\*\*(?:Folder|Brief[^*]*):\*\*[^`\n]*`([^`]+)`/); return m ? m[1].replace(/\/$/, "") : ""; };
 
-  // ---------- views: All · Unscheduled · Overdue · This week · Today ----------
+  // ---------- views: All · Unscheduled · Scheduled · Overdue · This week · Today ----------
   // The CTO statuses are the plan: Unscheduled (type backlog), This week (unstarted), Today (started).
-  // Unscheduled, This week and Today each show the issues in that status, so every open issue sits in exactly one of them.
+  // Unscheduled, Scheduled, This week and Today each show the issues in that status (by name: Scheduled and This week
+  // share the type unstarted), so every open issue sits in exactly one of them.
   // Overdue is the one date view: the due date (check-in date) has passed and the issue is still open, whatever its status.
   // Projects (first tab) lists the open projects; it is the overview of the long-running topics.
-  const VIEWS = [["projects", "Projects"], ["all", "All"], ["unscheduled", "Unscheduled"], ["overdue", "Overdue"], ["week", "This week"], ["today", "Today"]];
-  const PLAN = { unscheduled: { name: "Unscheduled", type: "backlog" }, week: { name: "This week", type: "unstarted" }, today: { name: "Today", type: "started" } };
-  const planOf = i => i.statusType === "started" ? "today" : i.statusType === "unstarted" ? "week" : "unscheduled";
+  const VIEWS = [["projects", "Projects"], ["all", "All"], ["unscheduled", "Unscheduled"], ["scheduled", "Scheduled"], ["overdue", "Overdue"], ["week", "This week"], ["today", "Today"]];
+  // Scheduled (type unstarted, like This week) holds issues dated after this week until their date comes up.
+  const PLAN = { unscheduled: { name: "Unscheduled", type: "backlog" }, scheduled: { name: "Scheduled", type: "unstarted" }, week: { name: "This week", type: "unstarted" }, today: { name: "Today", type: "started" } };
+  const planOf = i => i.status === "Scheduled" ? "scheduled" : i.statusType === "started" ? "today" : i.statusType === "unstarted" ? "week" : "unscheduled";
   const todayYmd = () => ymd(new Date());
   const isOverdue = i => !!i.dueDate && i.dueDate < todayYmd();
-  const FILTERS = { all: () => true, projects: () => true, overdue: isOverdue, unscheduled: i => planOf(i) === "unscheduled", week: i => planOf(i) === "week", today: i => planOf(i) === "today" };
+  const FILTERS = { all: () => true, projects: () => true, overdue: isOverdue, unscheduled: i => planOf(i) === "unscheduled", scheduled: i => planOf(i) === "scheduled", week: i => planOf(i) === "week", today: i => planOf(i) === "today" };
   const viewIssues = v => openIssues().filter(FILTERS[v] || FILTERS.all).filter(matchFilters);
   let view = (() => { const h = location.hash.slice(1); if (VIEWS.some(([k]) => k === h)) return h; try { const s = localStorage.getItem("board.view"); if (VIEWS.some(([k]) => k === s)) return s; } catch (e) {} return "all"; })();
   function setView(v) {
@@ -396,9 +399,9 @@ button.tag.datebtn.nodate { border-style: dashed; color: var(--faint); }
   }
   // Status groups by type: started (Today), unstarted (This week), backlog (Unscheduled).
   const statusName = i => isWaiting(i) ? "Waiting" : (i.status || "Other");
-  const statusRank = i => (STATUS_ORDER[i.statusType] ?? 9) * 10 + (isWaiting(i) ? 5 : 0);
+  const statusRank = i => (STATUS_ORDER[i.statusType] ?? 9) * 10 + (isWaiting(i) ? 5 : 0) + (i.status === "Scheduled" ? 3 : 0);
   const byPrioThenDue = (a, b) => ((prioOf(a) || 9) - (prioOf(b) || 9)) || (a.dueDate || "9999").localeCompare(b.dueDate || "9999") || String(a.id).localeCompare(String(b.id), undefined, { numeric: true });
-  const PLAN_RANK = { today: 0, week: 1, unscheduled: 2 };
+  const PLAN_RANK = { today: 0, week: 1, scheduled: 2, unscheduled: 3 };
   const byPlan = (a, b) => (PLAN_RANK[planOf(a)] - PLAN_RANK[planOf(b)]) || byPrioThenDue(a, b);
 
   // ---------- display: group by (None · Priority · Status · Project) ----------
@@ -544,7 +547,7 @@ button.tag.datebtn.nodate { border-style: dashed; color: var(--faint); }
   }
   // Linear-style status icons: Backlog dashed ring, Triage filled with arrows, Todo empty ring,
   // In Progress ring with a half pie, In Review (green) and Waiting (amber) rings with a three-quarter pie.
-  const statusKind = (name, type) => /waiting|delegated/i.test(name || "") ? "waiting" : (type === "started" && /review/i.test(name || "")) ? "review" : (type || "unstarted");
+  const statusKind = (name, type) => name === "Scheduled" ? "scheduled" : /waiting|delegated/i.test(name || "") ? "waiting" : (type === "started" && /review/i.test(name || "")) ? "review" : (type || "unstarted");
   const statusIcon = i => statusGlyph(i.status, i.statusType);
   function statusGlyph(name, type) {
     const s = document.createElementNS(SVG_NS, "svg");
@@ -556,6 +559,7 @@ button.tag.datebtn.nodate { border-style: dashed; color: var(--faint); }
     if (kind === "backlog") ring({ "stroke-dasharray": "1.4 1.75" });
     else if (kind === "triage") { add("circle", { cx: 7, cy: 7, r: 6.5, fill: "currentColor" }); add("path", { d: "M4.2 5.6h5.2M7.9 4l1.6 1.6-1.6 1.6M9.8 8.4H4.6M6.1 6.8 4.5 8.4 6.1 10", fill: "none", style: "stroke: var(--surface)", "stroke-width": 1.2, "stroke-linecap": "round", "stroke-linejoin": "round" }); }
     else if (kind === "started") { ring(); pie(0.5); }
+    else if (kind === "scheduled") { ring(); add("path", { d: "M7 4.2V7l1.9 1.2", fill: "none", stroke: "currentColor", "stroke-width": 1.3, "stroke-linecap": "round", "stroke-linejoin": "round" }); }
     else if (kind === "waiting" || kind === "review") { ring(); pie(0.75); }
     else if (kind === "completed") { add("circle", { cx: 7, cy: 7, r: 6.5, fill: "currentColor" }); add("path", { d: "M4.3 7.2 6.2 9 9.7 5.2", fill: "none", style: "stroke: var(--surface)", "stroke-width": 1.5, "stroke-linecap": "round", "stroke-linejoin": "round" }); }
     else if (kind === "canceled") { add("circle", { cx: 7, cy: 7, r: 6.5, fill: "currentColor" }); add("path", { d: "M5 5l4 4M9 5l-4 4", fill: "none", style: "stroke: var(--surface)", "stroke-width": 1.5, "stroke-linecap": "round" }); }
@@ -684,18 +688,18 @@ button.tag.datebtn.nodate { border-style: dashed; color: var(--faint); }
 
   // ---------- due date drives the plan ----------
   // Changing the due date (check-in date) on the board also sets the status:
-  //   today or earlier → Today · later this week (to Sunday) → This week · next week or later → Unscheduled.
-  // Clearing the date leaves the status as it is.
+  //   today or earlier → Today · later this week (to Sunday) → This week · next week or later → Scheduled.
+  // Clearing the date leaves the status as it is, except that a Scheduled issue goes back to Unscheduled.
   const addDays = (s, n) => { const d = parseYmd(s); d.setDate(d.getDate() + n); return ymd(d); };
   const mondayYmd = () => { const n = new Date(); return ymd(new Date(n.getFullYear(), n.getMonth(), n.getDate() - ((n.getDay() + 6) % 7))); };
   const sundayYmd = () => addDays(mondayYmd(), 6);
-  const planForDate = d => !d ? null : d <= todayYmd() ? "today" : d <= sundayYmd() ? "week" : "unscheduled";
+  const planForDate = d => !d ? null : d <= todayYmd() ? "today" : d <= sundayYmd() ? "week" : "scheduled";
   const planStatus = key => (statuses || []).find(s => s.name === PLAN[key].name) || PLAN[key];
   function setDue(id, d) {
     const i = byId(id); if (!i || (i.dueDate || null) === (d || null)) return;
-    const key = planForDate(d), patch = { dueDate: d || null };
+    const key = planForDate(d) || (planOf(i) === "scheduled" ? "unscheduled" : null), patch = { dueDate: d || null };
     if (key && key !== planOf(i)) patch.status = planStatus(key);
-    const msg = !d ? `${id} date cleared` : `${id} due ${fmtDate(d)}` + (patch.status ? ` · ${PLAN[key].name}` : "");
+    const msg = (!d ? `${id} date cleared` : `${id} due ${fmtDate(d)}`) + (patch.status ? ` · ${PLAN[key].name}` : "");
     applyChange(id, patch, msg);
   }
 
@@ -768,7 +772,7 @@ button.tag.datebtn.nodate { border-style: dashed; color: var(--faint); }
       inp.addEventListener("keydown", e => { if (e.key === "Enter" && /^\d{4}-\d{2}-\d{2}$/.test(inp.value)) { e.preventDefault(); pick(inp.value); } });
       row.append(inp); dmenuEl.append(row);
       if (i.dueDate) { const c = el("button", "mi", "Clear date"); c.type = "button"; c.setAttribute("role", "menuitem"); c.addEventListener("click", () => pick(null)); dmenuEl.append(c); }
-      dmenuEl.append(el("div", "rule", "Today → Today · this week → This week · next week or later → Unscheduled."));
+      dmenuEl.append(el("div", "rule", "Today → Today · this week → This week · next week or later → Scheduled."));
     }
     dmenuEl.hidden = false;
     const w = dmenuEl.offsetWidth, h = dmenuEl.offsetHeight;
@@ -778,10 +782,11 @@ button.tag.datebtn.nodate { border-style: dashed; color: var(--faint); }
   }
 
   // ---------- auto-plan: on opening the board (and when the day turns), dates pull issues forward ----------
-  // An open issue whose date is later this week moves up to This week; one whose date is today moves up
-  // to Today. It only ever moves an issue forward, never back, and it leaves alone any issue whose status was
-  // set today (from its Linear state history), so a manual Unschedule or Remove from today holds for the day. Past dates stay where they are (they
-  // show in Overdue). Reads Linear fresh first.
+  // A Scheduled issue whose date has come up moves to This week (date later this week) or Today (date today
+  // or already past). An Unscheduled issue with a date from today on moves by the same rule (after this week:
+  // to Scheduled); a This week issue dated today moves to Today. Past dates outside Scheduled stay put (they
+  // show in Overdue). It only ever moves an issue forward, never back, and it leaves alone any issue whose status was
+  // set today (from its Linear state history), so a manual Unschedule or Remove from today holds for the day. Reads Linear fresh first.
   let autoPlanDay = null;
   async function autoPlan() {
     if (!mcp || autoPlanDay === todayYmd()) return;
@@ -790,15 +795,17 @@ button.tag.datebtn.nodate { border-style: dashed; color: var(--faint); }
     try { r = await mcp.callTool(LINEAR, "list_issues", listInput, { cache: { refresh: true } }); }
     catch (err) { autoPlanDay = null; onList({ type: "error", error: err }); return; }
     onList({ type: "data", result: r });
-    const sun = sundayYmd(), dayStart = parseYmd(todayYmd()).getTime();
+    const dayStart = parseYmd(todayYmd()).getTime();
     let moves = openIssues()
-      .filter(i => i.dueDate && i.dueDate >= todayYmd() && i.dueDate <= sun)
+      .filter(i => i.dueDate && (planOf(i) === "scheduled" || i.dueDate >= todayYmd()))
       .map(i => ({ i, key: planForDate(i.dueDate) }))
       .filter(m => PLAN_RANK[m.key] < PLAN_RANK[planOf(m.i)]);
     if (!moves.length) return;
     // Skip an issue whose status was set today (a manual Unschedule or Remove from today holds for the day).
-    // Other edits today (description, comments) do not count. Unknown history: plan it.
-    const setToday = await Promise.all(moves.map(async ({ i }) => {
+    // Other edits today (description, comments) do not count. Unknown history: plan it. Filing an issue
+    // under Scheduled puts nothing on the plan, so that move is never skipped.
+    const setToday = await Promise.all(moves.map(async ({ i, key }) => {
+      if (key === "scheduled") return false;
       try {
         const g = await mcp.callTool(LINEAR, "get_issue", { id: i.id, fields: ["stateHistory"] }, { cache: { refresh: true } });
         const h = (g && g.payload && g.payload.stateHistory) || [];
@@ -831,9 +838,10 @@ button.tag.datebtn.nodate { border-style: dashed; color: var(--faint); }
     const msg = key === "unscheduled" ? `${i.id} unscheduled` : key === "today" ? `${i.id} planned for today` : `${i.id} planned for this week`;
     applyChange(i.id, { status: st }, msg);
   }
-  // Icon per action, from the Lucide set (ISC licence): sun (Today), calendar-range (This week),
+  // Icon per action, from the Lucide set (ISC licence): calendar-plus (Set date), sun (Today), calendar-range (This week),
   // calendar-off (Unschedule), sunset (Remove from today). Static markup, no outside data.
   const ACT_ICONS = {
+    "Set date": '<path d="M8 2v4M16 2v4M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8M3 10h18M16 19h6M19 16v6"/>',
     "Today": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
     "This week": '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M3 10h18M8 2v4M17 14h-6M13 18H7M7 14h.01M17 18h.01"/>',
     "Unschedule": '<path d="M4.2 4.2A2 2 0 0 0 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 1.82-1.18M21 15.5V6a2 2 0 0 0-2-2H9.5M16 2v4M3 10h7M21 10h-5.5M2 2l20 20M8 2v4"/>',
@@ -855,9 +863,12 @@ button.tag.datebtn.nodate { border-style: dashed; color: var(--faint); }
     const week = ["This week", () => plan(i, "week")];
     const today = ["Today", () => plan(i, "today")];
     const p = planOf(i);
-    if (p === "unscheduled") return [week, today];
-    if (p === "week") return [un, today];
-    const acts = [un, ["Remove from today", () => plan(i, "week")]];
+    // A row without a date gets "Set date" first; it opens the date menu under the button.
+    const date = i.dueDate ? [] : [["Set date", b => toggleDateMenu(i.id, "row", b)]];
+    if (p === "unscheduled") return [...date, week, today];
+    if (p === "scheduled") return [...date, un, week, today];
+    if (p === "week") return [...date, un, today];
+    const acts = [...date, un, ["Remove from today", () => plan(i, "week")]];
     // On the Today tab: put it in the next free hour, or clear its slot.
     if (view === "today" && db) acts.push(slots.has(i.id) ? ["Clear timebox", () => saveSlot(i.id, null, `${i.id} timebox cleared`)] : ["Timebox", () => autoBox(i)]);
     return acts;
@@ -894,7 +905,7 @@ button.tag.datebtn.nodate { border-style: dashed; color: var(--faint); }
     const out = [];
     const s = view === "today" && slots.get(i.id);
     if (s) { const c = el("span", "tag slot"); c.title = "Timebox today"; c.append(tagIcon(ICON_CLOCK), document.createTextNode(`${fmtMin(s.start)}–${fmtMin(s.end)}`)); out.push(c); }
-    out.push(dateButton(i, "row"));
+    if (i.dueDate) out.push(dateButton(i, "row"));
     const a = areaOf(i);
     if (a) { const c = el("span", "tag"); c.append(el("span", "dot " + a.toLowerCase()), document.createTextNode(a)); out.push(c); }
     const pn = projectOf(i);
@@ -984,6 +995,7 @@ button.tag.datebtn.nodate { border-style: dashed; color: var(--faint); }
       : view === "today" ? `Today, ${WD[now.getDay()]} ${now.getDate()} ${MON[now.getMonth()]} · status Today · drag an issue onto the agenda to timebox it`
       : view === "overdue" ? "Check-in date has passed and the issue is still open"
       : view === "unscheduled" ? "Status Unscheduled"
+      : view === "scheduled" ? "Status Scheduled · dated after this week; moves to This week or Today when its date comes up"
       : `Everything open on ${TEAM}${state.more ? " (first 250 shown)" : ""}`;
     const nf = Object.keys(filters).length;
     const boxedN = isToday ? open.filter(i => slots.has(i.id)).length : 0;
@@ -1039,7 +1051,7 @@ button.tag.datebtn.nodate { border-style: dashed; color: var(--faint); }
       items.forEach(i => addRows(ul, i, 0));
       g.append(head, ul); wrap.append(g);
     };
-    if (state.status === "ok" && !open.length) wrap.append(el("p", "empty", Object.keys(filters).length ? "No issues match these filters." : ({ today: "Nothing is planned for today.", week: "Nothing else is planned for this week.", overdue: "Nothing is overdue.", unscheduled: "Every open issue is planned." }[view] || "No open issues on the board.")));
+    if (state.status === "ok" && !open.length) wrap.append(el("p", "empty", Object.keys(filters).length ? "No issues match these filters." : ({ today: "Nothing is planned for today.", week: "Nothing else is planned for this week.", overdue: "Nothing is overdue.", unscheduled: "Every open issue is planned.", scheduled: "Nothing is scheduled for later." }[view] || "No open issues on the board.")));
     if (groupBy === "none") {
       if (top.length) { const ul = el("ul", "list"); top.slice().sort(byPrioThenDue).forEach(i => addRows(ul, i, 0)); wrap.append(ul); }
     } else if (groupBy === "project") {
@@ -1160,7 +1172,8 @@ button.tag.datebtn.nodate { border-style: dashed; color: var(--faint); }
         const b = el("button", "act"); b.type = "button";
         b.title = label; b.setAttribute("aria-label", `${label}: ${i.id}`);
         b.append(actIcon(label));
-        b.addEventListener("click", e => { e.stopPropagation(); fn(); });
+        if (label === "Set date") { b.classList.add("datebtn"); b.dataset.id = i.id; b.dataset.where = "row"; b.setAttribute("aria-haspopup", "menu"); b.setAttribute("aria-expanded", String(!!dmenu && dmenu.id === i.id && dmenu.where === "row")); }
+        b.addEventListener("click", e => { e.stopPropagation(); fn(b); });
         b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") e.stopPropagation(); });
         r.append(b);
       });
