@@ -21,13 +21,14 @@ Eviplex is an AI-supported information system for physicians in hospitals and pr
 | Tier | Name in code | Questions per month | § 203 tier | Notes |
 |---|---|---|---|---|
 | Free | `starter` | 30 | no | Warns when a real patient name is entered |
-| Plus | `plus` | 150 | yes | Highlighted on the pricing page; cross-sold to FOMF All Access members |
+| Plus | `plus` | 150 | yes | Highlighted on the pricing page; cross-sold to FOMF All Access users |
 | Pro | `pro` | 300 | yes | |
 | Anonymous | – | 3 messages | no | No account |
 
 - Quotas: Mahyar, 12 Nov 2026 (Plus is 150, never 300). The values come from `chatConfig.quota` in the meviq backend.
 - Plus and Pro are the § 203 tiers ("Erweiterter Datenschutz"). Their Patient Context feature (named patient records) holds **no documents** today (Mahyar, 17 Nov 2026).
 - **Student package** (decided, not live): free, Plus features with 50 questions per month, for students enrolled in a FOMF PJ, KPJ or WSJ programme (FOMF verifies them); shown on the pricing page like the All Access offer (Mahyar, 26–27 Nov 2026). Details and open points: `pricing/`.
+- **New B2C prices and quotas** (decided 7 Dec 2026, not live): Free 15 questions, Plus 75 in EUR (150 in CHF), Pro 300; yearly plans save 15 %. Prices and rules: `pricing/` (Mahyar).
 - **Prices** come from Stripe through the backend billing plan registry; the plan copy is in `web/shared-ui/pricing/plan-content.ts`. Never quote a price from memory: check eviplex.com or the code. Eviplex has its own Stripe account; the account team (shared with FOMF) and the products Stripe proposed are in `../platform/knowledge/stripe.md`.
 
 ## Areas
@@ -61,7 +62,7 @@ Point to these; do not copy them into this folder.
 
 | What | Where |
 |---|---|
-| Eviplex terms for FOMF All Access members, per tier | Notion "FOMF All Access": https://app.notion.com/p/fomf/FOMF-All-Access-12d7afedf30980ca8bb2ff2f0ace6e9c |
+| Eviplex terms for FOMF All Access users, per tier | Notion "FOMF All Access": https://app.notion.com/p/fomf/FOMF-All-Access-12d7afedf30980ca8bb2ff2f0ace6e9c |
 | Messages, voice, claims, official German texts | meviq `brand/README.md` and `brand/texts.de.md` (owners Shadi and Anika) |
 | Look: colours, logo, assets | meviq `web/shared-brand`; design system artifact "EVP - DS Web" |
 | Website copy | meviq `web/marketing/messages/de-DE.json` |

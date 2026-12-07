@@ -1,45 +1,54 @@
 # Eviplex pricing
 
-Prices and question quotas of the Eviplex B2C tiers (Free, Plus, Pro) in DE/AT and CH, monthly and yearly. Mahyar (Eviplex PM) owns it and works it out with Wafa; started 25 Nov 2026 from their talk on lowering prices and quotas. It also covers the annual-payment pricing fix (CTO-16).
+Prices and question quotas of the Eviplex B2C tiers (Free, Plus, Pro) in the EUR and CHF markets, monthly and yearly, and the Eviplex prices for FOMF All Access users. Mahyar (Eviplex PM) owns it and works it out with Wafa; started 25 Nov 2026 from their talk on lowering prices and quotas. It also covers the annual-payment pricing fix (CTO-16).
 
 ## Status
 
-**As of 26 Nov 2026:** A proposal exists (table below): Free from 30 to 15 questions, Plus DE/AT €19.90 / €199.90 with 75 questions, Plus CH CHF 39.90 / 405.90 with 150, Pro DE/AT €72.90 / €742.90 and Pro CH CHF 72.90 / 742.90 with 300 each. Not decided. **Decided:** a free student package for everyone enrolled in a FOMF PJ, KPJ or WSJ programme: Plus features with 50 questions per month, eligibility from FOMF's own student verification, shown on the pricing page like the All Access offer (not a fourth card). Not built yet. A worst-case cost check at 10 ct per question shows every tier in profit at full use (lowest break-even: Pro DE/AT yearly at 17 ct per question). The prices live today in Stripe; what is live is not recorded here.
+**As of 7 Dec 2026:** Reason for the change: in Germany the Plus price seemed too high; fewer questions in Plus and Free make a lower price possible. B2C prices and quotas are **decided** (table below) and published on a Notion page in FOMF Docs, not live. Live today: Plus €/CHF 39.99 / 459.99 with 150 questions, Pro €/CHF 72.99 / 859.99 with 300, Free 30. The 15 % yearly rule also settles the annual-payment fix (CTO-16). Free student package decided (Plus features, 50 questions, FOMF PJ/KPJ/WSJ), not built (EVP-1385). How current subscribers are told is not settled yet.
 
-- **Next step (student package):** EVP-1385 (Backlog, assigned to Mahyar). Open: which FOMF data marks a programme student, and the page copy. (EVP team)
-- **Next step:** check what is live today in Stripe and on eviplex.com, confirm the real cost per question (heavy users included), then settle the proposal with Wafa. (Mahyar, by 27 Nov)
-- **Next date:** check-in 27 Nov 2026 (CTO-37).
+- **Notion page:** "Eviplex Preise und Kontingente (B2C)" in FOMF Docs, since 7 Dec: https://app.notion.com/p/42f7afedf30981b8b0d1d8edcf9742a5
+- **Next step:** update the Eviplex rows of "FOMF All Access" to the decided member prices (CTO-53). (Mahyar)
+- **Then:** file the build as EVP product work (CTO-54) (Stripe prices per market, quota per market, Free 15, plan copy); plan how subscribers are told. (Mahyar)
+- **Next date:** none set (CTO-53, CTO-54 unscheduled).
 - **Waiting on:** Mahyar.
 
-### Proposal (Mahyar with Wafa, 25 Nov 2026, not decided)
+### Decided B2C prices (Mahyar, 7 Dec 2026)
 
-| Tier | Monthly | Yearly | Questions per month |
-|---|---|---|---|
-| Free | – | – | 15 (today 30) |
-| Plus DE/AT | €19.90 | €199.90 | 75 (today 150) |
-| Plus CH | CHF 39.90 | CHF 405.90 | 150 |
-| Pro DE/AT | €72.90 | €742.90 | 300 |
-| Pro CH | CHF 72.90 | CHF 742.90 | 300 |
-| Student (decided) | free | free | 50 (Plus features) |
+| Tier | Market | Monthly | Yearly | Questions per month |
+|---|---|---|---|---|
+| Free | all | – | – | 15 (today 30) |
+| Plus | EUR | €19.90 | €202.90 | 75 (today 150) |
+| Plus | CHF | CHF 39.90 | CHF 406.90 | 150 |
+| Pro | EUR | €72.90 | €742.90 | 300 |
+| Pro | CHF | CHF 72.90 | CHF 742.90 | 300 |
+| Student (FOMF PJ/KPJ/WSJ) | all | free | free | 50, Plus features |
+| Anonymous (no account) | all | – | – | 3 messages (unchanged) |
 
-### Cost check (session with Mahyar, 25 Nov 2026)
+- **Markets:** CHF is Switzerland and Liechtenstein; EUR is every other country (how billing assigns currencies), not only DE and AT.
+- **Rules:** all prices end in .90; yearly = 12× monthly minus 15 %, rounded down to the next .90, so every yearly plan saves 15 %. Yearly plans get their questions monthly. Unused questions never carry over, neither month to month nor on a plan change.
+- **Current subscribers:** monthly ones move to the new prices; yearly ones keep their plan until renewal, then renew at the new yearly price.
+- **All Access users (DE/AT: Lite/Residency, Online, Hybrid):** 3 months free, then Plus €129.90 a year (was €299) or Pro €569 a year (unchanged). FOMF Free and Klinik users pay public prices. The PJ line is replaced by the free student package.
 
-Assumption: 10 ct per question (Mahyar's figure, not yet sourced), every question of the quota used, VAT removed (AT 20 % for DE/AT as the worse case, CH 8.1 %), payment fees and fixed costs left out.
+### Cost check (sessions with Mahyar, 25 Nov and 7 Dec 2026)
+
+Assumption: 10 ct per question (Mahyar's figure, not yet sourced), every question of the quota used, VAT removed (AT 20 % for EUR as the worse case, CH 8.1 %), payment fees and fixed costs left out.
 
 | Tier | Net / month | Max cost | Margin at full use | Break-even per question |
 |---|---|---|---|---|
-| Plus DE/AT monthly | €16.58 | €7.50 | €9.08 (55 %) | 22 ct |
-| Plus DE/AT yearly | €13.88 | €7.50 | €6.38 (46 %) | 19 ct |
-| Plus CH monthly | CHF 36.91 | ~CHF 15 | CHF 21.91 (59 %) | 25 ct |
-| Plus CH yearly | CHF 31.29 | ~CHF 15 | CHF 16.29 (52 %) | 21 ct |
-| Pro DE/AT monthly | €60.75 | €30 | €30.75 (51 %) | 20 ct |
-| Pro DE/AT yearly | €51.59 | €30 | €21.59 (42 %) | 17 ct |
-| Pro CH monthly | CHF 67.44 | ~CHF 30 | CHF 37.44 (56 %) | 22 ct |
-| Pro CH yearly | CHF 57.27 | ~CHF 30 | CHF 27.27 (48 %) | 19 ct |
+| Plus EUR monthly | €16.58 | €7.50 | €9.08 (55 %) | 22 ct |
+| Plus EUR yearly | €14.09 | €7.50 | €6.59 (47 %) | 19 ct |
+| Plus EUR yearly, All Access user | €9.02 | €7.50 | €1.52 (17 %) | 12 ct |
+| Plus CHF monthly | CHF 36.91 | ~CHF 15 | CHF 21.91 (59 %) | 25 ct |
+| Plus CHF yearly | CHF 31.37 | ~CHF 15 | CHF 16.37 (52 %) | 21 ct |
+| Pro EUR monthly | €60.75 | €30 | €30.75 (51 %) | 20 ct |
+| Pro EUR yearly | €51.59 | €30 | €21.59 (42 %) | 17 ct |
+| Pro EUR yearly, All Access user | €39.51 | €30 | €9.51 (24 %) | 13 ct |
+| Pro CHF monthly | CHF 67.44 | ~CHF 30 | CHF 37.44 (56 %) | 22 ct |
+| Pro CHF yearly | CHF 57.27 | ~CHF 30 | CHF 27.27 (48 %) | 19 ct |
 
 ## Goal
 
-Prices and quotas decided with Wafa, live in Stripe and the backend quota, and the plan copy, CS wording and `../AGENTS.md` updated. Annual-payment pricing fixed (CTO-16). Date not set.
+Prices and quotas decided (done 7 Dec 2026), visible to everyone on a Notion page in FOMF Docs, live in Stripe and the backend quota, and the plan copy, CS wording and `../AGENTS.md` updated. Current subscribers told. Date not set.
 
 ## People
 
@@ -52,20 +61,21 @@ Prices and quotas decided with Wafa, live in Stripe and the backend quota, and t
 
 ## Open points
 
-- Student package: which FOMF data marks a PJ, KPJ or WSJ student (FOMF verifies students; the meviq backend can grant a tier from a FOMF group), and when access ends. To settle in the EVP issue. (owner: EVP team, Mahyar)
-- The 10 ct per question: is it the average over all questions, and do heavy users (long follow-ups) cost more? Source it from the cost metrics. (owner: Mahyar)
-- Free at 15 instead of 30 halves the most a free user can cost (€3.00 to €1.50 a month); its effect on conversion is unknown. (owner: Mahyar)
-- All Access members get Plus through the cross-sell; if it is included, those users cost money without Eviplex revenue. Check their terms on Notion "FOMF All Access". (owner: Mahyar)
-- CH Pro has the same number as DE/AT Pro (72.90) but in CHF, while CH Plus is twice DE/AT Plus. In CH, Pro costs 1.8× Plus for 2× the questions; in DE/AT it costs 3.7× for 4×. Intended? (owner: Mahyar with Wafa)
-- Plus DE/AT at 75 questions sits next to the Romania partner assumption of €14.90 with 75 questions (`../partnermodell/`). Keep the two consistent. (owner: Mahyar)
-- What the annual-payment fix (CTO-16) is about is not recorded. (owner: Mahyar)
-- No in-app purchase code found in the meviq repo (25 Nov 2026), so no App Store / Play Store cut assumed. If app sales come (CTO-15), Plus DE/AT yearly would keep about €2 margin at full use. (owner: Mahyar)
+- Build: Plus needs 75 questions in EUR and 150 in CHF, but today the quota hangs on one Stripe price that holds both currencies. Needs separate Stripe prices per market or a quota per currency; to file as EVP product work. (owner: Mahyar, EVP team)
+- How current subscribers are told, and whether halving the Plus EUR quota for current monthly subscribers needs notice or a right to cancel under the terms of use (Habib owns them). (owner: Mahyar, later)
+- Klinik+ (group membership, B2B) shows Plus at €249–299 a year on "FOMF All Access"; not covered by the B2C decision. (owner: Mahyar)
+- CH All Access users: the page has no CHF terms; for now they pay public prices. (owner: Mahyar)
+- Student package: which FOMF data marks a PJ, KPJ or WSJ student, and when access ends. To settle in EVP-1385. (owner: EVP team, Mahyar)
+- The 10 ct per question: is it the average over all questions, and do heavy users cost more? Source it from the cost metrics. The All Access user Plus (17 % margin at full use) is the first tier to turn negative if it is higher. (owner: Mahyar)
+- Free at 15 instead of 30: its effect on conversion is unknown. (owner: Mahyar)
+- Plus EUR (€19.90, 75 questions) sits next to the Romania partner assumption of €14.90 with 75 (`../partnermodell/`). Keep the two consistent. (owner: Mahyar)
+- No in-app purchase code in the meviq repo (25 Nov 2026), so no App Store / Play Store cut assumed (CTO-15). (owner: Mahyar)
 
 ## Rules
 
-- Prices, quotas and the cost per question are confidential: they stay in this folder, never on a Linear issue or in external tools.
+- The decided B2C prices and quotas go on the Notion page in FOMF Docs once Mahyar approves it; nothing else leaves this folder. The cost per question, margins and member economics stay here, never on a Linear issue or in external tools.
 - Prices are true only in Stripe and the backend billing plan registry; never quote a live price from this file.
-- Once decided, change these together: Stripe, `chatConfig.quota` in the meviq backend, the plan copy in `web/shared-ui/pricing/plan-content.ts` (the "+500 % / +1.000 %" lines), the CS rulebook in Notion, the pricing page (`web/marketing/app/[locale]/pricing/`, also for the student package), `../AGENTS.md` (Tiers) and `../knowledge/support.md`. The code changes land in the meviq repo as EVP product work.
+- Once decided, change these together: Stripe, `chatConfig.quota` in the meviq backend, the plan copy in `web/shared-ui/pricing/plan-content.ts` (the "+500 % / +1.000 %" lines), the CS rulebook in Notion, the pricing page (`web/marketing/app/[locale]/pricing/`, also for the student package), the Eviplex rows of Notion "FOMF All Access", `../AGENTS.md` (Tiers) and `../knowledge/support.md`. The code changes land in the meviq repo as EVP product work.
 
 ## Source map
 
@@ -77,8 +87,8 @@ Where this topic lives outside this folder. A catch-up searches every row.
 | Teams | Mahyar's 1:1 chat with Wafa; search `Preis`, `Kontingent`, `Eviplex`. Not searched yet. |
 | Slack | none |
 | SharePoint | Sales Membership › Preislisten GMS › "2025_08_Staffelpreise GMS DE-AT-CH inkl. Klinik-Modell.xlsx" (Eviplex block, hospital prices). The proposal spreadsheet from 25 Nov: location not recorded (screenshot in the session only). |
-| Notion | "FOMF All Access" (Eviplex terms for members per tier); Eviplex CS rulebook "Eviplex – Customer Support: Zuständigkeiten, Abläufe & verbindliche Aussagen". |
-| Linear | Board project "Eviplex pricing" (private team cto-assistant), with issues CTO-37 (Stripe check, settle with Wafa), CTO-16 (annual payments) and CTO-15 (selling outside the app stores). Product work in team EVP: EVP-1385 (student package; Backlog, assigned to Mahyar). |
+| Notion | FOMF Docs "Eviplex Preise und Kontingente (B2C)" (https://app.notion.com/p/42f7afedf30981b8b0d1d8edcf9742a5); "FOMF All Access" (Eviplex terms for members per tier); Eviplex CS rulebook "Eviplex – Customer Support: Zuständigkeiten, Abläufe & verbindliche Aussagen". |
+| Linear | Board project "Eviplex pricing" (private team cto-assistant), with issues CTO-53 (All Access page), CTO-54 (file the build), CTO-37 (Stripe check, settle with Wafa), CTO-16 (annual payments) and CTO-15 (selling outside the app stores). Product work in team EVP: EVP-1385 (student package; Backlog, assigned to Mahyar). |
 | Other | Stripe (live prices); meviq repo: `chatConfig.quota`, `web/shared-ui/pricing/plan-content.ts`; eviplex.com pricing page. |
 
 ## Files
