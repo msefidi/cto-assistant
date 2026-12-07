@@ -4,10 +4,10 @@ Prices and question quotas of the Eviplex B2C tiers (Free, Plus, Pro) in the EUR
 
 ## Status
 
-**As of 7 Dec 2026:** Reason for the change: in Germany the Plus price seemed too high; fewer questions in Plus and Free make a lower price possible. B2C prices and quotas are **decided** (table below) and published on a Notion page in FOMF Docs, not live. Live today: Plus €/CHF 39.99 / 459.99 with 150 questions, Pro €/CHF 72.99 / 859.99 with 300, Free 30. The 15 % yearly rule also settles the annual-payment fix (CTO-16). Free student package decided (Plus features, 50 questions, FOMF PJ/KPJ/WSJ), not built (EVP-1385). Go-live is planned before the campaign for B2C All Access users starts, unless the Executive Board or Anika object; B2C only, B2B prices unchanged. The mail telling them is drafted, not yet sent. How current subscribers are told is not settled yet.
+**As of 7 Dec 2026:** Reason for the change: in Germany the Plus price seemed too high; fewer questions in Plus and Free make a lower price possible. B2C prices and quotas are **decided** (table below) and published on a Notion page in FOMF Docs, not live. Live today: Plus €/CHF 39.99 / 459.99 with 150 questions, Pro €/CHF 72.99 / 859.99 with 300, Free 30. The 15 % yearly rule also settles the annual-payment fix (CTO-16). Free student package decided (Plus features, 50 questions, FOMF PJ/KPJ/WSJ), not built (EVP-1385). Go-live is planned before the campaign for B2C All Access users starts, unless the Executive Board objects; B2C only, B2B prices unchanged. The Executive Board was told by mail on 7 Dec (no reply date set); Anika was not on the mail. How current subscribers are told is not settled yet.
 
 - **Notion page:** "Eviplex Preise und Kontingente (B2C)" in FOMF Docs, since 7 Dec: https://app.notion.com/p/42f7afedf30981b8b0d1d8edcf9742a5
-- **Next step:** send the mail to the Executive Board and Anika with a reply date; then update the Eviplex rows of "FOMF All Access" to the decided user prices (CTO-53). (Mahyar)
+- **Next step:** update the Eviplex rows of "FOMF All Access" to the decided user prices (CTO-53). (Mahyar)
 - **Then:** file the build as EVP product work (CTO-54) (Stripe prices per market, quota per market, Free 15, plan copy); plan how subscribers are told. (Mahyar)
 - **Next date:** none set (CTO-53, CTO-54 unscheduled); go-live before the B2C All Access users campaign, date not recorded.
 - **Waiting on:** Mahyar.

@@ -2,9 +2,9 @@
 
 Newest first. One entry per event or result. Decisions go in `decisions.md`, one line each. Each entry ends with who said it and where, in brackets. Summarise the source; the original stays where it is.
 
-## 2026-12-07: Mail to the Executive Board and Anika drafted
+## 2026-12-07: Executive Board informed by mail
 
-German mail drafted in the session, not sent from here: the reason (Plus seemed too high in Germany), Wafa and Mahyar agreed it, not live yet, goes live before the campaign for B2C All Access users unless someone objects by a reply date still to set, B2C only with B2B prices unchanged, Notion link, website plan copy adjusted at go-live (to Anika). (Mahyar, session; to Wafa, Sina, Habib, Erfan, Anika Kröll)
+Mail "Eviplex Preise Bearbeitung für B2C" sent to Wafa, Sina, Habib and Erfan: the reason (Plus seemed too high in Germany), the main new figures, Notion link; not live yet, goes live before the campaign for B2C All Access users unless someone objects; B2C only, B2B prices unchanged. No reply date set; Anika was not on the mail. (Mahyar, Outlook, 7 Dec)
 
 ## 2026-12-07: B2C prices published in Notion
 
