@@ -2,9 +2,13 @@
 
 Newest first. One entry per event or result. Decisions go in `decisions.md`, one line each. Each entry ends with who said it and where, in brackets. Summarise the source; the original stays where it is.
 
+## 2026-12-07: Mail to the Executive Board and Anika drafted
+
+German mail drafted in the session, not sent from here: the reason (Plus seemed too high in Germany), Wafa and Mahyar agreed it, not live yet, goes live before the campaign for B2C All Access users unless someone objects by a reply date still to set, B2C only with B2B prices unchanged, Notion link, website plan copy adjusted at go-live (to Anika). (Mahyar, session; to Wafa, Sina, Habib, Erfan, Anika Kröll)
+
 ## 2026-12-07: B2C prices published in Notion
 
-Page "Eviplex Preise und Kontingente (B2C)" created in FOMF Docs (German, no costs or margins), status "beschlossen, noch nicht live". VAT wording left out. (Mahyar, session; https://app.notion.com/p/42f7afedf30981b8b0d1d8edcf9742a5)
+Page "Eviplex Preise und Kontingente (B2C)" created in FOMF Docs (German, no costs or margins), status "beschlossen, noch nicht live". VAT wording left out. Afterwards someone removed the sections Regeln, Bestehende Abos and "Was sich ändert" and the page icon; not restored, open whether on purpose. (Mahyar, session; https://app.notion.com/p/42f7afedf30981b8b0d1d8edcf9742a5)
 
 ## 2026-12-07: B2C prices settled
 

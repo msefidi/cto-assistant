@@ -4,12 +4,12 @@ Prices and question quotas of the Eviplex B2C tiers (Free, Plus, Pro) in the EUR
 
 ## Status
 
-**As of 7 Dec 2026:** Reason for the change: in Germany the Plus price seemed too high; fewer questions in Plus and Free make a lower price possible. B2C prices and quotas are **decided** (table below) and published on a Notion page in FOMF Docs, not live. Live today: Plus €/CHF 39.99 / 459.99 with 150 questions, Pro €/CHF 72.99 / 859.99 with 300, Free 30. The 15 % yearly rule also settles the annual-payment fix (CTO-16). Free student package decided (Plus features, 50 questions, FOMF PJ/KPJ/WSJ), not built (EVP-1385). How current subscribers are told is not settled yet.
+**As of 7 Dec 2026:** Reason for the change: in Germany the Plus price seemed too high; fewer questions in Plus and Free make a lower price possible. B2C prices and quotas are **decided** (table below) and published on a Notion page in FOMF Docs, not live. Live today: Plus €/CHF 39.99 / 459.99 with 150 questions, Pro €/CHF 72.99 / 859.99 with 300, Free 30. The 15 % yearly rule also settles the annual-payment fix (CTO-16). Free student package decided (Plus features, 50 questions, FOMF PJ/KPJ/WSJ), not built (EVP-1385). Go-live is planned before the campaign for B2C All Access users starts, unless the Executive Board or Anika object; B2C only, B2B prices unchanged. The mail telling them is drafted, not yet sent. How current subscribers are told is not settled yet.
 
 - **Notion page:** "Eviplex Preise und Kontingente (B2C)" in FOMF Docs, since 7 Dec: https://app.notion.com/p/42f7afedf30981b8b0d1d8edcf9742a5
-- **Next step:** update the Eviplex rows of "FOMF All Access" to the decided member prices (CTO-53). (Mahyar)
+- **Next step:** send the mail to the Executive Board and Anika with a reply date; then update the Eviplex rows of "FOMF All Access" to the decided user prices (CTO-53). (Mahyar)
 - **Then:** file the build as EVP product work (CTO-54) (Stripe prices per market, quota per market, Free 15, plan copy); plan how subscribers are told. (Mahyar)
-- **Next date:** none set (CTO-53, CTO-54 unscheduled).
+- **Next date:** none set (CTO-53, CTO-54 unscheduled); go-live before the B2C All Access users campaign, date not recorded.
 - **Waiting on:** Mahyar.
 
 ### Decided B2C prices (Mahyar, 7 Dec 2026)
@@ -69,6 +69,7 @@ Prices and quotas decided (done 7 Dec 2026), visible to everyone on a Notion pag
 - The 10 ct per question: is it the average over all questions, and do heavy users cost more? Source it from the cost metrics. The All Access user Plus (17 % margin at full use) is the first tier to turn negative if it is higher. (owner: Mahyar)
 - Free at 15 instead of 30: its effect on conversion is unknown. (owner: Mahyar)
 - Plus EUR (€19.90, 75 questions) sits next to the Romania partner assumption of €14.90 with 75 (`../partnermodell/`). Keep the two consistent. (owner: Mahyar)
+- Notion page: the sections Regeln, Bestehende Abos and "Was sich ändert" were removed by someone after creation; restore them or leave them out? (owner: Mahyar)
 - No in-app purchase code in the meviq repo (25 Nov 2026), so no App Store / Play Store cut assumed (CTO-15). (owner: Mahyar)
 
 ## Rules
