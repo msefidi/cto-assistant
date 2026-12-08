@@ -2,6 +2,10 @@
 
 Newest first. One entry per event or result. Decisions go in `decisions.md`, one line each. Each entry ends with who said it and where, in brackets. Summarise the source; the original stays where it is.
 
+## 2026-12-08: board issues canceled
+
+At Mahyar's request the open SYFAT and On-Demand issues on his board were canceled, except CTO-19 (SYROT and course maintenance): CTO-55, CTO-39, CTO-40, CTO-41, CTO-43, CTO-44. The next steps stay in the briefs; Mahyar plans them again. (Mahyar, session of 8 Dec)
+
 ## 2026-12-07: tracking check: what Google is told, against our own orders
 
 Mahyar set the order: tracking first, then each product's campaign (`decisions.md`).

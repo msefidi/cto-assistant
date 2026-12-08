@@ -2,6 +2,10 @@
 
 Newest first. One entry per event or result. Decisions go in `decisions.md`, one line each. Each entry ends with who said it and where, in brackets. Summarise the source; the original stays where it is.
 
+## 2026-12-08: board issues canceled
+
+At Mahyar's request the open SYFAT and On-Demand issues on his board were canceled, except CTO-19 (SYROT and course maintenance): CTO-55, CTO-39, CTO-40, CTO-41, CTO-43, CTO-44. The next steps stay in the briefs; Mahyar plans them again. (Mahyar, session of 8 Dec)
+
 ## 2026-12-07: tracking check: the ads reach existing customers
 
 The tracking check for both products is in `../syfat/docs/log.md`, same date. For On-Demand: of 1,457 people identified behind 6,097 clicks (1 Sep to 30 Nov), 1,354 had an account before the click. In the 30 days after, 112 made a paid booking (€61.9k) of which 2 were On-Demand Accredited, 84 became members (€64.9k), 462 made free bookings and 58 started an On-Demand Accredited course. Google counted 208 free purchases, 52 paid and 31 sign-ups. A free purchase is mostly a free WebUp registration or a live course booked at €0 by an All Access user. (Mahyar, session of 7 Dec)
