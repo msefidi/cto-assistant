@@ -2,6 +2,14 @@
 
 Newest first. One entry per event or result. Decisions go in `decisions.md`, one line each. Each entry ends with who said it and where, in brackets. Summarise the source; the original stays where it is.
 
+## 2026-12-08: board project set to Completed
+
+Mahyar corrected the status of "Streaming cooperation" (P-CTO-275) from Canceled to Completed; done in Linear. The topic stays active. (Mahyar, session of 8 Dec)
+
+## 2026-12-04: board project canceled
+
+Mahyar asked to delete the board project "Streaming cooperation" (P-CTO-275); it does not need to stay on his list for now. The Linear connector cannot delete, so it was set to Canceled. Its two issues were already closed (CTO-46 Done, CTO-6 Canceled). (Mahyar, session of 4 Dec)
+
 ## 2026-11-30: no ÄKW validation exists yet
 
 The learning-platform code (main, 30 Nov) has nothing ÄKW-specific; "medical chamber" appears only in the per-event CME attendance report. The Notion PRD "ÄK Wien" (not started) plans the check: OIDC client to ÄKW's Keycloak, ÄKW login or ID Austria, membership status checked at every login, group access for active regular members only, account created from ÄKW data at first access. It sends name, e-mail and ÖÄK number at every login, more than the minimal set in our prep; it also lists a "Partner Membership Verified" event by ÖÄK number in onboarding, and leaves KPJ verification open. (fomf-learning-platform; Notion PRD; session of 30 Nov)

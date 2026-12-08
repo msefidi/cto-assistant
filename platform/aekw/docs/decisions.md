@@ -2,6 +2,8 @@
 
 One line per decision, newest first. Each line ends with who decided and where. A line is never edited; when a decision changes, add a new line that says which one it replaces.
 
+- 2026-12-08: The board project "Streaming cooperation" is Completed, not Canceled. (Mahyar, session of 8 Dec)
+- 2026-12-04: The topic stays active but leaves the board: Linear project "Streaming cooperation" canceled, no project or issue on `CTO` for now. (Mahyar, session of 4 Dec)
 - 2026-11-05: The answer letter does not estimate ÄKW's effort and names no SAML or token fallback. (Mahyar, session of 5 Nov)
 - 2026-11-05: Upgrade: FOMF-All-Access-Paket at 20 % off for ÄKW members for the whole term of the cooperation, existing All Access customers excluded; optional ÄKW subsidy of €60 per doctor and €36 per Assistenzarzt per year, net. (Mahyar, clarification answers, session of 5 Nov)
 - 2026-11-05: KPJ students get a separate verified registration on fomf.at, because ÄKW holds no KPJ data. (Mahyar, clarification answers, session of 5 Nov)

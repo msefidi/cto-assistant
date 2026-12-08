@@ -6,7 +6,7 @@ Every topic in this workspace, one line each, grouped. Finished topics and one-o
 
 | Folder | What | Board |
 |---|---|---|
-| `platform/aekw/` | Ärztekammer Wien streaming cooperation, start 01.02.2027 | project Streaming cooperation |
+| `platform/aekw/` | Ärztekammer Wien streaming cooperation, start 01.02.2027 | none (project completed 8 Dec 2026) |
 | `platform/pharma-msa/` | Moderna and Madrigal MSAs: IT security requirements and sub-processor list for Habib | issue CTO-27 |
 | `cybersecurity/` | Security assessment with Blaze: M365, GCP, pentests | project Security assessment (Blaze) |
 | `enterprise-ai/` | AI platform for non-tech departments: Claude Enterprise vs Glean, Langdock, Gemini Enterprise | project Enterprise AI platform |

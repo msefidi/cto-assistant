@@ -54,7 +54,7 @@ On 01.02.2027 ÄKW doctors reach FOMF content from ÄKW's Ärzte Service Portal 
 | Slack | Product channel: Raphaela's request and Vahid's Vienna figures, 30 Nov. |
 | SharePoint | `Sales Membership/Ausschreibung Ärztekammer Wien`. Our drafts are the `_US` files. `original/` holds the tender documents, `Aktualisierung 16.10.2026/` the binding Q&A (`Bieteranfragen-161026.pdf`), `Unsere Angebote an Ärztekammer Wien/` the April 2026 offer. Concept as submitted: `ÄKW (Stream)-Konzept_Entwurf_MS_US_ST_v2.docx`. The letter of 4 Nov: `ÄKW _Stream_-Aufforderungsschreiben-041126.pdf`, shared in the Teams chat with Sina. |
 | Notion | PRD "ÄK Wien" in Product Development > PRDs (https://app.notion.com/p/35a7afedf3098084b858e9c7d7ebe551), status Not started; plans SSO against ÄKW's Keycloak with a membership check at every login. |
-| Linear | Board project "Streaming cooperation" (private team cto-assistant, neutral name). No project yet (checked 13 Nov 2026). |
+| Linear | No board project: "Streaming cooperation" (private team cto-assistant, neutral name) was closed on 4 Dec 2026 at Mahyar's request and set to Completed on 8 Dec; no delivery project in a product team yet. |
 | Other | Tender portal breitenfeld.vergabeportal.at, Verfahren 256139-00, Aktenzahl 30/22-8. Claude Doc "ÄKW Konzept – Kapitel 4 & 5" (https://claude.ai/artifact/Lajot7bsky1A4DyCxhHy3U), an early draft that the Word v2 replaced. |
 
 ## Files
