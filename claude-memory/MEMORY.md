@@ -34,3 +34,4 @@
 - [No serif headings](no-serif-headings.md) — don't use Instrument Serif or other serif display fonts on Mahyar's pages; sans semibold headings
 - [Cross-company docs in Notion](notion-cross-company-docs.md) — FOMF teamspace > Docs ("01 - Documents") holds company-wide context; Produktwelt moved there 25 Nov 2026
 - [Stripe account team](stripe-account-team.md) — FOMF + Eviplex payments; Fenja Butterweck (AE) for both; rates and options in platform/knowledge/stripe.md
+- [Eviplex discovery](eviplex-discovery.md) — user research and discovery for Eviplex; one md file per item in items/, no board issues; no participant data in repo/Linear; brief in eviplex/discovery/

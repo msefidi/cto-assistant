@@ -15,6 +15,7 @@ Every topic in this workspace, one line each, grouped. Finished topics and one-o
 | `eviplex/documents/` | Patient documents in Eviplex: use case, MDR, § 203/CH, hosting (AlpineAI benchmark) | project Eviplex patient documents |
 | `eviplex/tmn-press/` | Does press coverage by The Medical Network (TMN) move Eviplex traffic? | issue CTO-28 |
 | `eviplex/pricing/` | Eviplex B2C prices and question quotas (Free, Plus, Pro; DE/AT, CH) | project Eviplex pricing |
+| `eviplex/discovery/` | Eviplex user research and discovery: interviews, tests, research tasks | project Eviplex discovery (no issues; items in `items/`) |
 | `platform/syfat/` | SYFAT commercials, 2× revenue by Sep 2027 | project SYFAT commercials |
 | `platform/on-demand-accredited/` | On-Demand Accredited commercials, 2× revenue by Sep 2027 | project On-Demand Accredited commercials |
 | `platform/oekg/` | Society partnerships, ÖKG pilot: partner course, digital Jahrestagung, society All Access package | project Society partnerships (ÖKG pilot) |
