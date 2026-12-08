@@ -10,7 +10,7 @@ What we know about FOMF's B2C members. Read before any B2C, SYFAT or On-Demand a
 - **Member bookings** are auto-answered "Mitgliedschaft" in the booking survey; spread new members over the other sources in proportion to the single-course answers, per month and country. (Sep 2026)
 - **Product revenue** = the membership fee attributed to the product that brought the member in, plus stand-alone sales. Members pay almost nothing beyond the fee: tickets are 1.6 % of fees. (Sep 2026)
 - **Cancelled** = renewal switched off (CANCEL_MEMBERSHIP); the member stays active until expiry. **Withdrawn** = REVOKE_MEMBERSHIP. A renewal = a paid B2C membership starting within 48 hours of the same user's previous one. The cancellation reason field is always empty.
-- **Name:** the membership is the "FOMF-All-Access-Paket" in anything external, never "Mitgliedschaft" (Mahyar, 5 Nov 2026). Internal analyses may say "membership" for the data concept.
+- **Name:** the membership is the "FOMF-All-Access-Paket" in anything external, never "Mitgliedschaft" (Mahyar, 5 Nov 2026). Its customers are "All Access users" ("All Access Nutzer"), not "members" (Mahyar, 7 Dec 2026). Internal analyses may say "membership" for the data concept.
 
 ## Renewal and churn
 
