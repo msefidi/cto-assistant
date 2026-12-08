@@ -2,6 +2,10 @@
 
 Newest first. One entry per event or result. Decisions go in `decisions.md`, one line each. Each entry ends with who said it and where, in brackets. Summarise the source; the original stays where it is.
 
+## 2026-12-08: Concept moved to Notion
+
+Mahyar started the concept as the Notion page "Marketplace Concept" (Docs, 8 Dec), initial content: a basic level with livestreaming of the society's event, revenue per livestream participant, €4 per CME credit for All Access members, and a scenario of about +€30k a year for the ÖKG and +€47k for FOMF. CTO-31 (deliver the concept to Sina) canceled at Mahyar's request. (Mahyar, session of 8 Dec; Notion)
+
 ## 2026-11-25: Concept promised to Sina for 26 Nov
 
 Mahyar promised Sina the concept for the B2B marketplace with the ÖKG by 26 Nov. Captured as sub-issue CTO-31. (Mahyar in session)

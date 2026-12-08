@@ -4,10 +4,10 @@ The Österreichische Kardiologische Gesellschaft (ÖKG) would host a course on f
 
 ## Status
 
-**As of 25 Nov 2026:** Concept v0.2 is in `docs/konzept.md` (German, draft). Mahyar promised Sina the concept (B2B marketplace with the ÖKG) by 26 Nov (CTO-31). It offers societies three levels: a partner course, the digital Jahrestagung and a society All Access package, and takes in Sina's ideas of 19 Nov. Sina, Anya and the ÖKG have not seen it. Nothing is decided. Which ÖKG course this is, the size of its Jahrestagung and its member count are unknown.
+**As of 8 Dec 2026:** The concept now lives in Notion, page "Marketplace Concept" (Docs, created 8 Dec 2026, initial content): https://app.notion.com/p/fomf/Marketplace-Concept-4307afedf30980abbc84d8db69cc0777. It starts with a basic level: FOMF livestreams the society's event (Jahrestagung) and shares revenue per livestream participant, sets up the partner forum, markets it and lists the course; the courses are open to online All Access members only, and FOMF pays the society €4 per CME credit for All Access members. A scenario for the ÖKG puts its gain at about €30k a year and FOMF's at about €47k. Open on the page: DACH marketing, and whether All Access access is free for FOMF or paid. The earlier draft v0.2 (three levels) is in `docs/konzept.md`. Sina, Anya and the ÖKG have not seen the Notion page as far as recorded. Nothing is decided.
 
-- **Next step:** Mahyar goes through v0.2 with Sina and Anya; they settle open decisions 1–3 in the concept (meaning of the €50–100k, which levels to offer the ÖKG, package variant).
-- **Next date:** 26 Nov 2026, concept due to Sina
+- **Next step:** Mahyar goes through the concept with Sina and Anya and they settle the first decisions (CTO-45).
+- **Next date:** none.
 - **Waiting on:** Mahyar (meeting with Sina and Anya)
 
 ## Goal
@@ -27,7 +27,7 @@ A signed pilot with the ÖKG in 2027 that is worth at least the €50–100k Sin
 
 ## Open points
 
-- Go through concept v0.2 with Sina and Anya and settle its open decisions. (owner: Mahyar)
+- Go through the concept (Notion "Marketplace Concept") with Sina and Anya and settle its open decisions. (owner: Mahyar)
 - Which ÖKG course this is, and its participants, prices and costs today. (owner: Anya)
 - What Sina's €50–100k means: per year or per society, FOMF's share or total revenue. (owner: Mahyar with Sina)
 - The ÖKG's Jahrestagung (participants, ticket and sponsoring revenue, how it is run today) and the ÖKG's member count. (owner: Anya)
@@ -46,15 +46,15 @@ A signed pilot with the ÖKG in 2027 that is worth at least the €50–100k Sin
 | Teams | Search `ÖKG OR Scherr OR Altenberger`, sender Anya Hubmayer or Martin S. Taheri. Nothing on the deal found yet |
 | Slack | none |
 | SharePoint | none yet |
-| Notion | Event Unit DACH / Überblick Fachbereiche DACH / "Kardio" (https://app.notion.com/p/3567afedf309801d8cffc89c43e8f770): patronage talks with the ÖKG, ÖKG annual meeting dates, ~1,000 cardiologists in AT |
-| Linear | Board project "Society partnerships (ÖKG pilot)" (private team cto-assistant), with issues CTO-31 (concept to Sina by 26 Nov) and CTO-45 (go through it with Sina and Anya); no product project |
+| Notion | The concept: "Marketplace Concept" in Docs (https://app.notion.com/p/fomf/Marketplace-Concept-4307afedf30980abbc84d8db69cc0777, from 8 Dec 2026). Event Unit DACH / Überblick Fachbereiche DACH / "Kardio" (https://app.notion.com/p/3567afedf309801d8cffc89c43e8f770): patronage talks with the ÖKG, ÖKG annual meeting dates, ~1,000 cardiologists in AT |
+| Linear | Board project "Society partnerships (ÖKG pilot)" (private team cto-assistant), with issue CTO-45 (go through the concept with Sina and Anya); CTO-31 (concept to Sina) canceled 8 Dec; no product project |
 | Other | BigQuery `fomf-dl`, `analysis.fct_course_bookings`, see `sql/kardio-at-baseline.sql` |
 
 ## Files
 
 | File | What |
 |---|---|
-| `docs/konzept.md` | The concept (German), now v0.2: three levels, rules, open decisions. Edit in place; git keeps earlier versions |
+| `docs/konzept.md` | Earlier draft of the concept (German, v0.2): three levels, rules, open decisions. The current concept is the Notion page "Marketplace Concept" |
 | `sql/kardio-at-baseline.sql` | Baseline of FOMF's cardiology refreshers (bookings, member share, money) and AT reach |
 | `docs/decisions.md` | Every decision, one line each, newest first |
 | `docs/log.md` | Dated record of events and results, newest first |
