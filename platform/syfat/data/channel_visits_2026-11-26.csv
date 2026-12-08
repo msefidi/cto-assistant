@@ -1,0 +1,606 @@
+month,product,site,channel,visits,visitors
+2025-11,On-Demand,at,8 Other tagged or referral,1,1
+2025-11,On-Demand,at,9 Direct or unknown,3,3
+2025-11,On-Demand,ch,2 Google Ads: other campaigns,303,284
+2025-11,On-Demand,ch,3 Meta paid,5,5
+2025-11,On-Demand,ch,"4 Print, mail, events",4,4
+2025-11,On-Demand,ch,5 E-mail,53,51
+2025-11,On-Demand,ch,6 AI assistants,5,4
+2025-11,On-Demand,ch,7 Organic search,118,116
+2025-11,On-Demand,ch,8 Other tagged or referral,30,30
+2025-11,On-Demand,ch,9 Direct or unknown,440,397
+2025-11,On-Demand,de,2 Google Ads: other campaigns,431,408
+2025-11,On-Demand,de,3 Meta paid,11,11
+2025-11,On-Demand,de,"4 Print, mail, events",6,6
+2025-11,On-Demand,de,5 E-mail,143,131
+2025-11,On-Demand,de,6 AI assistants,8,8
+2025-11,On-Demand,de,7 Organic search,137,134
+2025-11,On-Demand,de,8 Other tagged or referral,50,49
+2025-11,On-Demand,de,9 Direct or unknown,640,563
+2025-11,SYFAT,at,1 Google Ads: own campaign,84,83
+2025-11,SYFAT,at,2 Google Ads: other campaigns,116,94
+2025-11,SYFAT,at,3 Meta paid,3,3
+2025-11,SYFAT,at,"4 Print, mail, events",9,8
+2025-11,SYFAT,at,5 E-mail,5,5
+2025-11,SYFAT,at,7 Organic search,17,17
+2025-11,SYFAT,at,8 Other tagged or referral,7,7
+2025-11,SYFAT,at,9 Direct or unknown,71,57
+2025-11,SYFAT,ch,2 Google Ads: other campaigns,59,57
+2025-11,SYFAT,ch,3 Meta paid,1,1
+2025-11,SYFAT,ch,"4 Print, mail, events",3,2
+2025-11,SYFAT,ch,5 E-mail,8,7
+2025-11,SYFAT,ch,6 AI assistants,2,2
+2025-11,SYFAT,ch,7 Organic search,23,23
+2025-11,SYFAT,ch,8 Other tagged or referral,3,3
+2025-11,SYFAT,ch,9 Direct or unknown,72,62
+2025-11,SYFAT,de,1 Google Ads: own campaign,428,386
+2025-11,SYFAT,de,2 Google Ads: other campaigns,323,299
+2025-11,SYFAT,de,3 Meta paid,7,7
+2025-11,SYFAT,de,"4 Print, mail, events",14,14
+2025-11,SYFAT,de,5 E-mail,33,32
+2025-11,SYFAT,de,6 AI assistants,6,6
+2025-11,SYFAT,de,7 Organic search,97,94
+2025-11,SYFAT,de,8 Other tagged or referral,23,23
+2025-11,SYFAT,de,9 Direct or unknown,393,282
+2025-12,On-Demand,at,9 Direct or unknown,2,2
+2025-12,On-Demand,ch,2 Google Ads: other campaigns,183,175
+2025-12,On-Demand,ch,3 Meta paid,2,2
+2025-12,On-Demand,ch,"4 Print, mail, events",3,3
+2025-12,On-Demand,ch,5 E-mail,28,26
+2025-12,On-Demand,ch,7 Organic search,82,78
+2025-12,On-Demand,ch,8 Other tagged or referral,21,21
+2025-12,On-Demand,ch,9 Direct or unknown,310,255
+2025-12,On-Demand,de,2 Google Ads: other campaigns,320,305
+2025-12,On-Demand,de,3 Meta paid,19,19
+2025-12,On-Demand,de,"4 Print, mail, events",13,11
+2025-12,On-Demand,de,5 E-mail,80,73
+2025-12,On-Demand,de,6 AI assistants,6,6
+2025-12,On-Demand,de,7 Organic search,110,107
+2025-12,On-Demand,de,8 Other tagged or referral,19,19
+2025-12,On-Demand,de,9 Direct or unknown,465,397
+2025-12,SYFAT,at,1 Google Ads: own campaign,13,13
+2025-12,SYFAT,at,2 Google Ads: other campaigns,68,64
+2025-12,SYFAT,at,3 Meta paid,1,1
+2025-12,SYFAT,at,"4 Print, mail, events",1,1
+2025-12,SYFAT,at,5 E-mail,5,5
+2025-12,SYFAT,at,7 Organic search,15,15
+2025-12,SYFAT,at,8 Other tagged or referral,1,1
+2025-12,SYFAT,at,9 Direct or unknown,62,48
+2025-12,SYFAT,ch,2 Google Ads: other campaigns,37,32
+2025-12,SYFAT,ch,3 Meta paid,4,3
+2025-12,SYFAT,ch,5 E-mail,7,7
+2025-12,SYFAT,ch,7 Organic search,17,16
+2025-12,SYFAT,ch,8 Other tagged or referral,2,2
+2025-12,SYFAT,ch,9 Direct or unknown,40,34
+2025-12,SYFAT,de,1 Google Ads: own campaign,161,155
+2025-12,SYFAT,de,2 Google Ads: other campaigns,282,262
+2025-12,SYFAT,de,3 Meta paid,14,14
+2025-12,SYFAT,de,"4 Print, mail, events",27,25
+2025-12,SYFAT,de,5 E-mail,12,12
+2025-12,SYFAT,de,6 AI assistants,2,2
+2025-12,SYFAT,de,7 Organic search,57,55
+2025-12,SYFAT,de,8 Other tagged or referral,10,10
+2025-12,SYFAT,de,9 Direct or unknown,352,230
+2026-01,On-Demand,at,7 Organic search,1,1
+2026-01,On-Demand,at,9 Direct or unknown,4,4
+2026-01,On-Demand,ch,2 Google Ads: other campaigns,131,124
+2026-01,On-Demand,ch,3 Meta paid,7,7
+2026-01,On-Demand,ch,"4 Print, mail, events",4,3
+2026-01,On-Demand,ch,5 E-mail,43,42
+2026-01,On-Demand,ch,6 AI assistants,1,1
+2026-01,On-Demand,ch,7 Organic search,75,70
+2026-01,On-Demand,ch,8 Other tagged or referral,17,17
+2026-01,On-Demand,ch,9 Direct or unknown,264,224
+2026-01,On-Demand,de,2 Google Ads: other campaigns,476,444
+2026-01,On-Demand,de,3 Meta paid,50,49
+2026-01,On-Demand,de,"4 Print, mail, events",12,12
+2026-01,On-Demand,de,5 E-mail,160,150
+2026-01,On-Demand,de,6 AI assistants,4,4
+2026-01,On-Demand,de,7 Organic search,159,154
+2026-01,On-Demand,de,8 Other tagged or referral,50,47
+2026-01,On-Demand,de,9 Direct or unknown,648,549
+2026-01,SYFAT,at,1 Google Ads: own campaign,23,22
+2026-01,SYFAT,at,2 Google Ads: other campaigns,113,107
+2026-01,SYFAT,at,3 Meta paid,11,11
+2026-01,SYFAT,at,"4 Print, mail, events",1,1
+2026-01,SYFAT,at,5 E-mail,7,7
+2026-01,SYFAT,at,7 Organic search,21,20
+2026-01,SYFAT,at,8 Other tagged or referral,9,9
+2026-01,SYFAT,at,9 Direct or unknown,121,84
+2026-01,SYFAT,ch,2 Google Ads: other campaigns,32,29
+2026-01,SYFAT,ch,3 Meta paid,7,6
+2026-01,SYFAT,ch,5 E-mail,7,7
+2026-01,SYFAT,ch,7 Organic search,14,14
+2026-01,SYFAT,ch,9 Direct or unknown,80,52
+2026-01,SYFAT,de,1 Google Ads: own campaign,141,135
+2026-01,SYFAT,de,2 Google Ads: other campaigns,445,412
+2026-01,SYFAT,de,3 Meta paid,42,41
+2026-01,SYFAT,de,"4 Print, mail, events",13,12
+2026-01,SYFAT,de,5 E-mail,26,24
+2026-01,SYFAT,de,6 AI assistants,2,2
+2026-01,SYFAT,de,7 Organic search,120,108
+2026-01,SYFAT,de,8 Other tagged or referral,20,18
+2026-01,SYFAT,de,9 Direct or unknown,397,295
+2026-02,On-Demand,at,2 Google Ads: other campaigns,66,65
+2026-02,On-Demand,at,3 Meta paid,2,2
+2026-02,On-Demand,at,5 E-mail,219,196
+2026-02,On-Demand,at,7 Organic search,18,18
+2026-02,On-Demand,at,8 Other tagged or referral,5,5
+2026-02,On-Demand,at,9 Direct or unknown,76,69
+2026-02,On-Demand,ch,2 Google Ads: other campaigns,111,102
+2026-02,On-Demand,ch,3 Meta paid,2,2
+2026-02,On-Demand,ch,5 E-mail,48,45
+2026-02,On-Demand,ch,6 AI assistants,2,2
+2026-02,On-Demand,ch,7 Organic search,53,53
+2026-02,On-Demand,ch,8 Other tagged or referral,13,13
+2026-02,On-Demand,ch,9 Direct or unknown,264,215
+2026-02,On-Demand,de,2 Google Ads: other campaigns,391,355
+2026-02,On-Demand,de,3 Meta paid,26,24
+2026-02,On-Demand,de,"4 Print, mail, events",2,2
+2026-02,On-Demand,de,5 E-mail,386,348
+2026-02,On-Demand,de,6 AI assistants,5,5
+2026-02,On-Demand,de,7 Organic search,119,115
+2026-02,On-Demand,de,8 Other tagged or referral,53,51
+2026-02,On-Demand,de,9 Direct or unknown,538,453
+2026-02,SYFAT,at,1 Google Ads: own campaign,28,27
+2026-02,SYFAT,at,2 Google Ads: other campaigns,123,109
+2026-02,SYFAT,at,3 Meta paid,2,2
+2026-02,SYFAT,at,"4 Print, mail, events",2,2
+2026-02,SYFAT,at,5 E-mail,14,13
+2026-02,SYFAT,at,6 AI assistants,1,1
+2026-02,SYFAT,at,7 Organic search,19,18
+2026-02,SYFAT,at,8 Other tagged or referral,5,5
+2026-02,SYFAT,at,9 Direct or unknown,90,63
+2026-02,SYFAT,ch,2 Google Ads: other campaigns,29,29
+2026-02,SYFAT,ch,5 E-mail,9,9
+2026-02,SYFAT,ch,7 Organic search,19,19
+2026-02,SYFAT,ch,8 Other tagged or referral,6,6
+2026-02,SYFAT,ch,9 Direct or unknown,94,62
+2026-02,SYFAT,de,1 Google Ads: own campaign,69,64
+2026-02,SYFAT,de,2 Google Ads: other campaigns,458,403
+2026-02,SYFAT,de,3 Meta paid,21,21
+2026-02,SYFAT,de,"4 Print, mail, events",6,6
+2026-02,SYFAT,de,5 E-mail,34,32
+2026-02,SYFAT,de,6 AI assistants,5,5
+2026-02,SYFAT,de,7 Organic search,85,73
+2026-02,SYFAT,de,8 Other tagged or referral,32,31
+2026-02,SYFAT,de,9 Direct or unknown,393,273
+2026-03,On-Demand,at,2 Google Ads: other campaigns,182,168
+2026-03,On-Demand,at,3 Meta paid,7,7
+2026-03,On-Demand,at,"4 Print, mail, events",3,3
+2026-03,On-Demand,at,5 E-mail,64,60
+2026-03,On-Demand,at,6 AI assistants,1,1
+2026-03,On-Demand,at,7 Organic search,53,47
+2026-03,On-Demand,at,8 Other tagged or referral,5,5
+2026-03,On-Demand,at,9 Direct or unknown,213,185
+2026-03,On-Demand,ch,2 Google Ads: other campaigns,177,170
+2026-03,On-Demand,ch,3 Meta paid,3,3
+2026-03,On-Demand,ch,"4 Print, mail, events",3,3
+2026-03,On-Demand,ch,5 E-mail,51,47
+2026-03,On-Demand,ch,6 AI assistants,2,1
+2026-03,On-Demand,ch,7 Organic search,65,63
+2026-03,On-Demand,ch,8 Other tagged or referral,12,12
+2026-03,On-Demand,ch,9 Direct or unknown,259,223
+2026-03,On-Demand,de,2 Google Ads: other campaigns,450,413
+2026-03,On-Demand,de,3 Meta paid,17,17
+2026-03,On-Demand,de,"4 Print, mail, events",26,26
+2026-03,On-Demand,de,5 E-mail,185,142
+2026-03,On-Demand,de,6 AI assistants,6,6
+2026-03,On-Demand,de,7 Organic search,123,116
+2026-03,On-Demand,de,8 Other tagged or referral,46,46
+2026-03,On-Demand,de,9 Direct or unknown,600,468
+2026-03,SYFAT,at,1 Google Ads: own campaign,25,25
+2026-03,SYFAT,at,2 Google Ads: other campaigns,108,84
+2026-03,SYFAT,at,5 E-mail,2,2
+2026-03,SYFAT,at,7 Organic search,22,21
+2026-03,SYFAT,at,8 Other tagged or referral,3,3
+2026-03,SYFAT,at,9 Direct or unknown,135,88
+2026-03,SYFAT,ch,2 Google Ads: other campaigns,29,29
+2026-03,SYFAT,ch,5 E-mail,7,7
+2026-03,SYFAT,ch,7 Organic search,12,12
+2026-03,SYFAT,ch,8 Other tagged or referral,1,1
+2026-03,SYFAT,ch,9 Direct or unknown,101,51
+2026-03,SYFAT,de,1 Google Ads: own campaign,56,51
+2026-03,SYFAT,de,2 Google Ads: other campaigns,461,365
+2026-03,SYFAT,de,3 Meta paid,18,18
+2026-03,SYFAT,de,"4 Print, mail, events",24,24
+2026-03,SYFAT,de,5 E-mail,30,29
+2026-03,SYFAT,de,6 AI assistants,3,3
+2026-03,SYFAT,de,7 Organic search,84,81
+2026-03,SYFAT,de,8 Other tagged or referral,18,17
+2026-03,SYFAT,de,9 Direct or unknown,332,230
+2026-04,On-Demand,at,2 Google Ads: other campaigns,141,127
+2026-04,On-Demand,at,3 Meta paid,1,1
+2026-04,On-Demand,at,"4 Print, mail, events",2,2
+2026-04,On-Demand,at,5 E-mail,30,30
+2026-04,On-Demand,at,6 AI assistants,4,4
+2026-04,On-Demand,at,7 Organic search,36,36
+2026-04,On-Demand,at,8 Other tagged or referral,4,4
+2026-04,On-Demand,at,9 Direct or unknown,164,139
+2026-04,On-Demand,ch,2 Google Ads: other campaigns,127,120
+2026-04,On-Demand,ch,3 Meta paid,1,1
+2026-04,On-Demand,ch,5 E-mail,38,37
+2026-04,On-Demand,ch,6 AI assistants,4,3
+2026-04,On-Demand,ch,7 Organic search,49,45
+2026-04,On-Demand,ch,8 Other tagged or referral,15,15
+2026-04,On-Demand,ch,9 Direct or unknown,209,193
+2026-04,On-Demand,de,2 Google Ads: other campaigns,387,354
+2026-04,On-Demand,de,3 Meta paid,11,11
+2026-04,On-Demand,de,"4 Print, mail, events",25,20
+2026-04,On-Demand,de,5 E-mail,137,119
+2026-04,On-Demand,de,6 AI assistants,9,9
+2026-04,On-Demand,de,7 Organic search,109,95
+2026-04,On-Demand,de,8 Other tagged or referral,27,25
+2026-04,On-Demand,de,9 Direct or unknown,478,366
+2026-04,SYFAT,at,1 Google Ads: own campaign,40,40
+2026-04,SYFAT,at,2 Google Ads: other campaigns,76,68
+2026-04,SYFAT,at,3 Meta paid,1,1
+2026-04,SYFAT,at,"4 Print, mail, events",5,5
+2026-04,SYFAT,at,5 E-mail,4,4
+2026-04,SYFAT,at,6 AI assistants,2,2
+2026-04,SYFAT,at,7 Organic search,20,16
+2026-04,SYFAT,at,8 Other tagged or referral,1,1
+2026-04,SYFAT,at,9 Direct or unknown,68,55
+2026-04,SYFAT,ch,2 Google Ads: other campaigns,27,27
+2026-04,SYFAT,ch,3 Meta paid,1,1
+2026-04,SYFAT,ch,"4 Print, mail, events",1,1
+2026-04,SYFAT,ch,5 E-mail,6,6
+2026-04,SYFAT,ch,6 AI assistants,2,2
+2026-04,SYFAT,ch,7 Organic search,15,15
+2026-04,SYFAT,ch,8 Other tagged or referral,3,3
+2026-04,SYFAT,ch,9 Direct or unknown,50,43
+2026-04,SYFAT,de,1 Google Ads: own campaign,93,89
+2026-04,SYFAT,de,2 Google Ads: other campaigns,340,293
+2026-04,SYFAT,de,3 Meta paid,10,10
+2026-04,SYFAT,de,"4 Print, mail, events",19,19
+2026-04,SYFAT,de,5 E-mail,30,28
+2026-04,SYFAT,de,6 AI assistants,1,1
+2026-04,SYFAT,de,7 Organic search,81,77
+2026-04,SYFAT,de,8 Other tagged or referral,16,16
+2026-04,SYFAT,de,9 Direct or unknown,298,189
+2026-05,On-Demand,at,2 Google Ads: other campaigns,157,145
+2026-05,On-Demand,at,3 Meta paid,5,5
+2026-05,On-Demand,at,5 E-mail,47,44
+2026-05,On-Demand,at,6 AI assistants,3,2
+2026-05,On-Demand,at,7 Organic search,37,36
+2026-05,On-Demand,at,8 Other tagged or referral,2,2
+2026-05,On-Demand,at,9 Direct or unknown,188,171
+2026-05,On-Demand,ch,2 Google Ads: other campaigns,163,147
+2026-05,On-Demand,ch,3 Meta paid,1,1
+2026-05,On-Demand,ch,"4 Print, mail, events",2,2
+2026-05,On-Demand,ch,5 E-mail,46,41
+2026-05,On-Demand,ch,6 AI assistants,4,4
+2026-05,On-Demand,ch,7 Organic search,57,57
+2026-05,On-Demand,ch,8 Other tagged or referral,15,15
+2026-05,On-Demand,ch,9 Direct or unknown,281,260
+2026-05,On-Demand,de,2 Google Ads: other campaigns,350,326
+2026-05,On-Demand,de,3 Meta paid,18,18
+2026-05,On-Demand,de,"4 Print, mail, events",7,6
+2026-05,On-Demand,de,5 E-mail,164,146
+2026-05,On-Demand,de,6 AI assistants,10,10
+2026-05,On-Demand,de,7 Organic search,107,100
+2026-05,On-Demand,de,8 Other tagged or referral,27,27
+2026-05,On-Demand,de,9 Direct or unknown,689,613
+2026-05,SYFAT,at,1 Google Ads: own campaign,40,38
+2026-05,SYFAT,at,2 Google Ads: other campaigns,67,64
+2026-05,SYFAT,at,3 Meta paid,2,2
+2026-05,SYFAT,at,"4 Print, mail, events",2,2
+2026-05,SYFAT,at,5 E-mail,11,9
+2026-05,SYFAT,at,6 AI assistants,1,1
+2026-05,SYFAT,at,7 Organic search,18,17
+2026-05,SYFAT,at,9 Direct or unknown,57,52
+2026-05,SYFAT,ch,2 Google Ads: other campaigns,29,29
+2026-05,SYFAT,ch,3 Meta paid,1,1
+2026-05,SYFAT,ch,5 E-mail,4,4
+2026-05,SYFAT,ch,7 Organic search,19,19
+2026-05,SYFAT,ch,8 Other tagged or referral,4,4
+2026-05,SYFAT,ch,9 Direct or unknown,49,40
+2026-05,SYFAT,de,1 Google Ads: own campaign,120,116
+2026-05,SYFAT,de,2 Google Ads: other campaigns,206,188
+2026-05,SYFAT,de,3 Meta paid,11,11
+2026-05,SYFAT,de,"4 Print, mail, events",12,11
+2026-05,SYFAT,de,5 E-mail,33,27
+2026-05,SYFAT,de,6 AI assistants,5,5
+2026-05,SYFAT,de,7 Organic search,57,54
+2026-05,SYFAT,de,8 Other tagged or referral,15,15
+2026-05,SYFAT,de,9 Direct or unknown,404,307
+2026-06,On-Demand,at,2 Google Ads: other campaigns,150,139
+2026-06,On-Demand,at,3 Meta paid,2,2
+2026-06,On-Demand,at,"4 Print, mail, events",1,1
+2026-06,On-Demand,at,5 E-mail,22,22
+2026-06,On-Demand,at,6 AI assistants,1,1
+2026-06,On-Demand,at,7 Organic search,32,32
+2026-06,On-Demand,at,8 Other tagged or referral,5,5
+2026-06,On-Demand,at,9 Direct or unknown,290,283
+2026-06,On-Demand,ch,2 Google Ads: other campaigns,99,92
+2026-06,On-Demand,ch,3 Meta paid,1,1
+2026-06,On-Demand,ch,"4 Print, mail, events",1,1
+2026-06,On-Demand,ch,5 E-mail,34,32
+2026-06,On-Demand,ch,6 AI assistants,1,1
+2026-06,On-Demand,ch,7 Organic search,44,44
+2026-06,On-Demand,ch,8 Other tagged or referral,4,4
+2026-06,On-Demand,ch,9 Direct or unknown,320,288
+2026-06,On-Demand,de,2 Google Ads: other campaigns,407,379
+2026-06,On-Demand,de,3 Meta paid,5,5
+2026-06,On-Demand,de,"4 Print, mail, events",21,20
+2026-06,On-Demand,de,5 E-mail,89,85
+2026-06,On-Demand,de,6 AI assistants,20,20
+2026-06,On-Demand,de,7 Organic search,93,88
+2026-06,On-Demand,de,8 Other tagged or referral,30,29
+2026-06,On-Demand,de,9 Direct or unknown,850,796
+2026-06,SYFAT,at,1 Google Ads: own campaign,84,81
+2026-06,SYFAT,at,2 Google Ads: other campaigns,70,67
+2026-06,SYFAT,at,3 Meta paid,2,2
+2026-06,SYFAT,at,"4 Print, mail, events",1,1
+2026-06,SYFAT,at,5 E-mail,1,1
+2026-06,SYFAT,at,7 Organic search,14,14
+2026-06,SYFAT,at,9 Direct or unknown,67,60
+2026-06,SYFAT,ch,2 Google Ads: other campaigns,20,20
+2026-06,SYFAT,ch,3 Meta paid,1,1
+2026-06,SYFAT,ch,"4 Print, mail, events",1,1
+2026-06,SYFAT,ch,5 E-mail,5,4
+2026-06,SYFAT,ch,7 Organic search,22,16
+2026-06,SYFAT,ch,8 Other tagged or referral,1,1
+2026-06,SYFAT,ch,9 Direct or unknown,77,55
+2026-06,SYFAT,de,1 Google Ads: own campaign,90,85
+2026-06,SYFAT,de,2 Google Ads: other campaigns,197,181
+2026-06,SYFAT,de,3 Meta paid,8,8
+2026-06,SYFAT,de,"4 Print, mail, events",10,10
+2026-06,SYFAT,de,5 E-mail,32,31
+2026-06,SYFAT,de,6 AI assistants,2,2
+2026-06,SYFAT,de,7 Organic search,58,53
+2026-06,SYFAT,de,8 Other tagged or referral,9,9
+2026-06,SYFAT,de,9 Direct or unknown,476,393
+2026-07,On-Demand,at,1 Google Ads: own campaign,77,75
+2026-07,On-Demand,at,2 Google Ads: other campaigns,108,100
+2026-07,On-Demand,at,3 Meta paid,2,2
+2026-07,On-Demand,at,5 E-mail,143,133
+2026-07,On-Demand,at,6 AI assistants,4,4
+2026-07,On-Demand,at,7 Organic search,19,19
+2026-07,On-Demand,at,9 Direct or unknown,241,230
+2026-07,On-Demand,ch,1 Google Ads: own campaign,66,59
+2026-07,On-Demand,ch,2 Google Ads: other campaigns,61,60
+2026-07,On-Demand,ch,"4 Print, mail, events",2,2
+2026-07,On-Demand,ch,5 E-mail,9,6
+2026-07,On-Demand,ch,6 AI assistants,5,5
+2026-07,On-Demand,ch,7 Organic search,25,24
+2026-07,On-Demand,ch,8 Other tagged or referral,2,2
+2026-07,On-Demand,ch,9 Direct or unknown,156,140
+2026-07,On-Demand,de,1 Google Ads: own campaign,198,191
+2026-07,On-Demand,de,2 Google Ads: other campaigns,368,332
+2026-07,On-Demand,de,3 Meta paid,10,10
+2026-07,On-Demand,de,"4 Print, mail, events",18,16
+2026-07,On-Demand,de,5 E-mail,223,201
+2026-07,On-Demand,de,6 AI assistants,17,15
+2026-07,On-Demand,de,7 Organic search,96,95
+2026-07,On-Demand,de,8 Other tagged or referral,18,17
+2026-07,On-Demand,de,9 Direct or unknown,672,622
+2026-07,SYFAT,at,1 Google Ads: own campaign,114,105
+2026-07,SYFAT,at,2 Google Ads: other campaigns,75,75
+2026-07,SYFAT,at,3 Meta paid,3,3
+2026-07,SYFAT,at,"4 Print, mail, events",1,1
+2026-07,SYFAT,at,5 E-mail,2,2
+2026-07,SYFAT,at,7 Organic search,26,25
+2026-07,SYFAT,at,8 Other tagged or referral,1,1
+2026-07,SYFAT,at,9 Direct or unknown,93,83
+2026-07,SYFAT,ch,2 Google Ads: other campaigns,30,29
+2026-07,SYFAT,ch,3 Meta paid,6,6
+2026-07,SYFAT,ch,5 E-mail,1,1
+2026-07,SYFAT,ch,6 AI assistants,1,1
+2026-07,SYFAT,ch,7 Organic search,27,21
+2026-07,SYFAT,ch,8 Other tagged or referral,2,2
+2026-07,SYFAT,ch,9 Direct or unknown,34,30
+2026-07,SYFAT,de,1 Google Ads: own campaign,441,436
+2026-07,SYFAT,de,2 Google Ads: other campaigns,247,235
+2026-07,SYFAT,de,3 Meta paid,16,16
+2026-07,SYFAT,de,"4 Print, mail, events",4,4
+2026-07,SYFAT,de,5 E-mail,14,14
+2026-07,SYFAT,de,6 AI assistants,7,5
+2026-07,SYFAT,de,7 Organic search,92,78
+2026-07,SYFAT,de,8 Other tagged or referral,13,12
+2026-07,SYFAT,de,9 Direct or unknown,403,349
+2026-08,On-Demand,at,1 Google Ads: own campaign,143,140
+2026-08,On-Demand,at,2 Google Ads: other campaigns,156,119
+2026-08,On-Demand,at,3 Meta paid,1,1
+2026-08,On-Demand,at,"4 Print, mail, events",6,5
+2026-08,On-Demand,at,5 E-mail,23,23
+2026-08,On-Demand,at,6 AI assistants,4,4
+2026-08,On-Demand,at,7 Organic search,30,29
+2026-08,On-Demand,at,8 Other tagged or referral,3,3
+2026-08,On-Demand,at,9 Direct or unknown,190,155
+2026-08,On-Demand,ch,1 Google Ads: own campaign,163,157
+2026-08,On-Demand,ch,2 Google Ads: other campaigns,71,66
+2026-08,On-Demand,ch,"4 Print, mail, events",18,15
+2026-08,On-Demand,ch,5 E-mail,25,19
+2026-08,On-Demand,ch,6 AI assistants,3,2
+2026-08,On-Demand,ch,7 Organic search,32,32
+2026-08,On-Demand,ch,8 Other tagged or referral,6,6
+2026-08,On-Demand,ch,9 Direct or unknown,123,106
+2026-08,On-Demand,de,1 Google Ads: own campaign,240,225
+2026-08,On-Demand,de,2 Google Ads: other campaigns,357,301
+2026-08,On-Demand,de,3 Meta paid,1,1
+2026-08,On-Demand,de,"4 Print, mail, events",28,20
+2026-08,On-Demand,de,5 E-mail,71,67
+2026-08,On-Demand,de,6 AI assistants,30,28
+2026-08,On-Demand,de,7 Organic search,113,107
+2026-08,On-Demand,de,8 Other tagged or referral,36,32
+2026-08,On-Demand,de,9 Direct or unknown,561,456
+2026-08,SYFAT,at,1 Google Ads: own campaign,168,144
+2026-08,SYFAT,at,2 Google Ads: other campaigns,103,98
+2026-08,SYFAT,at,"4 Print, mail, events",3,2
+2026-08,SYFAT,at,5 E-mail,3,3
+2026-08,SYFAT,at,7 Organic search,24,19
+2026-08,SYFAT,at,8 Other tagged or referral,1,1
+2026-08,SYFAT,at,9 Direct or unknown,62,46
+2026-08,SYFAT,ch,2 Google Ads: other campaigns,27,27
+2026-08,SYFAT,ch,"4 Print, mail, events",2,1
+2026-08,SYFAT,ch,5 E-mail,3,3
+2026-08,SYFAT,ch,6 AI assistants,2,2
+2026-08,SYFAT,ch,7 Organic search,22,10
+2026-08,SYFAT,ch,9 Direct or unknown,22,22
+2026-08,SYFAT,de,1 Google Ads: own campaign,306,299
+2026-08,SYFAT,de,2 Google Ads: other campaigns,268,244
+2026-08,SYFAT,de,3 Meta paid,4,4
+2026-08,SYFAT,de,"4 Print, mail, events",19,14
+2026-08,SYFAT,de,5 E-mail,27,26
+2026-08,SYFAT,de,6 AI assistants,9,8
+2026-08,SYFAT,de,7 Organic search,69,64
+2026-08,SYFAT,de,8 Other tagged or referral,16,16
+2026-08,SYFAT,de,9 Direct or unknown,283,195
+2026-09,On-Demand,at,1 Google Ads: own campaign,146,136
+2026-09,On-Demand,at,2 Google Ads: other campaigns,167,132
+2026-09,On-Demand,at,3 Meta paid,17,17
+2026-09,On-Demand,at,"4 Print, mail, events",29,27
+2026-09,On-Demand,at,5 E-mail,16,15
+2026-09,On-Demand,at,6 AI assistants,2,2
+2026-09,On-Demand,at,7 Organic search,43,43
+2026-09,On-Demand,at,8 Other tagged or referral,4,4
+2026-09,On-Demand,at,9 Direct or unknown,188,134
+2026-09,On-Demand,ch,1 Google Ads: own campaign,380,336
+2026-09,On-Demand,ch,2 Google Ads: other campaigns,94,91
+2026-09,On-Demand,ch,3 Meta paid,16,13
+2026-09,On-Demand,ch,"4 Print, mail, events",43,41
+2026-09,On-Demand,ch,5 E-mail,18,18
+2026-09,On-Demand,ch,6 AI assistants,3,3
+2026-09,On-Demand,ch,7 Organic search,53,52
+2026-09,On-Demand,ch,8 Other tagged or referral,7,7
+2026-09,On-Demand,ch,9 Direct or unknown,126,107
+2026-09,On-Demand,de,1 Google Ads: own campaign,316,291
+2026-09,On-Demand,de,2 Google Ads: other campaigns,377,313
+2026-09,On-Demand,de,3 Meta paid,6,6
+2026-09,On-Demand,de,"4 Print, mail, events",315,281
+2026-09,On-Demand,de,5 E-mail,115,102
+2026-09,On-Demand,de,6 AI assistants,41,35
+2026-09,On-Demand,de,7 Organic search,175,168
+2026-09,On-Demand,de,8 Other tagged or referral,56,52
+2026-09,On-Demand,de,9 Direct or unknown,627,452
+2026-09,SYFAT,at,1 Google Ads: own campaign,154,147
+2026-09,SYFAT,at,2 Google Ads: other campaigns,85,81
+2026-09,SYFAT,at,3 Meta paid,4,4
+2026-09,SYFAT,at,"4 Print, mail, events",13,7
+2026-09,SYFAT,at,5 E-mail,3,3
+2026-09,SYFAT,at,7 Organic search,31,27
+2026-09,SYFAT,at,8 Other tagged or referral,1,1
+2026-09,SYFAT,at,9 Direct or unknown,65,53
+2026-09,SYFAT,ch,2 Google Ads: other campaigns,38,35
+2026-09,SYFAT,ch,3 Meta paid,2,2
+2026-09,SYFAT,ch,"4 Print, mail, events",6,3
+2026-09,SYFAT,ch,5 E-mail,1,1
+2026-09,SYFAT,ch,6 AI assistants,2,2
+2026-09,SYFAT,ch,7 Organic search,28,21
+2026-09,SYFAT,ch,9 Direct or unknown,40,34
+2026-09,SYFAT,de,1 Google Ads: own campaign,406,381
+2026-09,SYFAT,de,2 Google Ads: other campaigns,255,217
+2026-09,SYFAT,de,3 Meta paid,7,7
+2026-09,SYFAT,de,"4 Print, mail, events",123,96
+2026-09,SYFAT,de,5 E-mail,41,40
+2026-09,SYFAT,de,6 AI assistants,16,15
+2026-09,SYFAT,de,7 Organic search,129,120
+2026-09,SYFAT,de,8 Other tagged or referral,19,16
+2026-09,SYFAT,de,9 Direct or unknown,352,213
+2026-10,On-Demand,at,1 Google Ads: own campaign,132,128
+2026-10,On-Demand,at,2 Google Ads: other campaigns,227,193
+2026-10,On-Demand,at,3 Meta paid,2,2
+2026-10,On-Demand,at,"4 Print, mail, events",19,17
+2026-10,On-Demand,at,5 E-mail,30,30
+2026-10,On-Demand,at,6 AI assistants,4,4
+2026-10,On-Demand,at,7 Organic search,40,39
+2026-10,On-Demand,at,8 Other tagged or referral,10,10
+2026-10,On-Demand,at,9 Direct or unknown,214,141
+2026-10,On-Demand,ch,1 Google Ads: own campaign,429,373
+2026-10,On-Demand,ch,2 Google Ads: other campaigns,106,102
+2026-10,On-Demand,ch,3 Meta paid,1,1
+2026-10,On-Demand,ch,"4 Print, mail, events",17,16
+2026-10,On-Demand,ch,5 E-mail,46,42
+2026-10,On-Demand,ch,6 AI assistants,3,3
+2026-10,On-Demand,ch,7 Organic search,56,54
+2026-10,On-Demand,ch,8 Other tagged or referral,9,9
+2026-10,On-Demand,ch,9 Direct or unknown,124,119
+2026-10,On-Demand,de,1 Google Ads: own campaign,247,225
+2026-10,On-Demand,de,2 Google Ads: other campaigns,357,314
+2026-10,On-Demand,de,3 Meta paid,5,5
+2026-10,On-Demand,de,"4 Print, mail, events",140,122
+2026-10,On-Demand,de,5 E-mail,121,109
+2026-10,On-Demand,de,6 AI assistants,25,24
+2026-10,On-Demand,de,7 Organic search,155,151
+2026-10,On-Demand,de,8 Other tagged or referral,36,34
+2026-10,On-Demand,de,9 Direct or unknown,560,396
+2026-10,SYFAT,at,1 Google Ads: own campaign,152,144
+2026-10,SYFAT,at,2 Google Ads: other campaigns,101,97
+2026-10,SYFAT,at,3 Meta paid,3,3
+2026-10,SYFAT,at,"4 Print, mail, events",7,6
+2026-10,SYFAT,at,5 E-mail,6,6
+2026-10,SYFAT,at,6 AI assistants,1,1
+2026-10,SYFAT,at,7 Organic search,28,17
+2026-10,SYFAT,at,8 Other tagged or referral,3,3
+2026-10,SYFAT,at,9 Direct or unknown,90,54
+2026-10,SYFAT,ch,1 Google Ads: own campaign,79,78
+2026-10,SYFAT,ch,2 Google Ads: other campaigns,42,41
+2026-10,SYFAT,ch,3 Meta paid,3,3
+2026-10,SYFAT,ch,"4 Print, mail, events",3,3
+2026-10,SYFAT,ch,5 E-mail,4,4
+2026-10,SYFAT,ch,7 Organic search,23,23
+2026-10,SYFAT,ch,8 Other tagged or referral,3,3
+2026-10,SYFAT,ch,9 Direct or unknown,66,53
+2026-10,SYFAT,de,1 Google Ads: own campaign,369,351
+2026-10,SYFAT,de,2 Google Ads: other campaigns,258,206
+2026-10,SYFAT,de,3 Meta paid,5,5
+2026-10,SYFAT,de,"4 Print, mail, events",56,41
+2026-10,SYFAT,de,5 E-mail,37,35
+2026-10,SYFAT,de,6 AI assistants,20,20
+2026-10,SYFAT,de,7 Organic search,121,105
+2026-10,SYFAT,de,8 Other tagged or referral,16,12
+2026-10,SYFAT,de,9 Direct or unknown,343,199
+2026-11,On-Demand,at,1 Google Ads: own campaign,246,223
+2026-11,On-Demand,at,2 Google Ads: other campaigns,166,152
+2026-11,On-Demand,at,3 Meta paid,2,2
+2026-11,On-Demand,at,"4 Print, mail, events",12,9
+2026-11,On-Demand,at,5 E-mail,53,49
+2026-11,On-Demand,at,6 AI assistants,4,4
+2026-11,On-Demand,at,7 Organic search,55,53
+2026-11,On-Demand,at,8 Other tagged or referral,14,14
+2026-11,On-Demand,at,9 Direct or unknown,172,151
+2026-11,On-Demand,ch,1 Google Ads: own campaign,583,492
+2026-11,On-Demand,ch,2 Google Ads: other campaigns,134,122
+2026-11,On-Demand,ch,"4 Print, mail, events",9,8
+2026-11,On-Demand,ch,5 E-mail,42,39
+2026-11,On-Demand,ch,6 AI assistants,8,8
+2026-11,On-Demand,ch,7 Organic search,64,55
+2026-11,On-Demand,ch,8 Other tagged or referral,16,16
+2026-11,On-Demand,ch,9 Direct or unknown,159,150
+2026-11,On-Demand,de,1 Google Ads: own campaign,334,284
+2026-11,On-Demand,de,2 Google Ads: other campaigns,451,390
+2026-11,On-Demand,de,3 Meta paid,6,5
+2026-11,On-Demand,de,"4 Print, mail, events",55,47
+2026-11,On-Demand,de,5 E-mail,146,125
+2026-11,On-Demand,de,6 AI assistants,17,17
+2026-11,On-Demand,de,7 Organic search,160,150
+2026-11,On-Demand,de,8 Other tagged or referral,59,57
+2026-11,On-Demand,de,9 Direct or unknown,549,426
+2026-11,SYFAT,at,1 Google Ads: own campaign,150,145
+2026-11,SYFAT,at,2 Google Ads: other campaigns,77,75
+2026-11,SYFAT,at,3 Meta paid,3,3
+2026-11,SYFAT,at,"4 Print, mail, events",10,7
+2026-11,SYFAT,at,5 E-mail,7,6
+2026-11,SYFAT,at,6 AI assistants,4,2
+2026-11,SYFAT,at,7 Organic search,15,14
+2026-11,SYFAT,at,8 Other tagged or referral,5,5
+2026-11,SYFAT,at,9 Direct or unknown,62,45
+2026-11,SYFAT,ch,1 Google Ads: own campaign,124,116
+2026-11,SYFAT,ch,2 Google Ads: other campaigns,59,56
+2026-11,SYFAT,ch,3 Meta paid,5,4
+2026-11,SYFAT,ch,"4 Print, mail, events",2,2
+2026-11,SYFAT,ch,5 E-mail,4,4
+2026-11,SYFAT,ch,6 AI assistants,2,2
+2026-11,SYFAT,ch,7 Organic search,22,21
+2026-11,SYFAT,ch,8 Other tagged or referral,2,2
+2026-11,SYFAT,ch,9 Direct or unknown,44,40
+2026-11,SYFAT,de,1 Google Ads: own campaign,323,307
+2026-11,SYFAT,de,2 Google Ads: other campaigns,257,221
+2026-11,SYFAT,de,3 Meta paid,5,5
+2026-11,SYFAT,de,"4 Print, mail, events",30,26
+2026-11,SYFAT,de,5 E-mail,40,34
+2026-11,SYFAT,de,6 AI assistants,18,11
+2026-11,SYFAT,de,7 Organic search,112,94
+2026-11,SYFAT,de,8 Other tagged or referral,20,20
+2026-11,SYFAT,de,9 Direct or unknown,269,185

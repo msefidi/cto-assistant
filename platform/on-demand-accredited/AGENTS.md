@@ -4,10 +4,10 @@ Since September 2026 Mahyar owns the commercials of the On-Demand Accredited pro
 
 ## Status
 
-**As of 15 Nov 2026:** The revenue baseline (workstream 1) is not done. Isgard Eyberg is project lead and Tina Hoffmann does marketing, per a Notion project page (since 23 Oct) with a roadmap and a marketing overview. How that page and Mahyar's commercial mandate fit together is open.
+**As of 7 Dec 2026:** Channel visibility exists as the page "SYFAT & On-Demand Channel Ledger" (source and queries in `../syfat/`): channels, visible spend and return per month since Nov 2025. Known: the Google campaigns `OnDemand_DE/AT/CH_Search` have run since July 2026 and are now the largest source of visits; Meta spent €434 (one push in Sep 2026); in 13 months 204 On-Demand-led new members paid €129.6k joining fees and 23 stand-alone orders brought €14.8k, 22 of them since July; of 90 new members who clicked the campaign before joining, 4 were On-Demand-led and 62 Refresher-led. Google Ads cost is in `fomf-dl.google_ads_raw` from Feb 2026; the campaigns bid on conversions that count free purchases and sign-ups and cannot tell memberships from courses (log, 7 Dec). They are Dynamic Search Ads without keywords: Google picks searches and landing pages, the search terms are not loaded, and part of the spend lands on SYFAT pages (DE 14 %, AT 16 %), on course books of past live courses (AT 22 %) and, in CH, almost all on the `/on-demand` overview (log, 7 Dec). Mahyar has edit rights in the accounts and changes nothing before he understands the campaign and can measure the change. Tracking check done on our side (log, 7 Dec): of 1,457 people identified behind the campaigns' clicks in Sep to Nov, 1,354 already had an account; they mostly made free bookings or bought live-course tickets and memberships, and 2 bought an On-Demand Accredited course. Not known: print and newsletter cost. The last-12-months revenue baseline (workstream 1) is not confirmed with Mahyar or Erfan. Isgard Eyberg is project lead and Tina Hoffmann does marketing, per a Notion project page (since 23 Oct); how that page and Mahyar's commercial mandate fit together is open.
 
-- **Next step:** to confirm with Mahyar. Proposed, not confirmed by Mahyar: produce the last-12-months baseline and agree with Isgard how her project page and this mandate fit together.
-- **Next date:** none recorded.
+- **Next step:** get the campaigns' search terms (CTO-43: the report in each account, or a custom report in the transfer, which needs Mahyar's go), to see which searches bring existing customers to the On-Demand ads. Then the campaign review, after SYFAT's. The work runs without Tina (rule below). Agreeing with Isgard how her project page and this mandate fit together is proposed, not confirmed by Mahyar.
+- **Next date:** none recorded; the campaign review comes after SYFAT's (CTO-55 in the SYFAT project).
 - **Waiting on:** nobody recorded.
 
 ## Goal
@@ -20,7 +20,7 @@ Double On-Demand Accredited revenue in the 12 months from Sep 2026, so by Sep 20
 |---|---|
 | Mahyar | Commercial owner: decides on budget and priorities, owns marketing from the business-owner side (EB, 13 Oct) |
 | Isgard Eyberg (eyberg@fomf.org) | Project lead (Projektleitung) on the Notion page "OnDemand akkreditierte Kurse", created 23 Oct |
-| Tina Hoffmann (hoffmann@fomf.org) | Head of marketing; marketing on the Notion page |
+| Tina Hoffmann (hoffmann@fomf.org) | Head of marketing; marketing on the Notion page. Mahyar acts independently of her here (7 Dec) |
 | Daniela König (koenig@fomf.org) | SEO; works with the agency Claneo. Asked on 5 Oct for an SEO analysis of the CME OnDemand pages |
 | Marie Fiebig | Checks SYFAT and On-Demand content regularly with Isgard and reports issues (Mahyar, 3 Nov) |
 | Habib | CGO. Sent the EB's marketing priorities on 13 Oct |
@@ -31,7 +31,6 @@ Double On-Demand Accredited revenue in the 12 months from Sep 2026, so by Sep 20
 ## Open points
 
 - The last-12-months baseline number does not exist yet, and whether Erfan's accounting view matches is open. (owner: Mahyar)
-- Which table records stand-alone on-demand course purchases is unknown. The daily "Anmeldestand" booking report shows OnDemand rows at 0, which fits enrolments not creating booking rows. (owner: Mahyar)
 - How Isgard's project lead role relates to Mahyar's commercial ownership is not recorded. (owner: Mahyar)
 - Full catalogue beyond the 8 DE/AT courses: the Notion page lists 2 CH courses and planned ones; `dim_contents` with brand `ONDEMAND_ACCREDITED` will show the rest. (owner: Mahyar)
 - Who in the medical team is the on-demand content contact (possibly Isgard, not confirmed). (owner: Mahyar)
@@ -43,6 +42,8 @@ Double On-Demand Accredited revenue in the 12 months from Sep 2026, so by Sep 20
 
 - Read the workspace guide `../../AGENTS.md` first (company context, language rules, data-sensitivity rules, preapproved read-only access).
 - Keep this mandate separate from Platform and Eviplex engineering work in comms and docs.
+- Mahyar acts independently of Tina Hoffmann on this mandate (Mahyar, 7 Dec 2026): do not route questions, checks or hand-offs through her or plan steps that wait on her. Get account, conversion and cost facts from our own sources: `fomf-dl.google_ads_raw`, the ad accounts themselves, Segment, HubSpot and finance.
+- No change to a campaign (keywords, bidding goal, budget) before Mahyar understands it and a way to measure the change is in place (Mahyar, 7 Dec 2026). Propose changes with the measurement next to them; Mahyar makes them in the account.
 - Keep analyses comparable with `../syfat/` and reuse SQL across the two folders where it makes sense.
 - Lead every reply with the finding and the numbers in a small table, then one caveat. Mahyar uses these directly in EB slides.
 - Short instructions ("simplify", "take this out", "add X"): do exactly that, nothing extra.
@@ -62,6 +63,7 @@ Double On-Demand Accredited revenue in the 12 months from Sep 2026, so by Sep 20
 | SharePoint | Not searched yet. |
 | Notion | Isgard's project page "OnDemand akkreditierte Kurse" (https://app.notion.com/p/fomf/OnDemand-akkreditierte-Kurse-4027afedf3098099b06cc3a0fb9b8c72), with the "Roadmap OnDemand akkreditierte Kurse" database, "Statistik Zielgruppe OnDemand Kurse", "Marketing - OnDemand akkreditierte Kurse" (two databases, one a marketing roadmap) and "OnDemand – akkreditierte Kurse & wichtige Informationen". |
 | Linear | Board project "On-Demand Accredited commercials" (private team cto-assistant), with issues CTO-19, CTO-42, CTO-43 and CTO-44. |
+| Ads | Google Ads campaigns `OnDemand_DE_Search`, `OnDemand_AT_Search`, `OnDemand_CH_Search` (since Jul 2026), data in `fomf-dl.google_ads_raw`; Meta Ads Manager exports in `../syfat/data/ads_meta_*.csv` |
 | Other | BigQuery `fomf-dl` and Metabase https://fomf2.metabaseapp.com (dashboard "B2C Membership Income", 1816). fomf.de product page `/on-demand` and catalogue `/kurse`. HubSpot: not searched yet. |
 
 ## Files
@@ -70,7 +72,7 @@ Double On-Demand Accredited revenue in the 12 months from Sep 2026, so by Sep 20
 |---|---|
 | `docs/decisions.md` | Every decision, one line each, newest first |
 | `docs/log.md` | Dated record of events and results, newest first |
-| `sql/`, `data/`, `comms/` | Empty so far (placeholders only) |
+| `sql/`, `data/`, `comms/` | Empty so far (placeholders only). The channel ledger for both products lives in `../syfat/` (`comms/channel-ledger.html`, `sql/`, `data/`, `tools/build_channel_ledger.py`) |
 
 Conventions: `sql/` holds extracts and checks with fully qualified `fomf-dl` tables. `data/` holds extracts without identifiers, each stating its extraction date. `comms/` holds drafts: EB updates (DE), marketing briefs (DE), team notes (EN). A `docs/definitions.md` (revenue definition, baseline, segments) is to be added once agreed.
 

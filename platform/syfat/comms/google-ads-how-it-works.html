@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How our Google Ads setup works</title>
+<!-- Source data: fomf-dl.google_ads_raw, 5 Feb to 5 Dec 2026, read 7 Dec 2026. Queries in ../sql/ and ../docs/log.md (7 Dec). -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font-sans,system-ui,sans-serif);color:var(--foreground,#111);font-size:14px;line-height:1.45}
+h2{font-size:16px;font-weight:600;margin:30px 0 2px}
+h2:first-child{margin-top:0}
+h3{font-size:14px;font-weight:600;margin:18px 0 2px}
+p{margin:0}
+.sub{color:var(--muted-foreground,#666);margin:0 0 12px}
+.note{color:var(--muted-foreground,#666);font-size:13px;margin-top:8px}
+code{font-family:var(--font-mono,monospace);font-size:12.5px}
+.nest{border:1px solid var(--border,#ccc);border-radius:var(--radius,8px);padding:10px 12px 12px}
+.nest .nest{margin-top:10px}
+.lv{font-weight:600}
+.set{color:var(--muted-foreground,#666)}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin-top:10px}
+.chip{flex:1 1 150px;background:var(--secondary,#eee);border-radius:var(--radius,8px);padding:8px 10px}
+.arrow{align-self:center;color:var(--muted-foreground,#666)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
+.card{background:var(--card,#f6f6f6);border:1px solid var(--border,#ccc);border-radius:var(--radius,8px);padding:14px 16px}
+.card h3{margin-top:0}
+.card ol{margin:8px 0 0;padding-left:18px}
+.card li{margin:3px 0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:baseline}
+.steps{list-style:none;margin:0;padding:0}
+.steps>li,.loop>li{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:8px 0}
+.n{width:24px;height:24px;border-radius:50%;border:1px solid var(--border,#ccc);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600}
+.tag{display:inline-block;font-size:11.5px;border:1px solid var(--border,#ccc);border-radius:999px;padding:0 8px;margin-left:6px;color:var(--muted-foreground,#666);white-space:nowrap}
+.tag.g{background:var(--secondary,#eee);color:var(--foreground,#111)}
+.loopwrap{position:relative;padding-right:170px}
+.loop{list-style:none;margin:0;padding:0}
+.bracket{position:absolute;top:20px;bottom:20px;right:118px;width:26px;border:2px solid var(--muted-foreground,#666);border-left:0;border-radius:0 10px 10px 0}
+.bracket:before{content:"";position:absolute;top:-7px;left:-9px;border:6px solid transparent;border-right-color:var(--muted-foreground,#666)}
+.looplabel{position:absolute;right:0;top:50%;transform:translateY(-50%);width:108px;font-size:12.5px;color:var(--muted-foreground,#666)}
+.looplabel b{color:var(--foreground,#111);font-weight:600}
+@media(max-width:520px){.loopwrap{padding-right:0}.bracket{display:none}.looplabel{position:static;transform:none;width:auto;padding:4px 0 4px 36px}}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--muted-foreground,#666);margin:8px 0 10px}
+.row{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:start;margin:10px 0}
+.rl{font-weight:600;line-height:22px}
+.rl small{display:block;font-weight:400;color:var(--muted-foreground,#666);font-size:12px;line-height:1.3}
+.bar{display:flex;gap:2px;height:22px}
+.seg{height:22px;min-width:2px;overflow:hidden;font-size:11.5px;line-height:22px;padding-left:6px;white-space:nowrap;background:color-mix(in srgb,var(--foreground,#111) 16%,transparent)}
+.seg:first-child{border-radius:4px 0 0 4px}.seg:last-child{border-radius:0 4px 4px 0}
+.seg.s{background:var(--chart-1,#3b6fd4)}.seg.o{background:var(--chart-2,#d4863b)}
+.seg.lt{background:color-mix(in srgb,var(--foreground,#111) 9%,transparent)}
+.seg:hover{outline:2px solid var(--ring,#888);outline-offset:-2px}
+.dl{font-size:12.5px;margin-top:4px;color:var(--muted-foreground,#666)}
+.dl b{color:var(--foreground,#111);font-weight:600}
+table{border-collapse:collapse;width:100%;margin-top:8px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px 7px 0;border-top:1px solid var(--border,#ccc);width:50%}
+th{font-weight:600;border-top:0}
+#tip{position:fixed;pointer-events:none;background:var(--popover,#fff);color:var(--popover-foreground,#111);border:1px solid var(--border,#ccc);border-radius:6px;padding:4px 8px;font-size:12px;display:none;z-index:9;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<h2>1. The setup: four levels, each holds different settings</h2>
+<p class="sub">Three separate accounts (DE, AT, CH), each built the same way.</p>
+
+<div class="nest">
+  <span class="lv">Account</span> <span class="set">· one per country · holds billing and what counts as a conversion</span>
+  <div class="nest">
+    <span class="lv">Campaign</span> <span class="set">· e.g. <code>SYFAT_Search</code> · holds the daily budget, the bidding goal, country and language</span>
+    <div class="nest">
+      <span class="lv">Ad group</span> <span class="set">· keywords and ads that belong together · ours: one ad group per campaign</span>
+      <div class="chain">
+        <div class="chip"><b>Keywords</b><br><span class="set">the searches we want</span></div><span class="arrow">→</span>
+        <div class="chip"><b>Ad</b><br><span class="set">the text shown on Google</span></div><span class="arrow">→</span>
+        <div class="chip"><b>Landing page</b><br><span class="set">where the click goes</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="two">
+  <div class="card">
+    <h3><span class="dot" style="background:var(--chart-1,#3b6fd4)"></span>SYFAT_Search: keyword campaign</h3>
+    <p class="set">We name the searches.</p>
+    <ol>
+      <li>12 to 23 keywords per account, all <b>broad match</b>: Google may show the ad for any search it finds related.</li>
+      <li>One keyword carries most of the spend (DE: 74 %).</li>
+      <li>One landing page, chosen by us: <code>/facharztvorbereitungskurs</code>.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3><span class="dot" style="background:var(--chart-2,#d4863b)"></span>OnDemand_*_Search: dynamic campaign</h3>
+    <p class="set">Google names the searches.</p>
+    <ol>
+      <li><b>No keywords.</b> Google reads the pages under <code>/on-demand</code>.</li>
+      <li>It picks the search, writes the headline and picks the landing page.</li>
+      <li>So clicks also land on SYFAT pages and on course books of past live courses.</li>
+    </ol>
+  </div>
+</div>
+
+<h2>2. What happens on one search</h2>
+<p class="sub">Every search is its own auction. The tags show who decides.</p>
+
+<ol class="steps">
+  <li><span class="n">1</span><div><b>A doctor searches</b>, for example „facharztprüfung allgemeinmedizin".</div></li>
+  <li><span class="n">2</span><div><b>Match</b><span class="tag g">Google decides</span><span class="tag">we steer</span><br>Google checks which of our keywords fit. Negative keywords block a search (DE has 44, CH 32, AT none).</div></li>
+  <li><span class="n">3</span><div><b>One FOMF ad per search</b><span class="tag g">Google decides</span><br>If several of our campaigns fit, only one enters. That is how „fomf login" sometimes ends up in <code>SYFAT_Search</code> and not in the brand campaign.</div></li>
+</ol>
+<div class="loopwrap">
+  <ol class="loop">
+    <li><span class="n">4</span><div><b>Auction</b><span class="tag g">Google decides</span><br>Each advertiser's ad gets a rank: bid × expected quality (chance of a click, fit of ad and landing page). With „Maximize conversions" Google sets our bid itself, search by search.</div></li>
+    <li><span class="n">5</span><div><b>Click</b><span class="tag">we pay</span><br>We pay per click. <code>SYFAT_Search</code> averages €1.24 in DE, €2.48 in AT and CHF 4.09 in CH. The daily budget ends the day.</div></li>
+    <li><span class="n">6</span><div><b>Landing page, then a conversion</b><span class="tag">our site</span><br>The site reports events back to Google: <code>sign_up</code>, <code>purchase_free</code>, <code>purchase_paid</code>.</div></li>
+  </ol>
+  <div class="bracket"></div>
+  <div class="looplabel"><b>Learning loop.</b> Google bids more on searches that produced counted conversions.</div>
+</div>
+
+<h2>3. Where the money is steered</h2>
+
+<h3>Between campaigns: the daily budget, set by hand</h3>
+<p class="sub">Share of each account's Google spend, 5 Feb to 5 Dec 2026. Hover a segment for the campaign.</p>
+<div class="legend">
+  <span><span class="dot" style="background:var(--chart-1,#3b6fd4)"></span>SYFAT_Search</span>
+  <span><span class="dot" style="background:var(--chart-2,#d4863b)"></span>OnDemand_*_Search</span>
+  <span><span class="dot" style="background:color-mix(in srgb,var(--foreground,#111) 16%,transparent)"></span>All other campaigns</span>
+</div>
+<div id="budget"></div>
+<p class="note">All six campaigns spent their full daily budget in the last 30 days: about 30 a day each, On-Demand CH 50. The budget limits them, not the number of searches.</p>
+
+<h3>Inside a campaign: what counts as a conversion</h3>
+<p class="sub">What Google counted for these campaigns, 1 Feb to 5 Dec 2026, three accounts together. Each counts the same.</p>
+<div id="conv"></div>
+<p class="note">Since July the events no longer say which product was bought, so Google cannot aim at SYFAT or On-Demand buyers.</p>
+
+<h2>4. Who decides what</h2>
+<table>
+  <tr><th>We set</th><th>Google decides</th></tr>
+  <tr><td>Daily budget per campaign</td><td>The bid in every auction</td></tr>
+  <tr><td>Keywords, match type, negative keywords</td><td>Which searches count as a match</td></tr>
+  <tr><td>What counts as a conversion</td><td>Which searches get more money</td></tr>
+  <tr><td>Ad texts and, in keyword campaigns, the landing page</td><td>In dynamic campaigns: headline and landing page</td></tr>
+  <tr><td>Country and language</td><td>Which of our campaigns answers a search</td></tr>
+</table>
+
+<div id="tip"></div>
+<script>
+var B=[
+ {a:"DE",t:"€131k",s:4.2,o:4.1,d:"Daily budget €31 and €30",r:[["Fachbereiche_Search",26.8],["Brand_FomF_DE_Search",17.7],["Leistungen_Allgemein_Search",15.9],["PMax_FomF_Medizinische_Fortbildung",8.4],["FOMF_MFA_Search",6.0],["Lernportal_DE_Search",4.6],["Competition_DE_Search",4.6],["FomF_PJBegleiter_Demand Gen",3.3],["FOMF_Mitgliedschaft_Plattform_Demand_Gen",2.3],["FomF_Medizinische_Fortbildung_Smart (paused)",2.1]]},
+ {a:"AT",t:"€109k",s:4.8,o:5.1,d:"Daily budget €29 and €30",r:[["Fachbereiche_Search",26.4],["Brand_Search",20.6],["Leistungen_Allgemein_Search",14.1],["FomF_Lernportal_Demand_Gen",11.4],["PMax_FomF_Medizinische_Fortbildung",10.3],["Competition_AT_Search",4.2],["FomF_KPJBegleiter_Demand_Gen",2.0],["FomF_Medizinische_Fortbildung_Smart (paused)",1.1]]},
+ {a:"CH",t:"CHF 123k",s:1.5,o:6.1,d:"Daily budget CHF 30 and CHF 50; SYFAT runs since 8 Oct",r:[["Fachbereiche_Search",20.0],["Lernportal_CH_dt._Search",11.7],["PMax_Customer_Match_Nicht-Mitglieder",9.7],["PMax_FomF_Medizinische_Fortbildung",9.1],["Brand_FomF_CH_Search",8.6],["Leistungen_Allgemein_Search",7.4],["Leistungen_Allgemein_FR_Search",6.3],["Fachbereiche_FR_Search",6.2],["Brand_FomF_CH_FR_Search",4.0],["Competition_CH_Search",2.7],["FOMF_Lernportal_DemandGen",2.5],["FomF_Medizinische_Fortbildung_Smart (paused)",2.5],["FomF_WSJBegleiter_Demand_Gen",1.8]]}];
+var C=[
+ {a:"SYFAT",t:"83 conversions",c:"s",r:[["Paid purchases",17,14],["Sign-ups",65,54],["Free purchases",17,14]]},
+ {a:"On-Demand",t:"343 conversions",c:"o",r:[["Paid purchases",18,61],["Sign-ups",12,41],["Free purchases",70,241]]}];
+function seg(cls,w,tip,txt){return '<div class="seg '+cls+'" style="width:'+w+'%" data-tip="'+tip+'">'+(txt||"")+'</div>'}
+document.getElementById("budget").innerHTML=B.map(function(x){
+ var h=seg("s",x.s,"SYFAT_Search · "+x.s+" %")+seg("o",x.o,"OnDemand_"+x.a+"_Search · "+x.o+" %");
+ x.r.forEach(function(r){h+=seg("",r[1],r[0]+" · "+r[1]+" %",r[1]>13?r[0].split("_")[0]:"")});
+ return '<div class="row"><div class="rl">'+x.a+'<small>'+x.t+' in total</small></div><div><div class="bar">'+h+'</div><div class="dl"><b>SYFAT '+x.s+' %</b> · <b>On-Demand '+x.o+' %</b> · '+x.d+'</div></div></div>'}).join("");
+document.getElementById("conv").innerHTML=C.map(function(x){
+ var h=x.r.map(function(r,i){return seg(i==0?x.c:(i==1?"":"lt"),r[1],r[0]+" · "+r[2]+" ("+r[1]+" %)",i>0&&r[1]>20?r[0]+" "+r[1]+" %":"")}).join("");
+ return '<div class="row"><div class="rl">'+x.a+'<small>'+x.t+'</small></div><div><div class="bar">'+h+'</div><div class="dl"><b>Paid purchases '+x.r[0][1]+' %</b> ('+x.r[0][2]+') · sign-ups '+x.r[1][1]+' % · free purchases '+x.r[2][1]+' %</div></div></div>'}).join("");
+var tip=document.getElementById("tip");
+document.addEventListener("mousemove",function(e){var s=e.target.closest&&e.target.closest("[data-tip]");if(!s){tip.style.display="none";return}
+ tip.textContent=s.getAttribute("data-tip");tip.style.display="block";
+ var x=Math.min(e.clientX+12,window.innerWidth-tip.offsetWidth-8);tip.style.left=x+"px";tip.style.top=(e.clientY+14)+"px"});
+</script>
+</body>
+</html>

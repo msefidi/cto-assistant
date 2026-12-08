@@ -2,6 +2,64 @@
 
 Newest first. One entry per event or result. Decisions go in `decisions.md`, one line each. Each entry ends with who said it and where, in brackets. Summarise the source; the original stays where it is.
 
+## 2026-12-07: tracking check: what Google is told, against our own orders
+
+Mahyar set the order: tracking first, then each product's campaign (`decisions.md`).
+
+- **Path** (platform code, clone of 5 Nov 2026): the site sends Segment events (`Order Completed`, `Signup Completed`, `MFA 30 Sec`); the browser passes them to the Segment destinations "Google Analytics 4 Web", "Google Ads (Gtag)" and "Google Ads Conversions", each only with consent (Usercentrics since 30 Jun in DE, 9 Jul in AT and CH; nothing before explicit consent since 29 Jul). Google's event names (`purchase_paid`, `purchase_free`, `sign_up`) are not in the code: the mapping sits in Segment or Tag Manager and is not read yet. Server-side events carry no click id.
+- **Google's events by month, all campaigns:** until June it counted `purchase_course_is_0`, `purchase_webup`, `purchase_course_isgreaterthan_0` and `purchase_membership`; from July only `purchase_free` and `purchase_paid`. Free bookings were counted before July too.
+- **What a free purchase is** (browser order events, Sep to Nov): 68 % free WebUp registrations, 28 % live courses booked at €0 by All Access users. SYFAT appears in 2 order events and On-Demand Accredited in 14: starting an included course creates no order.
+- **Coverage:** the browser reports about 35 % of paid course orders (Sep to Nov; 39 to 41 % in Feb to Jun, 25 % in July). Duplicates are under 1 %.
+- **Clicks joined to our tables** (clicks 1 Sep to 30 Nov, 30 days after the first click, staff excluded; SQL `sql/google-ads-clicks-to-orders.sql`, extract `data/google_ads_clicks_to_orders_2026-12-07.csv`): `SYFAT_Search` 3,417 clicks, 56 % found in Segment, 328 people identified, 270 of them with an account before the click, 56 new accounts, 19 new members (€12.2k), 15 with a paid booking (€8.3k, 2 of them SYFAT), 40 started a SYFAT course. Google counted 36 sign-ups, 13 free and 7.6 paid purchases (€4.2k) for the same clicks.
+- `OnDemand_*_Search`: 6,097 clicks, 61 % found, 1,457 people identified, 1,354 with an account before the click, 94 new accounts, 84 new members (€64.9k), 112 with a paid booking (€61.9k, 2 of them On-Demand Accredited), 462 with free bookings, 58 started an On-Demand Accredited course. Google counted 208 free and 52 paid purchases (€33.9k) and 31 sign-ups.
+- Not comparable one to one: Google splits credit across clicks, ours counts anyone who clicked and bought within 30 days; ours sees only identified browsers.
+
+- Board at the end of the day: CTO-55 "Review the SYFAT campaign on our own numbers" created (due 8 Dec); CTO-39 now also covers the event mapping in Segment or Tag Manager; CTO-43 says the On-Demand search terms need the account report or a custom report; both projects have an end-of-day update. Mahyar continues on 8 Dec.
+(Mahyar, session of 7 Dec; code read in `fomf-learning-platform`, read-only queries on `fomf-dl`)
+
+## 2026-12-07: search terms and campaign structure read; seven questions set
+
+- Mahyar looks at both products as a performance marketer, with seven opening questions: what a new customer may cost, what Google optimises for, which searches we buy, cost per paying customer, what the ads add, where clicks die after landing, budget split and headroom. He has edit rights in the three accounts and changes nothing until he understands the campaigns and can measure a change; he acts independently of Tina (both in `decisions.md`).
+- `SYFAT_Search` is one ad group per account with broad-match keywords only. One keyword carries most of the spend: DE "facharztprüfung allgemeinmedizin" €4,060 of €5,523; AT "Vorbereitungskurs Medizin" €2,238 of €5,176; CH "lernplan facharztprüfung" CHF 1,016 of 1,823. Ad-group negative keywords: DE 44, CH 32, AT none (shared lists are not in the loaded tables).
+- Google reports the search term for only 38 % of the spend in DE, 35 % in AT and 28 % in CH. Of that visible part, exam searches for a specialty we sell take 29 % DE, 31 % AT, 24 % CH; FOMF brand searches 13 %, 14 %, 8 %; exam searches for specialties we do not sell 10 %, 12 %, 5 %; exam searches naming no specialty 11 %, 6 %, 6 %; everything else 36 %, 37 %, 57 % (DE "oberarzt krankenhaus" 216 clicks, "fomf login" in DE and AT, Swiss institutions such as "sgaim", "fmh", "siwf"). SQL: `sql/google-ads-search-terms.sql`.
+- The click table (click id, keyword, device, place) starts on 30 Aug 2026; the paid-vs-organic table is empty (Search Console is not linked to the ad accounts); impression share is not in the loaded tables.
+- CTO-39 renamed to "Read the ad account setup ourselves: access, conversion goals, budgets".
+
+- Budget and goal, read for the explainer `comms/google-ads-how-it-works.html`: of each account's Google spend from 5 Feb to 5 Dec (DE €131k, AT €109k, CH CHF 123k), `SYFAT_Search` took 4.2 % DE, 4.8 % AT, 1.5 % CH and `OnDemand_*_Search` 4.1 %, 5.1 %, 6.1 %. Daily budgets are about 30 per campaign (On-Demand CH CHF 50), and all six spent their full budget in the 30 days to 5 Dec. Google counted 83 conversions for `SYFAT_Search` (65 % sign-ups, 17 % free purchases, 17 % paid) and 343 for On-Demand (70 % free purchases, 12 % sign-ups, 18 % paid).
+- Values Google holds per counted conversion for `SYFAT_Search` (1 Feb to 5 Dec, three accounts): a sign-up about €246 on average (54 sign-ups, €13.3k), a paid purchase about €547, a free purchase €0. The six campaigns bid on the count, so these values do not steer them; `Fachbereiche`, `Brand` and `Leistungen` in DE and `Brand` in CH bid on value. Counts are fractional (4.5 memberships) because Google splits the credit for one order across several clicks.
+- Setup of `SYFAT_Search`, read for Mahyar's question whether the setup is wrong: each account has one ad group with one responsive search ad (15 headlines) for all specialties, landing on `/facharztvorbereitungskurs`; headlines name Allgemeinmedizin and Innere Medizin, none names Gynäkologie or Pädiatrie. Live keywords by specialty: DE 23 (6 Allgemeinmedizin, 9 Innere, 1 Gyn, 1 Päd), AT 16 (2, 6, 0, 0), CH 12 (4 Allgemeinmedizin or AIM, 0 Gyn, 0 Päd; the rest name no specialty). Not checked: audiences attached to the campaigns, location and language, ad schedule, the targets and exclusions of the dynamic On-Demand campaigns.
+(Mahyar, session of 7 Dec; read-only queries on `fomf-dl.google_ads_raw`)
+
+## 2026-12-07: Google Ads backfill in; conversion setup read
+
+- `fomf-dl.google_ads_raw` is complete without gaps from 1 Feb (DE) and 5 Feb (AT, CH) to 5 Dec 2026, daily transfers healthy; campaign names now in `ads_Campaign_<id>`; CH costs are in CHF. Dec 2025 to Jan 2026 was never queued. Meta is not in BigQuery: only the hand exports to 1 Nov 2026.
+- Spend 1 Feb to 5 Dec: `SYFAT_Search` €5.5k DE, €5.2k AT, CHF 1.8k CH; `OnDemand_*_Search` €5.4k DE, €5.6k AT, CHF 7.5k CH.
+- Google's conversions are GA4 events. All six SYFAT and On-Demand campaigns bid "Maximize conversions" (count, not value) on a set that includes `purchase_free` and `sign_up` (DE also the engagement event `30s_mfa`, 1,628 conversions). Around 7 Jul 2026 `purchase_membership`, `purchase_webup` and `purchase_course_*` stopped and only `purchase_paid` / `purchase_free` remain, so Google cannot tell a membership from a course or SYFAT from another product. Since 1 Feb `SYFAT_Search` counted 4.5 memberships, 10 paid purchases, 54 sign-ups and 14 free purchases.
+- Mahyar queued the Google backfill 25 Nov 2025 to Feb 2026 for all three accounts (done about 9 Dec) and chose the Meta API route: a system user `fomf-dl-ads-reader` with `ads_read` on the app "FOMF Dataloader" (ID 1390416533030069), View performance on the three ad accounts. The token request waits for a second business admin to approve it (expires 14 Dec).
+- Segment keeps the click ids in the page URL: in Nov–Dec 15.1k browsers arrived with a gclid (plus gbraid/wbraid and fbclid), 5.3k of them already with a user id on the same rows. So paid clicks can be joined to our own orders.
+
+(Mahyar, session of 7 Dec; read-only queries on `fomf-dl.google_ads_raw` and `segment_raw_unify.pages`)
+
+## 2026-11-26: channel ledger for SYFAT and On-Demand
+
+Mahyar asked for one structure for "which channels, how much spent, how much returned" across both products. Result: the page "SYFAT & On-Demand Channel Ledger", 1 Nov 2025 to 25 Nov 2026, https://claude.ai/artifact/HzhJhSheFKzhAo3GN3f13f, source `comms/channel-ledger.html`, data block built by `tools/build_channel_ledger.py`.
+
+- Stand-alone purchases are paid non-member bookings in `analysis.fct_course_bookings`: SYFAT 7 orders, €5.4k (first in Apr 2026); On-Demand 23 orders, €14.8k (22 of them since Jul 2026). This closes the open point on the order table.
+- New members on the agreed intent rule: SYFAT-led 164 with €88.1k joining fees, On-Demand-led 204 with €129.6k.
+- `SYFAT_Search` visits rose from 81–174 a month (Dec–Jun) to 474–600 from Jul 2026; SYFAT-led members stayed at 13.0 and 12.5 a month and course starts did not follow. Seasonality is not controlled.
+- 52 new members clicked `SYFAT_Search` in the 30 days before joining (17 of them SYFAT-led); 90 clicked `OnDemand_*_Search` (4 On-Demand-led, 62 Refresher-led, 48 joined in Nov). Segment sees 66 % of new members.
+- Spend visible so far: Meta, 12 months, €0 for SYFAT and €434 for On-Demand; Google on the 2 to 5 days loaded, `SYFAT_Search` about 32 a day per account and `OnDemand_*_Search` 30 to 51.
+
+(Mahyar, session of 26 Nov; SQL in `sql/`, extracts in `data/`)
+
+## 2026-11-26: Meta spend exported, page for the medical meeting
+
+Mahyar exported 12 months (1 Nov 2025 to 1 Nov 2026) from the three Meta ad accounts (`data/ads_meta_{de,at,ch}_2026-11-26.csv`; CH at ad level, in CHF). Meta spend: DE €70.0k, AT €55.0k, CH CHF 55.8k (about €184k in total with CHF × 1.05), of which €0 for SYFAT; the SYFAT campaigns "THINK (SEE) SYFAT 04.25" (DE) and "SYFAT Post Boost 01.25" (AT) spent nothing in the period. Live courses and PJ/KPJ/WSJ-Begleiter take most of it; monthly spend dropped from August. Google Ads, first loaded day (24 Nov): `SYFAT_Search` €30 in DE and €30 in AT, 0 Google conversions. For Mahyar's meeting with the medical team a private page was published (German): SYFAT visitors by source and new SYFAT users by month since August, plus a Meta tab, https://claude.ai/artifact/TZVYpNoCmeN9qns1rH8Wbw, source `comms/syfat-marketing-seit-august.html`. The Meta API route is paused: Meta blocked business settings on a new device for about 80 minutes. (Mahyar, session of 26 Nov)
+
+## 2026-11-26: paid visibility started
+
+Mahyar started SYFAT marketing work, beginning with paid: the Google Ads and Meta accounts are shared across all FOMF products, so first a plan to see what is running. Segment UTM data (26 Aug to 26 Nov) shows 4,240 SYFAT page visitors: 40 % from the Google campaign `SYFAT_Search`, 18 % from other Google campaigns, 1 % from Meta (no SYFAT Meta campaign), 40 % untagged. `utm_term` is empty on Google; Meta tags are inconsistent. Plan and recipe for the spend exports in `paid-visibility.md`. Mahyar chose the API route instead: dataset `fomf-dl.google_ads_raw` created (europe-west3, empty); the Data Transfer API is already enabled and no Google Ads transfer existed. The transfers themselves need Mahyar's Google consent in the console. Mahyar set up `google-ads-de`, `google-ads-ch` and `google-ads-at`; a DE test day (24 Nov) loaded with spend per campaign id; backfills from Feb 2026 queued for all three (about 7.5 days). The Dec 2025 to Jan 2026 backfill is still open; campaign names not loaded yet. (Mahyar, session of 26 Nov)
+
 ## 2026-11-15: folder brought into the initiative shape; catch-up
 
 Brief rewritten into the template shape, decisions moved to `decisions.md`, log converted. Catch-up searched Outlook, Teams, Notion and Linear from 22 Sep; Slack, SharePoint and HubSpot were not searched. The Linear project "SYFAT SEO Baseline" has not changed since 22 Sep: all 14 issues in Backlog, PLA-2014 unassigned, target date 23 Oct passed. No baseline was produced in this folder. (session of 15 Nov)

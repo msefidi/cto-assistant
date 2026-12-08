@@ -4,10 +4,10 @@ Since September 2026 Mahyar owns the commercials of SYFAT (Systematisiertes Fach
 
 ## Status
 
-**As of 15 Nov 2026:** The revenue baseline (workstream 1) is not done. The Linear project "SYFAT SEO Baseline" is stalled: all 14 issues in Backlog, PLA-2014 unassigned, target date 23 Oct passed. Marie is preparing a SYFAT user survey with Vahid and Mahyar.
+**As of 7 Dec 2026:** Channel visibility exists as the page "SYFAT & On-Demand Channel Ledger" (`comms/channel-ledger.html`): channels, visible spend and return per month since Nov 2025, for SYFAT and On-Demand. Known: the Google campaign `SYFAT_Search` (DE, AT, CH accounts) is the only channel with its own budget; Meta spent €0 on SYFAT in 12 months; in 13 months 164 SYFAT-led new members paid €88.1k joining fees and 7 stand-alone orders brought €5.4k; the scale-up of `SYFAT_Search` in July 2026 shows no lift in SYFAT-led members or course starts. Google Ads cost per campaign and day is in `fomf-dl.google_ads_raw`, complete from Feb 2026 (Dec 2025 to Jan 2026 loading, done about 9 Dec); Meta is only in the hand exports to 1 Nov 2026, and its API token waits for a second Meta business admin's approval (request expires 14 Dec). The campaigns bid on conversions that count free purchases and sign-ups and, since July 2026, cannot tell memberships from courses or SYFAT from other products (log, 7 Dec). `SYFAT_Search` runs on broad-match keywords only, with most of the spend on one keyword per account; Google shows the search term for about a third of the spend, and of that about 3 in 10 euros go to exam searches for a specialty we sell (log, 7 Dec). Mahyar has edit rights in the accounts and changes nothing before he understands the campaign and can measure the change. Tracking check done on our side (log, 7 Dec): Google gets only the orders the browser reports with consent (about 35 % of paid course orders), a paid purchase carries no product, a free purchase is mostly a free WebUp registration, and starting a SYFAT course sends nothing; of 328 people identified behind `SYFAT_Search` clicks in Sep to Nov, 270 already had an account. Not read yet: the event mapping in Segment or Tag Manager and the conversion settings in the accounts. Not known: print and e-mail cost, and what the ads add beyond members who would have joined anyway. The last-12-months revenue baseline (workstream 1) is not confirmed with Mahyar or Erfan. The Linear project "SYFAT SEO Baseline" is stalled (all issues in Backlog, PLA-2014 unassigned). Marie is preparing a SYFAT user survey.
 
-- **Next step:** to confirm with Mahyar. Proposed, not confirmed by Mahyar: produce the last-12-months baseline, then re-plan or close the Linear project.
-- **Next date:** none recorded. Marie's Notion plan: user survey 12/2026 to 02/2027, SYFAT Psychiatrie 11/2026 to 01/2027.
+- **Next step:** review the SYFAT campaign on our own numbers (CTO-55): Mahyar decides what a conversion for SYFAT should be, then keywords, search terms, ad and landing page are judged on new accounts, new All Access users and SYFAT course starts. On-Demand follows as its own review (order agreed 7 Dec; SYFAT first is proposed, not confirmed). Open from the tracking check: the event mapping in Segment or Tag Manager and the conversion settings in the accounts (CTO-39). Mahyar reads the account setup himself (CTO-39) and decides the cost ceiling per new member and whether to run an on/off test of `SYFAT_Search` (CTO-41). The work runs without Tina (rule below).
+- **Next date:** 8 Dec 2026, Mahyar continues. Marie's Notion plan: user survey 12/2026 to 02/2027, SYFAT Psychiatrie 11/2026 to 01/2027.
 - **Waiting on:** the Platform team for PLA-2014 (Backlog, unassigned since 22 Sep).
 
 ## Goal
@@ -21,7 +21,7 @@ Double SYFAT revenue in the 12 months from Sep 2026, so by Sep 2027. Revenue = m
 | Mahyar | Commercial owner: sets the commercial direction, decides on budget and priorities, owns SYFAT marketing from the business-owner side (EB, 13 Oct). Listed with Tina as marketing on the Notion page |
 | Marie Fiebig (fiebig@fomf.org) | Business owner of SYFAT, a doctor in the Medical Unit. Leads the project with Isgard; owns the Notion page and the user survey |
 | Isgard Eyberg (eyberg@fomf.org) | Co-lead of the SYFAT project with Marie |
-| Tina Hoffmann (hoffmann@fomf.org) | Head of marketing; marketing contact on the Notion page. Google Ads keywords are worked out with her |
+| Tina Hoffmann (hoffmann@fomf.org) | Head of marketing; marketing contact on the Notion page, which says Google Ads keywords are worked out with her. Mahyar acts independently of her here (7 Dec) |
 | Daniela König (koenig@fomf.org) | SEO; works with the agency Claneo. Named for SEO work on the Notion page ("noch ausstehend") |
 | Vahid | Organised the "Survey SYFAT" meeting on 12 Nov |
 | Habib | CGO. Sent the EB's marketing priorities on 13 Oct |
@@ -33,10 +33,10 @@ Double SYFAT revenue in the 12 months from Sep 2026, so by Sep 2027. Revenue = m
 ## Open points
 
 - The last-12-months baseline number does not exist yet, and whether Erfan's accounting view matches is open. (owner: Mahyar)
-- Which table records stand-alone SYFAT course purchases is unknown (Linear MKS-268). The daily "Anmeldestand" booking report shows SYFAT rows at 0, which fits enrolments not creating booking rows. (owner: Mahyar)
 - The Linear project "SYFAT SEO Baseline" is past all milestone dates with no progress; PLA-2014 has no assignee. Re-plan or close it. (owner: Mahyar)
 - Psychiatrie: the Notion page now schedules it for 11/2026 to 01/2027; it is not on fomf.de as of 22 Sep. (owner: Mahyar, with Marie)
-- Results of the social and Google Ads pushes so far are not recorded (ask Tina), and whether a CH price test ever happened. (owner: Mahyar)
+- Who runs the Google Ads and Meta accounts (in-house or agency), which conversions they count, and what print and newsletters cost per product is unknown. To be found without Tina: account access and change history in the ad accounts, conversion actions in `fomf-dl.google_ads_raw`, print cost from finance and Habib's "PA-analysis", newsletter sends from HubSpot. Whether a CH price test ever happened is also open. (owner: Mahyar)
+- No cost ceiling per new member is set, and no on/off test has shown what `SYFAT_Search` adds. (owner: Mahyar)
 - Whether the EB confirmed the €50k marketing budget and who approves individual spends. (owner: Mahyar)
 - The marketing-performance dashboard Mahyar said he was building (EB update, 26 Oct) is not in this folder or the Artifact Index. Where it lives is not recorded. (owner: Mahyar)
 - The survey needs a tool, an engineering integration or transactional e-mail, and an interview guide (Marie's open list, 12 Nov). (owner: Marie Fiebig)
@@ -46,6 +46,8 @@ Double SYFAT revenue in the 12 months from Sep 2026, so by Sep 2027. Revenue = m
 
 - Read the workspace guide `../../AGENTS.md` first (company context, language rules, data-sensitivity rules, preapproved read-only access).
 - Keep this mandate separate from Platform and Eviplex engineering work in comms and docs.
+- Mahyar acts independently of Tina Hoffmann on this mandate (Mahyar, 7 Dec 2026): do not route questions, checks or hand-offs through her or plan steps that wait on her. Get account, conversion and cost facts from our own sources: `fomf-dl.google_ads_raw`, the ad accounts themselves, Segment, HubSpot and finance.
+- No change to a campaign (keywords, bidding goal, budget) before Mahyar understands it and a way to measure the change is in place (Mahyar, 7 Dec 2026). Propose changes with the measurement next to them; Mahyar makes them in the account.
 - Keep analyses comparable with `../on-demand-accredited/` and reuse SQL across the two folders where it makes sense.
 - Lead every reply with the finding and the numbers in a small table, then one caveat. Mahyar uses these directly in EB slides.
 - Short instructions ("simplify", "take this out", "add X"): do exactly that, nothing extra.
@@ -65,7 +67,8 @@ Double SYFAT revenue in the 12 months from Sep 2026, so by Sep 2027. Revenue = m
 | Slack | Not searched yet. |
 | SharePoint | Not searched yet. |
 | Notion | Marie's project page "SYFAT - Systematisiertes Facharzttraining" (https://app.notion.com/p/fomf/SYFAT-Systematisiertes-Facharzttraining-3817afedf30980c99589cda790d78cd0), with sub-pages "Marketing - SYFAT", "SYFAT User Survey - Konzept & Fragebogen", "Wettbewerbsanalyse SYFAT", "KI-Mentor / Coach (Chatbot)", "Konzept Gutschein nach erfolgreicher Facharztprüfung", "Erklärvideo / Anleitung SYFAT", "FAQ-Bereich", "SYFAT - Livestream Kurse", "OP-Lehre Gyn - WebOP", "Landing Page", and the "Roadmap SYFAT" database. |
-| Linear | Board project "SYFAT commercials" (private team cto-assistant), with issues CTO-20, CTO-39, CTO-40 and CTO-41. Project "SYFAT SEO Baseline", P-MKS-238 (https://linear.app/fomf/project/syfat-seo-baseline-cc39cbac19f3), Marketing & SEO team plus Platform. Issue PLA-2014. |
+| Linear | Board project "SYFAT commercials" (private team cto-assistant), with issues CTO-20, CTO-39, CTO-40, CTO-41 and CTO-55. Project "SYFAT SEO Baseline", P-MKS-238 (https://linear.app/fomf/project/syfat-seo-baseline-cc39cbac19f3), Marketing & SEO team plus Platform. Issue PLA-2014. |
+| Ads | Google Ads and Meta Ads Manager (Mahyar has access; accounts shared by all FOMF products). Google campaign `SYFAT_Search`; On-Demand: `OnDemand_DE/AT/CH_Search`. Segment UTM data: `sql/paid-campaigns-segment.sql` |
 | Other | BigQuery `fomf-dl` and Metabase https://fomf2.metabaseapp.com (dashboard "B2C Membership Income", 1816). Google Search Console (`tools/gsc.sh`). fomf.de product and course pages. HubSpot: not searched yet. |
 
 ## Files
@@ -78,7 +81,17 @@ Double SYFAT revenue in the 12 months from Sep 2026, so by Sep 2027. Revenue = m
 | `comms/linear-syfat-indexing.md` | Text of Linear issue PLA-2014 as posted |
 | `tools/gsc.sh` | Search Console Search Analytics API helper, read-only |
 | `data/gsc_*.tsv` | Search Console extracts pulled 22 Sep 2026, range 2025-05-22 to 2026-09-19 (see `data/gsc_README.txt`): fomf.de site by date, SYFAT pages by date, SYFAT pages × queries for .de, .at and .ch, Facharzt queries across all fomf.de pages |
-| `sql/` | Extracts and checks with fully qualified `fomf-dl` tables (empty so far) |
+| `docs/paid-visibility.md` | Paid marketing: campaigns seen in Segment, plan to add spend, export recipe (from 26 Nov 2026) |
+| `sql/paid-campaigns-segment.sql` | Paid campaigns (Google, Meta) by UTM from Segment, with visitors on SYFAT pages |
+| `comms/channel-ledger.html` | Source of the page "SYFAT & On-Demand Channel Ledger" (https://claude.ai/artifact/HzhJhSheFKzhAo3GN3f13f); covers both products. The prose findings are written by hand, the tables and charts read the data block |
+| `tools/build_channel_ledger.py` | Rebuilds the page's data block from the extracts in `data/` |
+| `sql/channel-visits-segment.sql`, `sql/product-led-members.sql`, `sql/product-returns.sql`, `sql/google-ads-cost.sql` | The four queries behind the ledger: visits by channel, new members with intent and channel touches, course starts and stand-alone orders, Google Ads cost per campaign and day |
+| `data/channel_visits_*.csv`, `data/new_members_touches_*.csv`, `data/product_returns_*.csv`, `data/google_ads_cost_*.csv` | Their extracts of 26 Nov 2026, no identifiers |
+| `data/ads_meta_{de,at,ch}_2026-11-26.csv` | Meta Ads Manager exports, 1 Nov 2025 to 1 Nov 2026 (CH at ad level, in CHF) |
+| `sql/google-ads-clicks-to-orders.sql`, `data/google_ads_clicks_to_orders_2026-12-07.csv` | Tracking check: Google clicks of both products joined to our accounts, orders and course starts, Sep to Nov 2026 |
+| `comms/google-ads-how-it-works.html` | Explainer for Mahyar (7 Dec 2026): account, campaign, ad group; what happens on one search; where budget and the conversion goal steer the money; shown in the session, not published |
+| `sql/google-ads-search-terms.sql`, `sql/google-ads-ondemand-landing-pages.sql` | `SYFAT_Search` search terms by intent; On-Demand spend by kind of landing page |
+| `comms/syfat-marketing-seit-august.html` | Source of the German page for the medical meeting of 26 Nov (https://claude.ai/artifact/TZVYpNoCmeN9qns1rH8Wbw) |
 
 Conventions: `data/` holds extracts without identifiers, each stating its extraction date. `comms/` holds drafts: EB updates (DE), marketing briefs (DE), team notes (EN). A `docs/definitions.md` (revenue definition, baseline, segments) is to be added once agreed.
 

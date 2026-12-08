@@ -1,0 +1,254 @@
+<title>SYFAT Marketing seit August</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column, finding first, then two tables, then activities and next steps */
+:root {
+  --bg: #f6f8f8; --surface: #ffffff; --fg: #17201f; --muted: #5b6866; --line: #dce3e2;
+  --accent: #0f766e; --accent-soft: #d5ecea; --warn: #9a5b00;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1514; --surface: #172020; --fg: #e6eeec; --muted: #9aa9a6; --line: #2a3634;
+  --accent: #4fc2b6; --accent-soft: #1d3a37; --warn: #e0a54a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1514; --surface: #172020; --fg: #e6eeec; --muted: #9aa9a6; --line: #2a3634;
+  --accent: #4fc2b6; --accent-soft: #1d3a37; --warn: #e0a54a; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 880px; margin: 0 auto; padding-block: 32px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px; }
+h1, h2 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; margin: 0; }
+h1 { font-size: 1.9rem; line-height: 1.2; }
+h2 { font-size: 1.2rem; }
+.eyebrow { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.lead { color: var(--muted); margin: 6px 0 0; max-width: 65ch; }
+section { display: grid; gap: 12px; min-width: 0; }
+.findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.finding { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 4px; }
+.finding b { font-family: var(--font-display); font-size: 1.5rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+.finding span { color: var(--muted); font-size: .9rem; }
+.tablebox { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: .9rem; }
+th, td { padding: 8px 12px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-weight: 600; color: var(--muted); font-size: .8rem; }
+tbody tr:last-child td { border-bottom: 0; }
+td.hi { color: var(--accent); font-weight: 600; }
+.bar { display: inline-block; height: 6px; border-radius: 3px; background: var(--accent); vertical-align: middle; margin-left: 8px; }
+.note { color: var(--muted); font-size: .85rem; margin: 0; max-width: 70ch; }
+ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; max-width: 70ch; }
+.status { display: inline-block; font-size: .75rem; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-right: 6px; }
+.status.off { background: transparent; border: 1px solid var(--line); color: var(--warn); }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.tabs a { padding: 8px 14px; color: var(--muted); text-decoration: none; font-weight: 500; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs a[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.tabs a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.panel { display: grid; gap: 28px; }
+td.small { font-size: .8rem; color: var(--muted); white-space: normal; text-align: left; min-width: 220px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SYFAT · Marketing · 1. Aug bis 26. Nov 2026</div>
+    <h1>Was lief für SYFAT seit August?</h1>
+    <p class="lead">Besucher der SYFAT-Seiten auf fomf.de, .at und .ch nach Herkunft, neue SYFAT-Nutzer pro Monat und alle Meta-Kampagnen von FOMF. Quelle: Website-Tracking (Segment) und Plattformdaten in BigQuery.</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <a href="#syfat" id="t-syfat" role="tab" aria-selected="true">SYFAT</a>
+    <a href="#meta" id="t-meta" role="tab" aria-selected="false">Meta</a>
+  </nav>
+
+  <div class="panel" id="p-syfat" role="tabpanel">
+  <section>
+    <div class="findings">
+      <div class="finding"><b>~40 %</b><span>der Besucher kommen über die Google-Kampagne „SYFAT_Search“, jeden Monat gleichbleibend</span></div>
+      <div class="finding"><b>0</b><span>Meta-Kampagnen für SYFAT; Social bringt unter 1 % der Besucher</span></div>
+      <div class="finding"><b>40 → 114</b><span>neue SYFAT-Nutzer pro Monat, August bis November (November bis 26.11.)</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Besucher der SYFAT-Seiten pro Monat</h2>
+    <div class="tablebox">
+      <table>
+        <thead><tr><th>Herkunft</th><th>Aug</th><th>Sep</th><th>Okt</th><th>Nov*</th></tr></thead>
+        <tbody>
+          <tr><td>Google Ads: SYFAT_Search</td><td class="hi">443</td><td class="hi">528</td><td class="hi">573</td><td class="hi">573</td></tr>
+          <tr><td>Google Ads: andere Kampagnen</td><td>333</td><td>257</td><td>268</td><td>240</td></tr>
+          <tr><td>Print (Jungärzte-Flyer, Postaussendung)</td><td>15</td><td class="hi">105</td><td>49</td><td>34</td></tr>
+          <tr><td>E-Mail (HubSpot)</td><td>30</td><td>31</td><td>28</td><td>31</td></tr>
+          <tr><td>ChatGPT</td><td>12</td><td>18</td><td>23</td><td>15</td></tr>
+          <tr><td>Meta (Facebook, Instagram)</td><td>3</td><td>11</td><td>9</td><td>10</td></tr>
+          <tr><td>Ohne Kennzeichnung (organisch, direkt)</td><td>435</td><td>589</td><td>587</td><td>584</td></tr>
+          <tr><td><b>Alle Besucher</b></td><td><b>1.207</b></td><td><b>1.459</b></td><td><b>1.449</b></td><td><b>1.413</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">* November bis 26.11. Besucher = Browser, nicht Personen; ein Besucher kann über mehrere Wege kommen, daher addieren sich die Zeilen nicht genau zur Summe. „Andere Kampagnen“ sind vor allem Marke FOMF, OnDemand und Fachbereiche, die auch auf SYFAT-Seiten landen.</p>
+  </section>
+
+  <section>
+    <h2>Neue SYFAT-Nutzer pro Monat</h2>
+    <div class="tablebox">
+      <table>
+        <thead><tr><th>Monat</th><th>Neu gesamt</th><th>AM</th><th>IM</th><th>Gyn</th><th>Päd</th></tr></thead>
+        <tbody>
+          <tr><td>Mai</td><td>81</td><td>41</td><td>45</td><td>–</td><td>–</td></tr>
+          <tr><td>Jun</td><td>65</td><td>41</td><td>26</td><td>–</td><td>–</td></tr>
+          <tr><td>Jul</td><td>62</td><td>27</td><td>39</td><td>–</td><td>–</td></tr>
+          <tr><td>Aug</td><td>40<span class="bar" style="width:14px"></span></td><td>15</td><td>24</td><td>3</td><td>3</td></tr>
+          <tr><td>Sep</td><td>90<span class="bar" style="width:32px"></span></td><td>39</td><td>50</td><td>6</td><td>2</td></tr>
+          <tr><td>Okt</td><td>105<span class="bar" style="width:37px"></span></td><td>45</td><td>56</td><td>12</td><td>6</td></tr>
+          <tr><td>Nov*</td><td class="hi">114<span class="bar" style="width:40px"></span></td><td>47</td><td>64</td><td>8</td><td>12</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Neu = erster Abruf eines SYFAT-Kurses in diesem Monat, ohne FOMF-Mitarbeitende. Wer mehrere Kurse beginnt, zählt in jeder Kursspalte. Das sind Kursstarts, keine Käufe oder Umsätze.</p>
+  </section>
+
+  <section>
+    <h2>Was seit August lief</h2>
+    <ul>
+      <li><span class="status">läuft</span><b>Google Search Ads</b>: Kampagne „SYFAT_Search“ durchgehend, landet auf /facharztvorbereitungskurs (2.065 Besucher seit 1. Aug). Dazu Marken-, OnDemand- und Fachbereichs-Kampagnen, die teilweise auf SYFAT-Seiten führen.</li>
+      <li><span class="status">September</span><b>Postaussendung Jungärzte-Flyer</b>: sichtbar im September (105 Besucher über die Flyer-Links, DE und AT, AM- und IM-Varianten).</li>
+      <li><span class="status">läuft</span><b>Newsletter</b>: nur SYFAT-Banner in anderen Newslettern, etwa 30 Besucher pro Monat.</li>
+      <li><span class="status off">nicht aktiv</span><b>Meta / Social Paid</b>: keine SYFAT-Kampagne; die wenigen Besucher kommen über andere FOMF-Kampagnen.</li>
+      <li><span class="status off">nicht aktiv</span><b>ChatGPT-Werbung</b>: nicht geschaltet; ChatGPT bringt aber organisch 12 bis 23 Besucher pro Monat.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Was noch fehlt</h2>
+    <ul>
+      <li><b>Kosten pro Kampagne:</b> Google Ads (DE, AT, CH) wird seit heute täglich in unser Data Warehouse geladen; die Monate ab Februar sind um den 3. Dezember vollständig. Dann folgen Kosten pro Besucher und pro Kursstart.</li>
+      <li><b>Meta-Kosten:</b> folgen als Nächstes über die Meta-Schnittstelle.</li>
+      <li><b>Einheitliche Kennzeichnung</b> neuer Kampagnen (Produkt im Kampagnennamen, einheitliche Meta-Kennzeichnung), damit jede Maßnahme messbar ist.</li>
+    </ul>
+  </section>
+  </div>
+
+  <div class="panel" id="p-meta" role="tabpanel" hidden>
+  <section>
+    <div class="findings">
+      <div class="finding"><b>0</b><span>Meta-Kampagnen für SYFAT seit August. Alle Kampagnen laufen im gemeinsamen FOMF-Konto</span></div>
+      <div class="finding"><b>~10</b><span>Meta-Besucher pro Monat erreichen eine SYFAT-Seite, von 1.000 bis 1.700 Meta-Besuchern insgesamt</span></div>
+      <div class="finding"><b>7</b><span>verschiedene Schreibweisen der Meta-Kennzeichnung; Auswertungen werden dadurch unzuverlässig</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Meta-Ausgaben</h2>
+    <div class="tablebox">
+      <table>
+        <thead><tr><th>Konto</th><th>Aug</th><th>Sep</th><th>Okt</th><th>Nov 2025 – Okt 2026</th></tr></thead>
+        <tbody>
+          <tr><td>DE</td><td>3.341 €</td><td>4.029 €</td><td>3.835 €</td><td>70.000 €</td></tr>
+          <tr><td>AT</td><td>2.956 €</td><td>3.884 €</td><td>2.954 €</td><td>55.033 €</td></tr>
+          <tr><td>CH</td><td>1.907 CHF</td><td>2.519 CHF</td><td>2.243 CHF</td><td>55.800 CHF</td></tr>
+          <tr><td><b>Gesamt in €</b></td><td><b>8.299 €</b></td><td><b>10.558 €</b></td><td><b>9.144 €</b></td><td><b>183.623 €</b></td></tr>
+          <tr><td>… davon für SYFAT</td><td class="hi">0 €</td><td class="hi">0 €</td><td class="hi">0 €</td><td class="hi">0 €</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tablebox">
+      <table>
+        <thead><tr><th>Größte Kampagnen AT, 12 Monate</th><th>Ausgaben</th><th>Link-Klicks</th></tr></thead>
+        <tbody>
+          <tr><td>Topics alle FB - DO-Kampagne (Live-Kurse)</td><td>29.040 €</td><td>38.572</td></tr>
+          <tr><td>THINK 0625 - Traffic (KPJ-Begleiter)</td><td>21.666 €</td><td>66.301</td></tr>
+          <tr><td>SEE - Allclinical x FOMF 1125</td><td>4.067 €</td><td>947</td></tr>
+          <tr><td>Alle übrigen (Pushes, Beiträge)</td><td>260 €</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tablebox">
+      <table>
+        <thead><tr><th>Größte Anzeigen CH, 12 Monate</th><th>Ausgaben</th><th>Link-Klicks</th></tr></thead>
+        <tbody>
+          <tr><td>Topics alle FB - Conversion - Banner (Live-Kurse)</td><td>23.828 CHF</td><td>18.286</td></tr>
+          <tr><td>THINK - WSJ (Wahlstudienjahr-Begleiter)</td><td>6.970 CHF</td><td>22.867</td></tr>
+          <tr><td>THINK - Hybrid</td><td>6.360 CHF</td><td>21.209</td></tr>
+          <tr><td>T &amp; E Traffic - Banner (Partnerforum)</td><td>4.109 CHF</td><td>21.328</td></tr>
+          <tr><td>THINK 0625 Story/Reels (3 Anzeigen)</td><td>5.438 CHF</td><td>8.862</td></tr>
+          <tr><td>Alle übrigen</td><td>9.095 CHF</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tablebox">
+      <table>
+        <thead><tr><th>Größte Kampagnen DE, 12 Monate</th><th>Ausgaben</th><th>Link-Klicks</th></tr></thead>
+        <tbody>
+          <tr><td>Topics alle FB 03.25 Katalog B - Conversions (Live-Kurse)</td><td>32.204 €</td><td>31.499</td></tr>
+          <tr><td>THINK 0525 - Traffic (PJ-Begleiter)</td><td>27.279 €</td><td>94.363</td></tr>
+          <tr><td>DO - Leads 0426 (MFA)</td><td>5.452 €</td><td>3.177</td></tr>
+          <tr><td>SEE - Allclinical x FOMF 1125</td><td>3.771 €</td><td>548</td></tr>
+          <tr><td>Alle übrigen (Pushes, Beiträge)</td><td>1.409 €</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Quelle: Exporte aus dem Meta Ads Manager, Konten DE, AT und CH, 1. Nov 2025 bis 1. Nov 2026 (CH auf Anzeigen-, nicht Kampagnenebene). Gesamt in € mit CHF × 1,05. Die SYFAT-Kampagnen „THINK (SEE) SYFAT 04.25“ (DE) und „SYFAT Post Boost 01.25“ (AT) haben in diesen 12 Monaten nichts ausgegeben; in CH gibt es keine SYFAT-Anzeige.</p>
+  </section>
+
+  <section>
+    <h2>Meta-Besucher pro Monat (alle FOMF-Angebote)</h2>
+    <div class="tablebox">
+      <table>
+        <thead><tr><th></th><th>Aug</th><th>Sep</th><th>Okt</th><th>Nov*</th></tr></thead>
+        <tbody>
+          <tr><td>Besucher über Meta-Anzeigen</td><td>945</td><td>1.198</td><td>1.212</td><td>1.669</td></tr>
+          <tr><td>… davon auf einer SYFAT-Seite</td><td class="hi">4</td><td class="hi">11</td><td class="hi">10</td><td class="hi">10</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">* November bis 26.11. Gezählt sind Besuche mit Meta-Kennzeichnung oder Facebook-Klick-ID.</p>
+  </section>
+
+  <section>
+    <h2>Welche Meta-Kampagnen liefen seit August</h2>
+    <div class="tablebox">
+      <table>
+        <thead><tr><th>Kampagne</th><th>Wofür (Zielseite)</th><th>Besucher</th><th>davon SYFAT</th><th>Zeitraum</th></tr></thead>
+        <tbody>
+          <tr><td>Topics alle FB - DO-Kampagne</td><td class="small">Live-Kurse, z. B. Psychiatrie Update Refresher Wien</td><td>1.384</td><td>9</td><td>durchgehend</td></tr>
+          <tr><td>THINK 0625 / 0525 - Traffic</td><td class="small">PJ- und KPJ-Begleiter (DE, AT)</td><td>1.471</td><td>18</td><td>durchgehend</td></tr>
+          <tr><td>Topics alle FB 03.25 Katalog B - Conversions</td><td class="small">Live-Kurse und Livestreams, z. B. Kardiologie Update</td><td>623</td><td>6</td><td>durchgehend</td></tr>
+          <tr><td>Trends und Empfehlungen (DE, AT, CH, Pushes)</td><td class="small">Partnerforum / Sponsoring-Inhalte</td><td>868</td><td>0</td><td>durchgehend, Pushes Sep und Nov</td></tr>
+          <tr><td>DO - Leads 0426</td><td class="small">MFA-Angebot</td><td>124</td><td>1</td><td>durchgehend</td></tr>
+          <tr><td>Beitragspush DE</td><td class="small">Pädiatrie Refresher Köln, WebUp</td><td>89</td><td>0</td><td>12.–25.11.</td></tr>
+          <tr><td>OnDemand Kurse (push)</td><td class="small">On-Demand-Kurse (AT, CH)</td><td>37</td><td>0</td><td>17.–20.09.</td></tr>
+          <tr><td>Pflege Kompetenz+ Traffic</td><td class="small">Pflege Kompetenz Plus</td><td>35</td><td>0</td><td>seit 25.11.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Besucher je Kampagne über alle Schreibweisen der Kennzeichnung zusammengefasst; kleinere Kampagnen unter 10 Besuchern weggelassen.</p>
+  </section>
+
+  <section>
+    <h2>Was auffällt</h2>
+    <ul>
+      <li><b>SYFAT hat auf Meta keine eigene Kampagne.</b> Die „Beitragspushes im Frühjahr“ aus der Notion-Seite hinterlassen seit September 2025 keine messbaren Besuche auf SYFAT-Seiten.</li>
+      <li><b>Kennzeichnung uneinheitlich:</b> meta/paid-social, social/meta-paid, meta/social-paid, meta/paid-scoial, metaq/paid-social, ig/paid und meta/uni; eine Kampagne sendet „{{campaign.name}}“ statt ihres Namens.</li>
+      <li><b>Ausgaben:</b> rund 184.000 € in 12 Monaten über DE, AT und CH, davon 0 € für SYFAT. Seit August liegen die monatlichen Ausgaben deutlich niedriger als bis Juli: in DE und CH etwa halb so hoch, in AT etwa ein Drittel niedriger. Künftig lädt die Meta-Schnittstelle die Ausgaben täglich.</li>
+    </ul>
+  </section>
+  </div>
+</div>
+
+<script>
+(function () {
+  var tabs = { syfat: ["t-syfat", "p-syfat"], meta: ["t-meta", "p-meta"] };
+  function show() {
+    var key = (location.hash || "#syfat").slice(1);
+    if (!tabs[key]) key = "syfat";
+    Object.keys(tabs).forEach(function (k) {
+      document.getElementById(tabs[k][0]).setAttribute("aria-selected", k === key ? "true" : "false");
+      document.getElementById(tabs[k][1]).hidden = k !== key;
+    });
+  }
+  window.addEventListener("hashchange", show);
+  show();
+})();
+</script>

@@ -1,0 +1,359 @@
+<title>SYFAT & On-Demand Channel Ledger</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column. Answer first, then the refined questions, then per product one chart
+   (activity and return on the same months) with its channel ledger, then spend and gaps. */
+:root {
+  --bg: #f6f8f8; --surface: #ffffff; --fg: #141c1b; --fg2: #47524f; --muted: #7b8683; --line: #dde4e2;
+  --accent: #0f766e; --accent-soft: #d7edea; --band: rgba(15,118,110,.07); --hover: rgba(20,28,27,.06);
+  --part: #9a5b00; --part-soft: #f6e9d2; --no: #a23b3b; --no-soft: #f6dede;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --s6: #008300; --s7: #b6bcba; --ret: #47524f;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1514; --surface: #172020; --fg: #e6eeec; --fg2: #b9c6c3; --muted: #8a9996; --line: #2a3634;
+  --accent: #4fc2b6; --accent-soft: #1d3a37; --band: rgba(79,194,182,.09); --hover: rgba(230,238,236,.07);
+  --part: #e0a54a; --part-soft: #3a2f1a; --no: #e98a8a; --no-soft: #3d2222;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #0ca30c; --s7: #56615f; --ret: #b9c6c3;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1514; --surface: #172020; --fg: #e6eeec; --fg2: #b9c6c3; --muted: #8a9996; --line: #2a3634;
+  --accent: #4fc2b6; --accent-soft: #1d3a37; --band: rgba(79,194,182,.09); --hover: rgba(230,238,236,.07);
+  --part: #e0a54a; --part-soft: #3a2f1a; --no: #e98a8a; --no-soft: #3d2222;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #0ca30c; --s7: #56615f; --ret: #b9c6c3;
+  color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 920px; margin: 0 auto; padding-block: 32px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 36px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; margin: 0; }
+h1 { font-size: 1.85rem; line-height: 1.2; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1rem; }
+.eyebrow { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.lead { color: var(--fg2); margin: 8px 0 0; max-width: 68ch; }
+section { display: grid; gap: 14px; min-width: 0; }
+p { margin: 0; max-width: 72ch; }
+.note { color: var(--muted); font-size: .85rem; }
+.tablebox { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: .88rem; }
+th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font-weight: 600; color: var(--muted); font-size: .78rem; white-space: nowrap; }
+tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
+tbody th { font-weight: 500; color: var(--fg); }
+td.n, th.n { text-align: right; white-space: nowrap; }
+td.dim { color: var(--muted); }
+tr.sum td, tr.sum th { font-weight: 600; border-top: 1px solid var(--line); }
+td small, th small { display: block; color: var(--muted); font-weight: 400; font-size: .78rem; }
+.pill { display: inline-block; font-size: .74rem; font-weight: 600; padding: 1px 9px; border-radius: 999px; white-space: nowrap; }
+.pill.ok { background: var(--accent-soft); color: var(--accent); }
+.pill.part { background: var(--part-soft); color: var(--part); }
+.pill.no { background: var(--no-soft); color: var(--no); }
+ul { margin: 0; padding-left: 1.2em; display: grid; gap: 7px; max-width: 74ch; }
+code { font-size: .86em; background: var(--hover); padding: 0 4px; border-radius: 4px; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.tabs a { padding: 8px 16px; color: var(--muted); text-decoration: none; font-weight: 600; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs a[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.tabs a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.panel { display: grid; gap: 18px; min-width: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .8rem; color: var(--fg2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+.chart { position: relative; min-width: 0; }
+.chart svg { display: block; width: 100%; height: auto; }
+.chart text { font-family: var(--font-body); font-size: 11px; fill: var(--muted); }
+.chart .pt { fill: var(--fg2); font-weight: 600; font-size: 11.5px; }
+.chart .val { fill: var(--fg2); font-size: 10.5px; }
+.chart .bandt { fill: var(--accent); font-size: 10.5px; font-weight: 600; }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .base { stroke: var(--muted); stroke-width: 1; opacity: .6; }
+.chart .hit { fill: transparent; }
+.chart .hit:hover { fill: var(--hover); }
+.tip { position: absolute; top: 8px; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 10px; font-size: .78rem; line-height: 1.5; box-shadow: 0 6px 20px rgba(0,0,0,.14); min-width: 210px; z-index: 2; }
+.tip b { display: block; margin-bottom: 2px; }
+.tip div { display: flex; align-items: center; gap: 6px; justify-content: space-between; color: var(--fg2); }
+.tip div span:first-child { display: inline-flex; align-items: center; gap: 6px; }
+.tip hr { border: 0; border-top: 1px solid var(--line); margin: 4px 0; }
+details { font-size: .88rem; }
+summary { cursor: pointer; color: var(--accent); font-weight: 500; width: fit-content; }
+details .tablebox { margin-top: 10px; }
+.spark { display: block; }
+.share { display: grid; gap: 8px; }
+.share .row { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: center; font-size: .82rem; color: var(--fg2); }
+.share .bar { display: flex; gap: 2px; height: 26px; }
+.share .bar i { display: flex; align-items: center; padding-left: 6px; font-style: normal; font-size: .74rem; font-weight: 600; color: #fff; border-radius: 4px; min-width: 0; overflow: visible; white-space: nowrap; }
+.share .bar i.rest { background: var(--s7); color: var(--fg); }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Commercials · SYFAT and On-Demand Accredited · 1 Nov 2025 to 25 Nov 2026</div>
+    <h1>Which channels ran, what they cost, what came back</h1>
+    <p class="lead">One ledger per product: every channel that brought people to the product pages, the spend we can see for it, and what followed in course starts, All Access members and course orders. Internal working view, figures as of 26 Nov 2026.</p>
+  </header>
+
+  <section>
+    <h2>Where we stand</h2>
+    <div class="tablebox"><table id="summary"></table></div>
+    <p class="note">Return per euro cannot be calculated yet. Google Ads cost is loaded for only 2 to 5 days per account; the months from February arrive around 3 Dec. Print and e-mail costs are not recorded per product.</p>
+  </section>
+
+  <section>
+    <h2>Your three questions, refined into six</h2>
+    <p>"Which channels, how much spent, how much returned" only gives a usable answer when spend and return are tied to the same product, and when return is read step by step instead of as one number.</p>
+    <div class="tablebox"><table>
+      <thead><tr><th>Question</th><th>What it means here</th><th>Answer today</th></tr></thead>
+      <tbody>
+        <tr><th>1. What ran, where and when?</th><td>Channel × product × country × month. Also what ran without a tag.</td><td><span class="pill ok">Yes</span><small>from website tracking, since Nov 2025</small></td></tr>
+        <tr><th>2. What did it cost for this product?</th><td>Spend of the product's own campaigns. Shared campaigns (brand, Performance Max) and print need an allocation rule.</td><td><span class="pill part">Partly</span><small>Meta yes · Google from 3 Dec · print and e-mail no</small></td></tr>
+        <tr><th>3. What came back, step by step?</th><td>Visits → course starts → paid orders → fees, on the agreed revenue definition (product-led All Access fees plus stand-alone orders, B2C).</td><td><span class="pill ok">Yes</span><small>stand-alone orders found in the bookings table</small></td></tr>
+        <tr><th>4. Which channel gets the credit?</th><td>Link each buyer to the channels they touched before buying.</td><td><span class="pill part">First cut</span><small>touches in the 30 days before joining, for the 66 % of new members tracking can see</small></td></tr>
+        <tr><th>5. Would they have bought anyway?</th><td>People who already know FOMF click ads too. Only a deliberate on/off test separates won from merely touched.</td><td><span class="pill no">No</span><small>no test has run</small></td></tr>
+        <tr><th>6. What may a new member cost?</th><td>The ceiling every channel is judged against. Known inputs: a product-led member pays €537 (SYFAT) or €635 (On-Demand) on joining.</td><td><span class="pill no">Open</span><small>your decision</small></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Activity and return on the same months</h2>
+    <nav class="tabs" role="tablist">
+      <a href="#syfat" id="t-syfat" role="tab" aria-selected="true">SYFAT</a>
+      <a href="#on-demand" id="t-on-demand" role="tab" aria-selected="false">On-Demand Accredited</a>
+    </nav>
+
+    <div class="panel" id="p-syfat" role="tabpanel">
+      <div class="card">
+        <div class="legend" data-legend></div>
+        <div class="chart" data-chart="SYFAT"></div>
+        <p class="note">Shaded: July 2026 onwards, when <code>SYFAT_Search</code> runs at 470 to 600 visits a month. * November to the 25th. Each panel has its own scale. Seasonality (exam dates) is not controlled.</p>
+        <details><summary>Monthly numbers as a table</summary><div class="tablebox"><table data-months="SYFAT"></table></div></details>
+      </div>
+      <div>
+        <h3>What it shows</h3>
+      </div>
+      <ul>
+        <li><b>One channel has its own budget:</b> the Google campaign <code>SYFAT_Search</code>, in the DE, AT and CH accounts. Meta spent €0 on SYFAT in 12 months.</li>
+        <li><b>The campaign was scaled up in July 2026:</b> from 81 to 174 visits a month (Dec 2025 to Jun 2026) to 474 to 600 a month since.</li>
+        <li><b>Return did not follow.</b> SYFAT-led new members: 13.0 a month in Dec to Jun, 12.5 a month in Jul to Oct. Course starts were highest in Feb to Apr (124 to 154 a month), when the campaign was at its lowest, and lowest in Jul and Aug (55 and 36).</li>
+        <li><b>Where SYFAT-led members came from</b> (105 of 164 are visible in tracking): 17 clicked <code>SYFAT_Search</code> before joining, 51 clicked another FOMF Google ad (brand, Fachbereiche, Performance Max), 14 came through organic search, 16 direct.</li>
+        <li><b>The September flyer mailing shows as visits</b> (142 in September), and 2 SYFAT-led members in 13 months had a print touch. Promo codes on orders are not checked yet.</li>
+        <li><b>Revenue is membership:</b> €88.1k joining fees from SYFAT-led members against €5.4k from 7 stand-alone orders.</li>
+      </ul>
+      <h3>Channel ledger</h3>
+      <div class="tablebox"><table data-ledger="SYFAT"></table></div>
+      <p class="note">A visit is one browser on one day; each visit counts in the first channel of this list that applies. Members are new All Access members whose first week started with SYFAT (agreed intent rule), placed in the first channel their browser touched in the 30 days before joining. A touch is not proof the channel won the member.</p>
+    </div>
+
+    <div class="panel" id="p-on-demand" role="tabpanel" hidden>
+      <div class="card">
+        <div class="legend" data-legend></div>
+        <div class="chart" data-chart="On-Demand"></div>
+        <p class="note">Shaded: July 2026 onwards, when the <code>OnDemand_DE/AT/CH_Search</code> campaigns are live. * November to the 25th. Each panel has its own scale. All Access Online and the new pricing started in September 2026 (Isgard's project page).</p>
+        <details><summary>Monthly numbers as a table</summary><div class="tablebox"><table data-months="On-Demand"></table></div></details>
+      </div>
+      <div>
+        <h3>What it shows</h3>
+      </div>
+      <ul>
+        <li><b>Google Search with its own campaigns since July 2026</b> (<code>OnDemand_DE_Search</code>, <code>_AT_</code>, <code>_CH_</code>): 341 visits in July, 1,163 in November to the 25th. It is now the largest single source of visits.</li>
+        <li><b>Stand-alone orders start with it:</b> 22 of the 23 orders (€14.2k of €14.8k) came since July.</li>
+        <li><b>On-Demand-led new members moved little:</b> 14.8 a month in Nov to Jun, 16.0 a month in Jul to Oct; 22 in November to the 25th.</li>
+        <li><b>The campaign mostly touches people who join for live courses.</b> 90 new members clicked it in the 30 days before joining (€66.5k joining fees). Only 4 of them started with an On-Demand course; 62 booked a live course first. 48 of the 90 joined in November. Its search terms need a look before these fees count as On-Demand return.</li>
+        <li><b>E-mail is a real channel here:</b> 653 visits in February and 375 in July, the months of the On-Demand newsletters on Isgard's page. Print and mail visits peak in September (387).</li>
+        <li><b>Meta:</b> one push on 17 to 20 Sep 2026, €434 across the three accounts.</li>
+      </ul>
+      <h3>Channel ledger</h3>
+      <div class="tablebox"><table data-ledger="On-Demand"></table></div>
+      <p class="note">A visit is one browser on one day; each visit counts in the first channel of this list that applies. Members are new All Access members whose first week started with an accredited On-Demand course (agreed intent rule), placed in the first channel their browser touched in the 30 days before joining. A touch is not proof the channel won the member.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Where the paid money goes</h2>
+    <p>Both ad platforms are shared by all FOMF products. The two products take a small part of Google and almost none of Meta.</p>
+    <h3>Meta, 1 Nov 2025 to 31 Oct 2026</h3>
+    <div class="tablebox"><table id="meta"></table></div>
+    <h3>Google Ads, average per day on the days loaded so far</h3>
+    <div class="tablebox"><table id="google"></table></div>
+    <div class="card">
+      <div class="legend">
+        <span><i class="sw" style="background:var(--s1)"></i>SYFAT_Search</span>
+        <span><i class="sw" style="background:var(--s3)"></i>OnDemand_…_Search</span>
+        <span><i class="sw" style="background:var(--s7)"></i>All other campaigns (brand, Fachbereiche, Performance Max, Begleiter, …)</span>
+      </div>
+      <div class="share" id="share"></div>
+      <p class="note">Share of each account's Google Ads cost on the loaded days. CH amounts are in the account's currency; the account table that names it has not loaded yet.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>What is missing for return per euro</h2>
+    <div class="tablebox"><table>
+      <thead><tr><th>Gap</th><th>What it unlocks</th><th>Who</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><th>Google Ads cost per month</th><td>Cost per visit, per course start and per touched member for both products. From July to October, 18 new members had clicked <code>SYFAT_Search</code> before joining: the first check is whether the campaign cost more per touched member than the €537 joining fee.</td><td>Claude</td><td>~3 Dec (backfill), or today with a CSV export per account</td></tr>
+        <tr><th>Search terms of both campaigns</th><td>Why people who join for live courses click the On-Demand ads, and which SYFAT keywords bring starts.</td><td>Claude, then Tina</td><td>with the backfill</td></tr>
+        <tr><th>Conversion setup in Google Ads</th><td>Whether Google optimises towards real orders. On the loaded days <code>SYFAT_Search</code> shows 2 conversions in DE and 0 in AT and CH.</td><td>Mahyar asks Tina</td><td>open</td></tr>
+        <tr><th>Print, mailing and newsletter cost</th><td>The same ledger line for the Jungärzte flyer, the On-Demand direct mail and the newsletters.</td><td>Mahyar asks Tina</td><td>open</td></tr>
+        <tr><th>Meta cost every day</th><td>Replaces the manual exports once a Meta campaign for either product starts.</td><td>Mahyar (token), Claude</td><td>open</td></tr>
+        <tr><th>One tagging rule</th><td>Product prefix in campaign names, one Meta spelling (seven are in use), keyword in the tag.</td><td>Mahyar with Tina</td><td>open</td></tr>
+        <tr><th>An on/off test</th><td>Suggestion: pause <code>SYFAT_Search</code> in one country for four weeks and compare SYFAT-led members with the other two. It answers question 5.</td><td>Mahyar decides</td><td>after the cost view</td></tr>
+        <tr><th>A cost ceiling per new member</th><td>Question 6: the number each channel is judged against.</td><td>Mahyar decides</td><td>open</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>How the numbers are built</h2>
+    <ul class="note">
+      <li><b>Visits:</b> website tracking (Segment page views) on fomf.de, .at and .ch. SYFAT pages are the Facharztvorbereitung landing page and every SYFAT course page; On-Demand pages are <code>/on-demand</code> and the accredited course pages. Tracking misses visitors who block it or refuse consent.</li>
+      <li><b>Course starts:</b> users whose first-ever watch of the product falls in the month, staff excluded. This is stricter than the page for the medical meeting, which counted a first watch per course.</li>
+      <li><b>Product-led new members:</b> new paid B2C All Access members whose first seven days started with the product (the intent rule agreed in Sep 2026). Fees are the joining order, CHF × 1.05.</li>
+      <li><b>Stand-alone orders:</b> paid non-member bookings of a SYFAT or accredited On-Demand course. The first SYFAT order is from April 2026.</li>
+      <li><b>Touches:</b> page views of a browser that was logged in as the member, in the 30 days before the joining order. 66 % of the 4,376 new members in the period are visible this way.</li>
+      <li><b>Spend:</b> Meta from Ads Manager exports of the three accounts (CH at ad level). Google from the daily load into the data warehouse, which started on 26 Nov 2026.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+const DATA = {"asOf":"2026-11-26","months":["2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11"],"series":[["own","Google Ads: own campaign"],["gother","Google Ads: other FOMF campaigns"],["meta","Meta paid"],["print","Print, mail, events"],["email","E-mail"],["organic","Organic search and AI assistants"],["direct","Direct, referral or unknown"]],"products":{"SYFAT":{"visits":{"own":[512,174,164,97,81,133,160,174,555,474,560,600,597],"gother":[498,387,590,610,598,443,302,287,352,398,378,401,393],"meta":[11,19,60,23,18,12,14,11,25,4,13,11,13],"print":[26,28,14,8,24,25,14,12,5,24,142,66,42],"email":[46,24,40,57,39,40,48,38,17,33,45,47,51],"organic":[145,91,157,129,121,121,100,96,153,126,206,193,173],"direct":[569,467,627,620,590,436,529,630,546,384,477,521,402]},"starts":[98,53,107,142,154,124,68,54,55,36,74,84,121],"orders":[0,0,0,0,0,2,0,0,1,2,0,2,0],"orderEur":[0,0,0,0,0,1700,0,0,850,1700,0,1110,0],"members":[11,11,13,7,18,18,13,11,14,6,16,14,12],"fees":[5834,6732,6814,3520,8900,9563,6460,5650,7448,3020,8767,8517,6874],"ledger":[{"channel":"Google Ads: own campaign","byMonth":[512,174,164,97,81,133,160,174,555,474,560,600,597],"visits":4281,"members":17,"fees":8510},{"channel":"Google Ads: other FOMF campaigns","byMonth":[498,387,590,610,598,443,302,287,352,398,378,401,393],"visits":5637,"members":51,"fees":27342},{"channel":"Meta paid","byMonth":[11,19,60,23,18,12,14,11,25,4,13,11,13],"visits":234,"members":1,"fees":490},{"channel":"Print, mail, events","byMonth":[26,28,14,8,24,25,14,12,5,24,142,66,42],"visits":430,"members":2,"fees":1160},{"channel":"E-mail","byMonth":[46,24,40,57,39,40,48,38,17,33,45,47,51],"visits":525,"members":3,"fees":1115},{"channel":"AI assistants (ChatGPT etc.)","byMonth":[8,2,2,6,3,5,6,2,8,11,18,21,24],"visits":116,"members":1,"fees":490},{"channel":"Organic search","byMonth":[137,89,155,123,118,116,94,94,145,115,188,172,149],"visits":1695,"members":14,"fees":7543},{"channel":"Other tagged or referral","byMonth":[33,13,29,43,22,20,19,10,16,17,20,22,27],"visits":291,"members":0,"fees":0},{"channel":"Direct or unknown","byMonth":[536,454,598,577,568,416,510,620,530,367,457,499,375],"visits":6507,"members":16,"fees":8588}],"notSeen":{"members":59,"fees":32862},"touched":{"members":52,"fees":28426,"led":17,"byIntent":{"Refresher-led":20,"SYFAT-led":17,"Unknown":5,"On-demand-led":4,"On-demand accredited-led":4,"Mixed":2},"byMonth":[10,0,2,2,3,3,5,3,3,2,5,8,6]}},"On-Demand":{"visits":{"own":[0,0,0,0,0,0,0,0,341,546,842,808,1163],"gother":[734,503,607,568,809,655,670,656,537,584,638,690,751],"meta":[16,21,57,30,27,13,24,8,12,2,39,8,8],"print":[10,16,16,2,32,27,9,23,20,52,387,176,76],"email":[196,108,203,653,300,205,257,145,375,119,149,197,241],"organic":[268,198,240,197,250,211,218,191,166,212,317,283,308],"direct":[1164,817,983,949,1135,897,1202,1499,1089,919,1008,953,969]},"starts":[179,128,125,176,176,159,149,126,126,128,151,197,202],"orders":[0,0,0,0,0,1,0,0,4,1,7,2,8],"orderEur":[0,0,0,0,0,590,0,0,2415,640,4730,1430,5020],"members":[12,10,13,14,11,25,20,13,18,20,11,15,22],"fees":[8958,6256,10156,9586,6746,15032,12464,8698,10731,11690,6340,9700,13213],"ledger":[{"channel":"Google Ads: own campaign","byMonth":[0,0,0,0,0,0,0,0,341,546,842,808,1163],"visits":3700,"members":4,"fees":2858},{"channel":"Google Ads: other FOMF campaigns","byMonth":[734,503,607,568,809,655,670,656,537,584,638,690,751],"visits":8402,"members":60,"fees":39854},{"channel":"Meta paid","byMonth":[16,21,57,30,27,13,24,8,12,2,39,8,8],"visits":265,"members":0,"fees":0},{"channel":"Print, mail, events","byMonth":[10,16,16,2,32,27,9,23,20,52,387,176,76],"visits":846,"members":11,"fees":7350},{"channel":"E-mail","byMonth":[196,108,203,653,300,205,257,145,375,119,149,197,241],"visits":3148,"members":11,"fees":7859},{"channel":"AI assistants (ChatGPT etc.)","byMonth":[13,6,5,7,9,17,17,22,26,37,46,32,29],"visits":266,"members":0,"fees":0},{"channel":"Organic search","byMonth":[255,192,235,190,241,194,201,169,140,175,271,251,279],"visits":2793,"members":13,"fees":8036},{"channel":"Other tagged or referral","byMonth":[81,40,67,71,63,46,44,39,20,45,67,55,89],"visits":727,"members":0,"fees":0},{"channel":"Direct or unknown","byMonth":[1083,777,916,878,1072,851,1158,1460,1069,874,941,898,880],"visits":12857,"members":32,"fees":20744}],"notSeen":{"members":73,"fees":42868},"touched":{"members":90,"fees":66522,"led":4,"byIntent":{"Refresher-led":62,"On-demand-led":9,"Unknown":7,"SYFAT-led":5,"On-demand accredited-led":4,"Mixed":3},"byMonth":[0,0,0,0,0,0,0,0,3,6,13,20,48]}}},"allNewMembers":4376,"seenShare":0.662,"meta":{"accounts":{"DE":{"currency":"EUR","total":70000,"byMonth":{"2025-11":5515,"2025-12":7379,"2026-01":7711,"2026-02":5838,"2026-03":6522,"2026-04":6354,"2026-05":5959,"2026-06":6538,"2026-07":6979,"2026-08":3341,"2026-09":4029,"2026-10":3835},"syfat":0.0,"ondemand":142.33},"AT":{"currency":"EUR","total":55033,"byMonth":{"2025-11":4885,"2025-12":6194,"2026-01":5864,"2026-02":4246,"2026-03":4911,"2026-04":4685,"2026-05":4995,"2026-06":4731,"2026-07":4727,"2026-08":2956,"2026-09":3884,"2026-10":2954},"syfat":0.0,"ondemand":142.35},"CH":{"currency":"CHF","total":55800,"byMonth":{"2025-11":3593,"2025-12":5355,"2026-01":6410,"2026-02":4912,"2026-03":5787,"2026-04":6030,"2026-05":6136,"2026-06":5441,"2026-07":5467,"2026-08":1907,"2026-09":2519,"2026-10":2243},"syfat":0.0,"ondemand":141.95}},"totalEur":183623,"syfatEur":0,"ondemandEur":434},"google":{"DE":{"days":["2026-11-17","2026-11-18","2026-11-22","2026-11-23","2026-11-24"],"all":{"costDay":341.33,"clicksDay":542.8,"cpc":0.63,"conv":78.5},"syfat":{"costDay":32.31,"clicksDay":24.8,"cpc":1.3,"conv":2.0},"ondemand":{"costDay":31.06,"clicksDay":27.4,"cpc":1.13,"conv":0.0},"brand":{"costDay":51.19,"clicksDay":286.2,"cpc":0.18,"conv":41.3}},"AT":{"days":["2026-11-23","2026-11-24","2026-11-25"],"all":{"costDay":263.84,"clicksDay":472.3,"cpc":0.56,"conv":24.5},"syfat":{"costDay":31.14,"clicksDay":16.3,"cpc":1.91,"conv":0.0},"ondemand":{"costDay":30.25,"clicksDay":46.3,"cpc":0.65,"conv":3.9},"brand":{"costDay":44.75,"clicksDay":207.3,"cpc":0.22,"conv":8.5}},"CH":{"days":["2026-11-23","2026-11-24"],"all":{"costDay":387.55,"clicksDay":349.5,"cpc":1.11,"conv":28.6},"syfat":{"costDay":32.38,"clicksDay":8.5,"cpc":3.81,"conv":0.0},"ondemand":{"costDay":51.01,"clicksDay":33.0,"cpc":1.55,"conv":3.3},"brand":{"costDay":65.88,"clicksDay":221.5,"cpc":0.3,"conv":19.1}}}};
+(function () {
+  const D = DATA, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const fmt = n => Math.round(n).toLocaleString("en-GB");
+  const eur = n => "€" + fmt(n);
+  const keur = n => "€" + (n / 1000).toFixed(1) + "k";
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const n = D.months.length;
+  const mLabel = (i, long) => { const [y, m] = D.months[i].split("-"); return MON[+m - 1] + (long || i === 0 || m === "01" ? " " + (long ? y : y.slice(2)) : "") + (i === n - 1 ? "*" : ""); };
+  const sum = a => a.reduce((x, y) => x + y, 0);
+  const P = D.products, COLOR = { own: "--s1", gother: "--s2", meta: "--s3", print: "--s4", email: "--s5", organic: "--s6", direct: "--s7" };
+  const tot = p => D.months.map((_, i) => sum(D.series.map(([k]) => P[p].visits[k][i])));
+
+  /* ---------- summary ---------- */
+  const g = D.google, gRange = (k) => { const v = ["DE", "AT", "CH"].map(a => g[a][k].costDay); return Math.round(Math.min(...v)) + " to " + Math.round(Math.max(...v)); };
+  const cell = p => { const x = P[p], v = sum(tot(p)), own = sum(x.visits.own); return {
+    visits: fmt(v) + "<small>" + Math.round(own / v * 100) + " % through the own Google campaign</small>",
+    members: fmt(sum(x.members)) + " · " + keur(sum(x.fees)) + "<small>joining fees</small>",
+    orders: fmt(sum(x.orders)) + " · " + keur(sum(x.orderEur)),
+    touched: fmt(x.touched.members) + " · " + keur(x.touched.fees) + "<small>" + x.touched.led + " of them led by the product</small>" }; };
+  const S = cell("SYFAT"), O = cell("On-Demand");
+  $("#summary").innerHTML = "<thead><tr><th></th><th>SYFAT</th><th>On-Demand Accredited</th></tr></thead><tbody>" + [
+    ["Channels with their own budget", "Google Search, campaign <code>SYFAT_Search</code><small>Meta: none</small>", "Google Search, <code>OnDemand_DE/AT/CH_Search</code> since Jul 2026<small>Meta: one push, Sep 2026</small>"],
+    ["Paid spend we can see", "Meta " + eur(D.meta.syfatEur) + " in 12 months<small>Google: " + gRange("syfat") + " a day per account, late Nov</small>", "Meta " + eur(D.meta.ondemandEur) + " in 12 months<small>Google: " + gRange("ondemand") + " a day per account, late Nov</small>"],
+    ["Visits to the product pages", S.visits, O.visits],
+    ["New All Access members led by the product", S.members, O.members],
+    ["Stand-alone course orders", S.orders, O.orders],
+    ["New members who clicked the own campaign before joining", S.touched, O.touched],
+  ].map(r => "<tr><th>" + r[0] + "</th><td>" + r[1] + "</td><td>" + r[2] + "</td></tr>").join("") + "</tbody>";
+
+  /* ---------- legend ---------- */
+  $$("[data-legend]").forEach(el => el.innerHTML = D.series.map(([k, l]) => '<span><i class="sw" style="background:var(' + COLOR[k] + ')"></i>' + l + "</span>").join("") +
+    '<span><i class="sw" style="background:var(--ret)"></i>Return (lower panels)</span>');
+
+  /* ---------- chart ---------- */
+  function step(max, ticks) { const c = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000]; return c.find(s => max / s <= ticks) || 10000; }
+  const top = (x, y, w, h, r) => { r = Math.max(0, Math.min(r, h, w / 2)); return "M" + x + "," + (y + h) + "V" + (y + r) + "Q" + x + "," + y + " " + (x + r) + "," + y + "H" + (x + w - r) + "Q" + (x + w) + "," + y + " " + (x + w) + "," + (y + r) + "V" + (y + h) + "Z"; };
+  function draw(host) {
+    const p = host.dataset.chart, X = P[p], W = Math.max(280, Math.floor(host.clientWidth)), L = 36, R = 6;
+    const bw = (W - L - R) / n, cw = Math.max(6, Math.min(24, bw * .62)), cx = i => L + bw * (i + .5), wide = bw >= 40;
+    const panels = [
+      { k: "visits", t: "Visits to the product pages, by channel", h: 180, ticks: 4, v: tot(p) },
+      { k: "starts", t: "Course starts (first watch of the product)", h: 54, ticks: 2, v: X.starts },
+      { k: "members", t: "New All Access members led by the product", h: 54, ticks: 2, v: X.members },
+      { k: "orders", t: "Stand-alone course orders", h: 44, ticks: 2, v: X.orders }];
+    const TH = 24, GAP = 16, XH = 22, H = sum(panels.map(q => TH + q.h + GAP)) + XH;
+    const b0 = D.months.indexOf("2026-07"), bx = L + bw * b0;
+    let s = '<rect x="' + bx + '" y="0" width="' + (W - R - bx) + '" height="' + (H - XH) + '" rx="4" style="fill:var(--band)"/>', y = 0;
+    if (bx > 300) s += '<text class="bandt" x="' + (bx + 6) + '" y="14">own Google campaign ' + (p === "SYFAT" ? "scaled up" : "live") + "</text>";
+    panels.forEach(q => {
+      const t0 = y + TH, max = Math.max(1, ...q.v), st = step(max, q.ticks), ym = Math.ceil(max / st) * st, sy = v => t0 + q.h - v / ym * q.h;
+      s += '<text class="pt" x="0" y="' + (y + 14) + '">' + q.t + "</text>";
+      for (let v = 0; v <= ym; v += st) s += '<line class="' + (v ? "grid" : "base") + '" x1="' + L + '" x2="' + (W - R) + '" y1="' + sy(v) + '" y2="' + sy(v) + '"/><text x="' + (L - 6) + '" y="' + (sy(v) + 3.5) + '" text-anchor="end">' + fmt(v) + "</text>";
+      const peak = q.v.indexOf(Math.max(...q.v));
+      D.months.forEach((m, i) => {
+        const op = i === n - 1 ? ' opacity=".55"' : "", x = cx(i) - cw / 2;
+        if (q.k === "visits") {
+          const segs = D.series.filter(([k]) => X.visits[k][i] > 0); let acc = 0;
+          segs.forEach(([k], j) => {
+            const v = X.visits[k][i], y1 = sy(acc + v), y0 = sy(acc), h = y0 - y1; acc += v;
+            if (h < .8) return;
+            const last = j === segs.length - 1, gap = !last && h >= 4 ? 2 : 0;
+            s += last ? '<path d="' + top(x, y1, cw, h, 4) + '" style="fill:var(' + COLOR[k] + ')"' + op + "/>" :
+              '<rect x="' + x + '" y="' + (y1 + gap) + '" width="' + cw + '" height="' + (h - gap) + '" style="fill:var(' + COLOR[k] + ')"' + op + "/>";
+          });
+        } else if (q.v[i] > 0) s += '<path d="' + top(x, sy(q.v[i]), cw, t0 + q.h - sy(q.v[i]), 3) + '" style="fill:var(--ret)"' + op + "/>";
+        if (i === peak && q.k !== "visits") s += '<text class="val" x="' + cx(i) + '" y="' + (sy(q.v[i]) - 4) + '" text-anchor="middle">' + fmt(q.v[i]) + "</text>";
+      });
+      y = t0 + q.h + GAP;
+    });
+    D.months.forEach((m, i) => {
+      s += '<text x="' + cx(i) + '" y="' + (H - 6) + '" text-anchor="middle">' + (wide ? mLabel(i) : mLabel(i).slice(0, 1) + (i === n - 1 ? "*" : "")) + "</text>";
+      s += '<rect class="hit" data-i="' + i + '" x="' + (L + bw * i) + '" y="0" width="' + bw + '" height="' + (H - XH) + '"/>';
+    });
+    host.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + p + ': visits by channel, course starts, new members and course orders per month"></svg><div class="tip" hidden></div>';
+    host.firstChild.innerHTML = s;
+    const tip = host.lastChild;
+    host.onpointermove = e => {
+      const r = e.target.closest && e.target.closest(".hit"); if (!r) { tip.hidden = true; return; }
+      const i = +r.dataset.i;
+      tip.innerHTML = "<b>" + mLabel(i, true) + (i === n - 1 ? " (to the 25th)" : "") + "</b>" +
+        D.series.map(([k, l]) => '<div><span><i class="sw" style="background:var(' + COLOR[k] + ')"></i>' + l + "</span><span>" + fmt(X.visits[k][i]) + "</span></div>").join("") +
+        "<div><span>All visits</span><span>" + fmt(tot(p)[i]) + "</span></div><hr>" +
+        "<div><span>Course starts</span><span>" + fmt(X.starts[i]) + "</span></div>" +
+        "<div><span>Product-led new members</span><span>" + X.members[i] + " · " + eur(X.fees[i]) + "</span></div>" +
+        "<div><span>Stand-alone orders</span><span>" + X.orders[i] + (X.orders[i] ? " · " + eur(X.orderEur[i]) : "") + "</span></div>";
+      tip.hidden = false;
+      const left = cx(i) / W * host.clientWidth, tw = tip.offsetWidth;
+      tip.style.left = Math.max(0, Math.min(host.clientWidth - tw, left > host.clientWidth / 2 ? left - tw - 14 : left + 14)) + "px";
+    };
+    host.onpointerleave = () => { tip.hidden = true; };
+  }
+
+  /* ---------- month table and ledger ---------- */
+  $$("[data-months]").forEach(el => { const p = el.dataset.months, X = P[p];
+    const row = (l, a, f) => "<tr><th>" + l + "</th>" + a.map(v => '<td class="n">' + (f || fmt)(v) + "</td>").join("") + '<td class="n">' + (f || fmt)(sum(a)) + "</td></tr>";
+    el.innerHTML = "<thead><tr><th></th>" + D.months.map((_, i) => '<th class="n">' + mLabel(i) + "</th>").join("") + '<th class="n">Sum</th></tr></thead><tbody>' +
+      D.series.map(([k, l]) => row(l, X.visits[k])).join("") + row("All visits", tot(p)) + row("Course starts", X.starts) +
+      row("Product-led new members", X.members) + row("… their joining fees (€)", X.fees) + row("Stand-alone orders", X.orders) + row("… their revenue (€)", X.orderEur) + "</tbody>"; });
+  const spark = a => { const m = Math.max(1, ...a), w = 6; return '<svg class="spark" width="' + n * w + '" height="18" viewBox="0 0 ' + n * w + ' 18" aria-hidden="true">' + a.map((v, i) => { const h = v ? Math.max(1.5, v / m * 17) : 0; return '<rect x="' + i * w + '" y="' + (18 - h) + '" width="' + (w - 2) + '" height="' + h + '" style="fill:var(--ret)"/>'; }).join("") + "</svg>"; };
+  const gd = k => ["DE", "AT", "CH"].map(a => a + " " + Math.round(g[a][k].costDay)).join(" · ") + " a day";
+  const SPEND = {
+    "SYFAT": [gd("syfat") + "<small>late Nov; months from 3 Dec</small>", "shared, not allocated", eur(D.meta.syfatEur) + "<small>12 months</small>", "not recorded", "not recorded", "no ads", "–", "–", "–"],
+    "On-Demand": [gd("ondemand") + "<small>late Nov; months from 3 Dec</small>", "shared, not allocated", eur(D.meta.ondemandEur) + "<small>12 months</small>", "not recorded", "not recorded", "no ads", "–", "–", "–"] };
+  $$("[data-ledger]").forEach(el => { const p = el.dataset.ledger, X = P[p], tv = sum(X.ledger.map(r => r.visits)), tm = sum(X.members), tf = sum(X.fees);
+    el.innerHTML = '<thead><tr><th>Channel</th><th>Nov 25 → Nov 26</th><th class="n">Visits</th><th class="n">Share</th><th>Paid spend we can see</th><th class="n">Product-led<br>new members</th><th class="n">Their<br>joining fees</th></tr></thead><tbody>' +
+      X.ledger.map((r, i) => "<tr><th>" + r.channel + "</th><td>" + spark(r.byMonth) + '</td><td class="n">' + fmt(r.visits) + '</td><td class="n">' + Math.round(r.visits / tv * 100) + ' %</td><td class="' + (i > 4 ? "dim" : "") + '">' + SPEND[p][i] + '</td><td class="n">' + (r.members || "–") + '</td><td class="n">' + (r.fees ? eur(r.fees) : "–") + "</td></tr>").join("") +
+      '<tr><th>Not visible in tracking</th><td></td><td class="n dim">–</td><td class="n dim">–</td><td class="dim">–</td><td class="n">' + X.notSeen.members + '</td><td class="n">' + eur(X.notSeen.fees) + "</td></tr>" +
+      '<tr class="sum"><th>All</th><td></td><td class="n">' + fmt(tv) + '</td><td class="n">100 %</td><td></td><td class="n">' + tm + '</td><td class="n">' + eur(tf) + "</td></tr></tbody>"; });
+
+  /* ---------- spend ---------- */
+  const A = D.meta.accounts, cur = a => A[a].currency === "CHF" ? v => "CHF " + fmt(v) : eur;
+  $("#meta").innerHTML = '<thead><tr><th>Account</th><th class="n">All campaigns</th><th class="n">SYFAT</th><th class="n">On-Demand</th></tr></thead><tbody>' +
+    ["DE", "AT", "CH"].map(a => "<tr><th>" + a + '</th><td class="n">' + cur(a)(A[a].total) + '</td><td class="n">' + cur(a)(A[a].syfat) + '</td><td class="n">' + cur(a)(A[a].ondemand) + "</td></tr>").join("") +
+    '<tr class="sum"><th>Total in € (CHF × 1.05)</th><td class="n">' + eur(D.meta.totalEur) + '</td><td class="n">' + eur(D.meta.syfatEur) + '</td><td class="n">' + eur(D.meta.ondemandEur) + "</td></tr></tbody>";
+  const day = d => +d.slice(8) + " " + MON[+d.slice(5, 7) - 1];
+  const gc = x => '<td class="n">' + x.costDay.toFixed(0) + '</td><td class="n">' + x.clicksDay.toFixed(0) + '</td><td class="n">' + (x.cpc == null ? "–" : x.cpc.toFixed(2)) + "</td>";
+  $("#google").innerHTML = '<thead><tr><th rowspan="2">Account</th><th rowspan="2">Days loaded</th><th class="n" rowspan="2">All campaigns<br>cost a day</th><th colspan="3">SYFAT_Search</th><th colspan="3">OnDemand_…_Search</th></tr>' +
+    '<tr><th class="n">Cost</th><th class="n">Clicks</th><th class="n">Per click</th><th class="n">Cost</th><th class="n">Clicks</th><th class="n">Per click</th></tr></thead><tbody>' +
+    ["DE", "AT", "CH"].map(a => "<tr><th>" + a + (a === "CH" ? "<small>account currency</small>" : "<small>€</small>") + "</th><td>" + g[a].days.map(day).join(", ") + '</td><td class="n">' + g[a].all.costDay.toFixed(0) + "</td>" + gc(g[a].syfat) + gc(g[a].ondemand) + "</tr>").join("") + "</tbody>";
+  $("#share").innerHTML = ["DE", "AT", "CH"].map(a => { const t = g[a].all.costDay, s = g[a].syfat.costDay / t * 100, o = g[a].ondemand.costDay / t * 100;
+    return '<div class="row"><span>' + a + '</span><div class="bar" role="img" aria-label="' + a + ": SYFAT_Search " + s.toFixed(0) + " %, OnDemand " + o.toFixed(0) + ' %">' +
+      '<i style="width:' + s + '%;background:var(--s1)">' + s.toFixed(0) + ' %</i><i style="width:' + o + '%;background:var(--s3)">' + o.toFixed(0) + ' %</i><i class="rest" style="width:' + (100 - s - o) + '%">' + (100 - s - o).toFixed(0) + " %</i></div></div>"; }).join("");
+
+  /* ---------- tabs ---------- */
+  const tabs = ["syfat", "on-demand"];
+  function show() {
+    let key = (location.hash || "#syfat").slice(1); if (tabs.indexOf(key) < 0) key = "syfat";
+    tabs.forEach(k => { $("#t-" + k).setAttribute("aria-selected", k === key ? "true" : "false"); $("#p-" + k).hidden = k !== key; });
+    $$("[data-chart]").forEach(h => { if (h.clientWidth) draw(h); });
+  }
+  window.addEventListener("hashchange", show);
+  let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(show, 120); });
+  show();
+})();
+</script>

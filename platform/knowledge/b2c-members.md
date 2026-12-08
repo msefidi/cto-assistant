@@ -37,6 +37,8 @@ What we know about FOMF's B2C members. Read before any B2C, SYFAT or On-Demand a
 | Members, first-year fees | 234 · €122k year 1 · €32k year 2 · €523 per member (lowest: more assistant doctors at the €490 price) | 235 · €150k year 1 · €31k year 2 · €636 per member |
 | Watched the product within 30 d / 90 d / 12 m of joining | 5 % / 6 % / 9 % | 6 % / 8 % / 13 % |
 
+New members and stand-alone orders, 1 Nov 2025 to 25 Nov 2026 (same intent rule): SYFAT-led 164 members with €88.1k joining fees plus 7 stand-alone orders (€5.4k); On-Demand-led 204 members with €129.6k plus 23 stand-alone orders (€14.8k). Of the members who clicked a product's own Google campaign in the 30 days before joining, most joined for something else: 17 of 52 for `SYFAT_Search` were SYFAT-led, 4 of 90 for `OnDemand_*_Search` were On-Demand-led (62 Refresher-led). Detail: `../syfat/comms/channel-ledger.html`. (26 Nov 2026)
+
 SYFAT-led members are among the most active: assistant doctors, German, renewing at 51–62 %. Accredited-led is the faster-growing of the two. (21 Sep 2026)
 
 Marie's SYFAT survey concept (Metabase, 2 Nov 2026, staff excluded; her figures, not checked against the definitions above): 1,666 users and 2,127 enrolments; median watch time about 102 minutes; 74 % of SYFAT users are active members, and 34 % of those have submitted a cancellation. Enrolments: AM 934, IM 1,159, Gyn 22, Päd 12.
@@ -49,6 +51,7 @@ Marie's SYFAT survey concept (Metabase, 2 Nov 2026, staff excluded; her figures,
 | B2C Membership Income, Metabase dashboard 1816 (Sep 2026) | `../../archive/b2c-income-dashboard/` | https://fomf2.metabaseapp.com/dashboard/1816 |
 | New customers by source, skipped June mailing (Sep 2026) | `../../archive/acquisition-sources/` | https://claude.ai/artifact/S6Fwroo2vD5tuVgZV2YERr, https://claude.ai/artifact/DLtTuLcoRbHaJZ9kSKfUvf |
 | Registration funnel (Oct 2026) | `../../archive/registration-funnel/` | https://claude.ai/artifact/Uk1RMDh5kfkTfEPQBsRqm3 |
+| SYFAT & On-Demand channel ledger: channels, spend, return (Nov 2026) | `../syfat/` (`comms/channel-ledger.html`, `sql/`) | https://claude.ai/artifact/HzhJhSheFKzhAo3GN3f13f |
 | Price-increase cancellations (Sep and Nov 2026) | `../../archive/price-increase-cancellations/` | https://claude.ai/artifact/RJFk9kexEvmyfsfWZD2va6 |
 
 The North Star and WebUp analyses (Oct 2026) were run in session scratchpads; only their conclusions above remain. North Star: CME points come from `platform_raw_contentaccreditationservice.public_participants_summary` (take the `mainAccreditation` amount; the table holds names and EFN, never select them).
