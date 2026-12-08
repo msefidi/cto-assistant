@@ -2,6 +2,14 @@
 
 Newest first. One entry per event or result. Decisions go in `decisions.md`, one line each. Each entry ends with who said it and where, in brackets. Summarise the source; the original stays where it is.
 
+## 2026-12-03: Map checked against Google's CDPA and subprocessor list
+
+Checked the open points against the CDPA (last modified 23 Oct 2025) and the GCP subprocessor list (25 Nov 2026). The standard terms cover five points Google had not cited: incident notice (§ 7.2), incident help (§ 7.1.4, general), subprocessors (§ 11), Google companies with access (subprocessor list) and staff confidentiality (§ 7.1.2(c), no per-person proof). New split: 15 terms, 7 settings only, 2 policy, 5 open (automated processing, content classification, caches, support-ticket retention, proof of deletion). New finding: for Gemini on Google Cloud the list names third parties for human abuse review (Security Risk Detection) and data labelling. Map updated. (Claude, session with Mahyar; cloud.google.com/terms)
+
+## 2026-12-02: Google: no blanket assurances; counsel's points mapped to Google's answers
+
+Christian Putzar (via Stefanie) says Google cannot give blanket assurances in advance; which services and settings FOMF uses to meet its requirements is up to FOMF (examples in the table of 25 Nov). Stefanie asks whether counsel has seen that table; it has not been sent to counsel (no mail to Risch-Kerst since 24 Nov). Stefanie is checking credits and discounts at USD 300k. Mapping counsel's 29 concerns of 18 Nov to Google's answers: 10 covered by terms, 7 only by settings FOMF switches on, 2 by policy only, 10 not answered (automated processing, caches, support tickets, proof of deletion, Google companies with access, subprocessors, proof of pledging, incident notice and support). Map in `google-assurances-map.md`. (Stefanie Wonneberger, mail "Re: FW: Proposal Commit _ FomF", 2 Dec 12:55 CET; Claude, session with Mahyar)
+
 ## 2026-12-02: Commit of USD 300k and billing account sent to Google
 
 Mahyar answered Stefanie (cc Laura Latsch): billing account 010C6F-F904E0-0CE258 (FomF GmbH), which holds all projects incl. Eviplex; Eviplex might move to another billing account, asked whether the agreement can consider that; FOMF needs invoice-based billing instead of card payment (card limits); commit 300k, without the headroom of 250k. He did not ask for the discount and credits at 300k explicitly. (Mahyar, mail "Re: FW: Proposal Commit _ FomF", 2 Dec 07:55 CET)
