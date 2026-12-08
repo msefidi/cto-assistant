@@ -28,7 +28,8 @@
 - [Enterprise AI](enterprise-ai.md) — AI platform for non-tech depts (Claude Enterprise vs Glean, Langdock, Gemini Enterprise); brief in enterprise-ai/
 - [ÖKG partner courses](oekg-partner-courses.md) — society partnerships (ÖKG pilot): partner course, digital Jahrestagung, society All Access package; Anya = Anya Hubmayer; brief in platform/oekg/
 - [One issue, no copies](linear-one-issue-rule.md) — Mahyar-only work on CTO, team-visible work stays in the team; briefs link them; CTO projects stay CTO-only
-- [Topics as Linear projects](topics-as-linear-projects.md) — long-running topics = CTO projects with weekly updates, steps/follow-ups = issues in them; bounded topics = one issue (30 Nov 2026)
+- [Topics as Linear projects](topics-as-linear-projects.md) — long-running topics = CTO projects with weekly updates, issues only on request; bounded topics = one issue (30 Nov 2026)
+- [Issues only on request](issues-only-on-request.md) — CTO issues/tasks only when Mahyar asks; open steps go to the topic log's "Open:" line (8 Dec 2026)
 - [Teams meeting transcripts](teams-meeting-transcripts.md) — read via M365 connector: calendar event → meetingTranscriptUrl; only if transcription was on; "process <meeting>" workflow
 - [How Mahyar plans](mahyar-daily-routine.md) — by hand from a plain priority list; one morning look; missed blocks and mail/Slack promises break the week
 - [No serif headings](no-serif-headings.md) — don't use Instrument Serif or other serif display fonts on Mahyar's pages; sans semibold headings

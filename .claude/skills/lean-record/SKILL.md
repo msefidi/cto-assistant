@@ -16,7 +16,8 @@ An item earns its place in the record only if it does one of these:
 
 - changes the topic's state (a decision, an offer, a signature, a deadline that moved);
 - is a finding that a later decision rests on (a vendor fact, a price, a legal position, a contradiction still open);
-- corrects an earlier entry that would otherwise mislead.
+- corrects an earlier entry that would otherwise mislead;
+- hands work over: when a session leaves the topic with work open, the newest entry ends with one **Open:** line (the steps left, who, by when). Open steps live here and in the brief, not as board issues, unless Mahyar asks for an issue.
 
 Everything else stays out: which pages were read and when, fetch failures, retries, page update dates, version numbers, quotes whose wording does not matter, side findings that no option depends on, and anything the brief already states.
 
