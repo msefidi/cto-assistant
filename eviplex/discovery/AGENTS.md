@@ -50,7 +50,7 @@ Where this topic lives outside this folder. A catch-up searches every row.
 | SharePoint | none yet |
 | Notion | Eviplex/Meviq teamspace › 01 - Product (CS page, KIS research). |
 | Linear | Board project "Eviplex discovery" (private team cto-assistant), without issues. Product work in team EVP, track "Product research and UX". |
-| Other | Mixpanel (usage, see `../knowledge/analytics.md`); Customer.io workspace Eviplex (user emails). |
+| Other | Mixpanel (usage, connector "EU Mixpanel"); Customer.io workspace Eviplex (user emails). |
 
 ## Files
 

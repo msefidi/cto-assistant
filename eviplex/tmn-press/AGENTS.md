@@ -24,7 +24,7 @@ A clear answer, per publication or per wave: did Eviplex traffic or sign-ups mov
 
 ## Open points
 
-- Traffic source: Mixpanel (Eviplex product analytics; the claude.ai Mixpanel connector needs authorisation), website analytics of the Eviplex marketing site, or sign-ups and first questions in the meviq database (`meviq-prod`). (owner: Mahyar)
+- Traffic source: Mixpanel (Eviplex product analytics, read through the claude.ai connector "EU Mixpanel"), website analytics of the Eviplex marketing site, or sign-ups and first questions in the meviq database (`meviq-prod`). (owner: Mahyar)
 - Many clippings are print or newsletter and have no link; online pieces with a link may show up as referrers. Check whether referrer data exists. (owner: Claude, during the analysis)
 - Overlapping causes: the Eviplex launch (29 Sep–1 Oct 2026), the FOMF Medical Circle (30 Sep 2026), app store and campaign activity. Mark them on the chart. (owner: Claude)
 
