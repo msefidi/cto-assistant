@@ -35,3 +35,4 @@
 - [Cross-company docs in Notion](notion-cross-company-docs.md) — FOMF teamspace > Docs ("01 - Documents") holds company-wide context; Produktwelt moved there 25 Nov 2026
 - [Stripe account team](stripe-account-team.md) — FOMF + Eviplex payments; Fenja Butterweck (AE) for both; rates and options in platform/knowledge/stripe.md
 - [Eviplex discovery](eviplex-discovery.md) — user research and discovery for Eviplex; one md file per item in items/, no board issues; no participant data in repo/Linear; brief in eviplex/discovery/
+- [SYFAT & On-Demand commercials](syfat-on-demand-commercials.md) — commercial mandate; act independently of Tina; no ad change before understood and measurable; briefs in platform/syfat/ and platform/on-demand-accredited/
